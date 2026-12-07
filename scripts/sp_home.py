@@ -75,17 +75,12 @@ TESTIMONIAL_VERIFIED = (
 # ----- hero phone mock (decorative UI, no fabricated metrics) -----------------
 
 PHONE_FEED = """
-<div class="phone reveal-scale" style="--d:.25s">
+<div class="phone silk-reveal reveal-scale" style="--d:.2s">
   <div class="screen">
     <div class="notch"></div>
     <video class="phone-reel" data-hero-reel muted loop playsinline preload="metadata" poster="assets/media/showreel.jpg" aria-label="Social Paradox agency production showreel">
       <source src="assets/media/showreel.mp4" type="video/mp4">
     </video>
-    <div class="mock-top">
-      <div class="mock-ava"></div>
-      <span class="mock-handle">@social.paradox_</span>
-      <button class="reel-mute-btn" type="button" data-mute-toggle aria-label="Unmute showreel" aria-pressed="false">Sound off</button>
-    </div>
   </div>
 </div>
 """
@@ -108,19 +103,19 @@ def body():
   <div class="container hero-inner">
     <div class="hero-copy">
       <span class="eyebrow reveal">Digital marketing &amp; creative agency</span>
-      <h1 class="h-xl reveal" style="--d:.08s">Get noticed. <span class="accent">Build trust.</span> Grow your <span class="hl-lav">business.</span></h1>
+      <h1 class="h-xl reveal" data-follow-text style="--d:.08s">Get noticed. <span class="accent">Build trust.</span> Grow your <span class="hl-lav">business.</span></h1>
       <p class="lead reveal" style="--d:.16s">We help businesses reach more people and grow online through paid advertising, engaging content and professional website development.</p>
       <div class="hero-cta reveal" style="--d:.24s">
         <a class="btn btn-accent btn-lg" href="contact.html">Let's Talk
           <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-outline btn-lg" href="work.html">Explore Our Work</a>
       </div>
-      <p class="pillar-line reveal" style="--d:.32s">PAID ADVERTISING <span>\u00b7</span> CONTENT PRODUCTION <span>\u00b7</span> WEBSITE DEVELOPMENT</p>
+      <p class="pillar-line reveal" data-follow-text style="--d:.32s"><span>ADVERTISE</span> \u00b7 <span>CREATE</span> \u00b7 <span>BUILD</span></p>
     </div>
 
     <div class="hero-visual">
       {phone}
-      <div class="float-card" style="top:18%; left:-2%; animation-delay:.4s; z-index:4">
+      <div class="float-card" style="top:8%; left:-2%; animation-delay:.4s; z-index:4">
         <span class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
         <span><b>Advertise</b><small>Meta ads that get enquiries</small></span>
       </div>
@@ -241,11 +236,11 @@ def body():
       <a class="btn btn-ink reveal-left" style="--d:.24s; margin-top:10px" href="about.html">More About Us
         <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <div class="visual-frame reveal-right" style="--d:.15s">
+    <div class="visual-frame silk-reveal reveal-right" style="--d:.15s">
       <div class="vf-art vf-accent"><div class="vf-grid"></div>
         <div class="vf-ring" style="width:52%; aspect-ratio:1; top:-12%; right:-10%"></div>
         <div class="vf-ring" style="width:30%; aspect-ratio:1; bottom:14%; right:18%; border-color:rgba(244,239,235,0.7)"></div>
-        <span class="vf-label">ADVERTISE<br>CREATE<br>BUILD</span>
+        <span class="vf-label" data-follow-text>ADVERTISE<br>CREATE<br>BUILD</span>
       </div>
       <span class="vf-chip">One team \u00b7 based in Nagpur</span>
     </div>
@@ -253,7 +248,7 @@ def body():
 </section>
 
 <!-- ================= SELECTED WORK ================= -->
-<section class="section" id="work" style="padding-top:0">
+<section class="section" id="work" data-photo-trail="assets/media/sukoon-biryani.jpg,assets/media/mango-tree.jpg,assets/media/santkrupa-foods.jpg,assets/media/hotel-rajwada.jpg,assets/media/fashion-editorial.jpg,assets/media/showreel.jpg" style="padding-top:0">
   <div class="container">
     <div class="section-head row">
       <div>
@@ -323,7 +318,7 @@ def work_card(name, industry, cat, text, stats, art, label, video_slug=None, hre
     stats_html = "".join(f"<div><b>{v}</b><small>{l}</small></div>" for v, l in stats)
     if video_slug:
         visual = (
-            f'<div class="sc-visual has-video">'
+            f'<div class="sc-visual has-video silk-reveal">'
             f'<video class="reel-video" controls playsinline preload="none" '
             f'poster="assets/media/{video_slug}.jpg" aria-label="{name} video">'
             f'<source src="assets/media/{video_slug}.mp4" type="video/mp4">'
@@ -331,7 +326,7 @@ def work_card(name, industry, cat, text, stats, art, label, video_slug=None, hre
         )
     else:
         visual = (
-            f'<div class="sc-visual"><div class="sc-art {art}"><div class="art-grid"></div>'
+            f'<div class="sc-visual silk-reveal"><div class="sc-art {art}"><div class="art-grid"></div>'
             f'<span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>'
             f'</div></div>'
         )
@@ -340,7 +335,7 @@ def work_card(name, industry, cat, text, stats, art, label, video_slug=None, hre
   {visual}
   <div class="sc-body">
     <span class="art-chip" style="position:static">{industry}</span>
-    <h3 class="h-sm">{name}</h3>
+    <h3 class="h-sm" data-follow-text>{name}</h3>
     <p>{text}</p>
     <div class="story-stats">{stats_html}</div>
     <a class="link-arrow" href="{href}">See the case study

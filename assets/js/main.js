@@ -68,8 +68,8 @@
     closeDropdowns();
   });
 
-  /* ---------- Scroll reveal ---------- */
-  const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale");
+  /* ---------- Scroll reveal (including silk reveals) ---------- */
+  const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .silk-reveal");
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -175,26 +175,9 @@
   }
   /* ---------- Hero reel & single-active video playback ---------- */
   const heroReel = document.querySelector("[data-hero-reel]");
-  const muteBtn = document.querySelector("[data-mute-toggle]");
-  if (heroReel) {
-    if (!reducedMotion) {
-      const p = heroReel.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    }
-    if (muteBtn) {
-      const syncMute = () => {
-        const unmuted = !heroReel.muted;
-        muteBtn.setAttribute("aria-pressed", unmuted ? "true" : "false");
-        muteBtn.setAttribute("aria-label", unmuted ? "Mute showreel" : "Unmute showreel");
-        muteBtn.textContent = unmuted ? "Sound on" : "Sound off";
-      };
-      muteBtn.addEventListener("click", () => {
-        heroReel.muted = !heroReel.muted;
-        if (!heroReel.muted && heroReel.paused) heroReel.play().catch(() => {});
-        syncMute();
-      });
-      syncMute();
-    }
+  if (heroReel && !reducedMotion) {
+    const p = heroReel.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
   }
   const allVideos = document.querySelectorAll("video[controls]");
   allVideos.forEach((vid) => {
@@ -202,16 +185,101 @@
       allVideos.forEach((other) => {
         if (other !== vid && !other.paused) other.pause();
       });
-      if (heroReel && !heroReel.muted) {
-        heroReel.muted = true;
-        if (muteBtn) {
-          muteBtn.setAttribute("aria-pressed", "false");
-          muteBtn.setAttribute("aria-label", "Unmute showreel");
-          muteBtn.textContent = "Sound off";
-        }
-      }
     });
   });
+
+  /* ---------- Desktop-only motion: Follow Text, Photo Trail, Spotlight ---------- */
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && !reducedMotion && window.innerWidth >= 900) {
+    // 1. Follow Text (subtle cursor-responsive offset / tracking)
+    document.querySelectorAll("[data-follow-text]").forEach((el) => {
+      const host = el.closest("section, .work-card, .case-card") || el;
+      let raf = 0;
+      const isPillar = el.classList.contains("pillar-line");
+      host.addEventListener("pointermove", (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = host.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+          const dy = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+          el.style.transform = `translate3d(${(dx * 5).toFixed(1)}px, ${(dy * 3).toFixed(1)}px, 0)`;
+          if (isPillar) el.style.letterSpacing = `${(0.2 + Math.abs(dx) * 0.025).toFixed(3)}em`;
+        });
+      }, { passive: true });
+      host.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+        if (isPillar) el.style.letterSpacing = "";
+      });
+    });
+
+    // 2. Photo Trail (Selected Work / Reels — max 4 nodes, non-blocking)
+    document.querySelectorAll("[data-photo-trail]").forEach((zone) => {
+      const imgs = (zone.dataset.photoTrail || "").split(",").map((s) => s.trim()).filter(Boolean);
+      if (!imgs.length) return;
+      let idx = 0, lastX = 0, lastY = 0;
+      const active = [];
+      zone.addEventListener("pointermove", (e) => {
+        const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+        if (dist < 95) return;
+        lastX = e.clientX; lastY = e.clientY;
+        const r = zone.getBoundingClientRect();
+        const img = document.createElement("img");
+        img.className = "trail-photo";
+        img.src = imgs[idx % imgs.length];
+        img.alt = "";
+        img.setAttribute("aria-hidden", "true");
+        img.style.left = `${e.clientX - r.left}px`;
+        img.style.top = `${e.clientY - r.top}px`;
+        img.style.setProperty("--r", `${((idx % 2 === 0 ? 1 : -1) * (3 + (idx % 4))).toFixed(1)}deg`);
+        idx++;
+        zone.appendChild(img);
+        active.push(img);
+        requestAnimationFrame(() => img.classList.add("show"));
+        if (active.length > 4) {
+          const old = active.shift();
+          if (old && old.parentNode) old.remove();
+        }
+        setTimeout(() => {
+          img.classList.remove("show");
+          img.classList.add("out");
+          setTimeout(() => { if (img.parentNode) img.remove(); }, 450);
+        }, 700);
+      }, { passive: true });
+    });
+
+    // 3. Service Spotlight (ADVERTISE cards & frames)
+    document.querySelectorAll("[data-spotlight]").forEach((box) => {
+      box.addEventListener("pointermove", (e) => {
+        const r = box.getBoundingClientRect();
+        box.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        box.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  /* ---------- Pond Ripple (restrained single pulse on interaction) ---------- */
+  if (!reducedMotion) {
+    document.querySelectorAll(".btn, .work-card .sc-visual, .reel-frame, .contact-card").forEach((el) => {
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        const prev = el.querySelector(".pond-ripple");
+        if (prev) prev.remove();
+        const r = el.getBoundingClientRect();
+        const size = Math.max(r.width, r.height) * 1.4;
+        const rip = document.createElement("span");
+        rip.className = "pond-ripple";
+        rip.style.width = `${size}px`;
+        rip.style.height = `${size}px`;
+        rip.style.left = `${e.clientX - r.left - size / 2}px`;
+        rip.style.top = `${e.clientY - r.top - size / 2}px`;
+        el.appendChild(rip);
+        const clean = () => { if (rip.parentNode) rip.remove(); };
+        rip.addEventListener("animationend", clean, { once: true });
+        setTimeout(clean, 600);
+      }, { passive: true });
+    });
+  }
 
   /* ---------- Contact form (composes a real mailto submission) ---------- */
   const form = document.getElementById("contact-form");

@@ -19,7 +19,7 @@ PORT = 3000
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         path = self.path.split("?", 1)[0]
-        if path == "/" or path.endswith(".html") or path.endswith(".xml") or path.endswith(".txt"):
+        if path == "/" or path.endswith((".html", ".css", ".js", ".xml", ".txt")):
             self.send_header("Cache-Control", "no-store, must-revalidate")
             self.send_header("Pragma", "no-cache")
             self.send_header("Expires", "0")

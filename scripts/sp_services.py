@@ -25,7 +25,7 @@ def _hero(crumb, h1, sub, pills="", cta_label="Start a Project", cta_href="conta
   <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">SERVICES <span style="color:var(--accent)">/</span> <b>{crumb}</b></p>
-    <h1 class="h-xl reveal" style="--d:.08s">{h1}</h1>
+    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">{h1}</h1>
     <p class="lead reveal" style="--d:.16s; margin-top:26px">{sub}</p>
     <div class="hero-cta reveal" style="--d:.24s; margin-top:36px">
       <a class="btn btn-accent btn-lg" href="{cta_href}">{cta_label}
@@ -38,8 +38,9 @@ def _hero(crumb, h1, sub, pills="", cta_label="Start a Project", cta_href="conta
 """
 
 
-def _split_right(title_html, text, bullets, art, chip, label, link_label="Start a project", link_href="contact.html"):
+def _split_right(title_html, text, bullets, art, chip, label, link_label="Start a project", link_href="contact.html", spotlight=False):
     checks = "".join(f"<li>{SHARED['CHECK']}{b}</li>" for b in bullets)
+    spot_attr = " data-spotlight" if spotlight else ""
     return f"""
 <section class="section">
   <div class="container split">
@@ -51,7 +52,7 @@ def _split_right(title_html, text, bullets, art, chip, label, link_label="Start 
       <a class="link-arrow reveal-left" style="--d:.26s" href="{link_href}">{link_label}
         <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <div class="visual-frame reveal-right" style="--d:.15s">
+    <div class="visual-frame silk-reveal reveal-right"{spot_attr} style="--d:.15s">
       <div class="vf-art {art}"><div class="vf-grid"></div>
         <div class="vf-ring" style="width:52%; aspect-ratio:1; top:-12%; right:-10%"></div>
         <div class="vf-ring" style="width:30%; aspect-ratio:1; bottom:14%; right:18%; border-color:rgba(244,239,235,0.7)"></div>
@@ -64,10 +65,11 @@ def _split_right(title_html, text, bullets, art, chip, label, link_label="Start 
 """
 
 
-def _dark_slider(kicker, headline, lead, cards):
+def _dark_slider(kicker, headline, lead, cards, spotlight=False):
+    spot_attr = " data-spotlight" if spotlight else ""
     card_html = "".join(
         f"""
-<div class="plat-card reveal" style="--d:{k * 0.06}s">
+<div class="plat-card reveal"{spot_attr} style="--d:{k * 0.06}s">
   <span class="p-mark">{mark}</span>
   <h3>{title}</h3>
   <p>{text}</p>
@@ -229,6 +231,7 @@ def paid_ads_body():
             "Monthly reporting in plain language you can act on",
         ],
         "vf-accent", "Campaigns \u00b7 Meta", "RIGHT PEOPLE,<br>RIGHT TIME",
+        spotlight=True,
     )
     slider = _dark_slider(
         "What we run",
@@ -242,6 +245,7 @@ def paid_ads_body():
             ("05", "Audience targeting", "Reaching people by location, interest and behaviour \u2014 and retargeting the ones who engaged."),
             ("06", "Performance optimisation", "Ongoing monitoring and improvement, with results reported honestly in plain language."),
         ],
+        spotlight=True,
     )
     process = _process(
         "How campaigns work",
@@ -303,7 +307,7 @@ def _project_card(name, industry, text, stats, art, label, video_slug=None, dela
     stats_html = "".join(f"<div><b>{v}</b><small>{l}</small></div>" for v, l in stats)
     if video_slug:
         visual = (
-            f'<div class="sc-visual has-video">'
+            f'<div class="sc-visual has-video silk-reveal">'
             f'<video class="reel-video" controls playsinline preload="none" '
             f'poster="assets/media/{video_slug}.jpg" aria-label="{name} video">'
             f'<source src="assets/media/{video_slug}.mp4" type="video/mp4">'
@@ -311,7 +315,7 @@ def _project_card(name, industry, text, stats, art, label, video_slug=None, dela
         )
     else:
         visual = (
-            f'<div class="sc-visual"><div class="sc-art {art}"><div class="art-grid"></div>'
+            f'<div class="sc-visual silk-reveal"><div class="sc-art {art}"><div class="art-grid"></div>'
             f'<span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>'
             f'</div></div>'
         )
@@ -320,7 +324,7 @@ def _project_card(name, industry, text, stats, art, label, video_slug=None, dela
   {visual}
   <div class="sc-body">
     <span class="art-chip" style="position:static">{industry}</span>
-    <h3 class="h-sm">{name}</h3>
+    <h3 class="h-sm" data-follow-text>{name}</h3>
     <p>{text}</p>
     <div class="story-stats">{stats_html}</div>
   </div>

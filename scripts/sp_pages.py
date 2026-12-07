@@ -26,7 +26,7 @@ def work_body():
   <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">WORK</p>
-    <h1 class="h-xl reveal" style="--d:.08s">SELECTED <span class="accent">WORK.</span></h1>
+    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">SELECTED <span class="accent">WORK.</span></h1>
     <p class="lead reveal" style="--d:.16s; margin-top:26px">Real projects for real businesses across Nagpur, Chandrapur and Vidarbha \u2014 with the outcomes those businesses reported.</p>
     <div class="meta-row reveal" style="--d:.24s">
       <span class="meta-pill">Industries <span>Hospitality \u00b7 Caf\u00e9s \u00b7 Healthcare \u00b7 Education</span></span>
@@ -45,7 +45,7 @@ def work_body():
         <div>
           <div class="case-head">
             <span class="art-chip" style="position:static">Hospitality \u00b7 Chandrapur \u00b7 ~4 months</span>
-            <h2 class="h-md">Meet the people behind <span class="accent">Sukoon Biryani</span></h2>
+            <h2 class="h-md" data-follow-text>Meet the people behind <span class="accent">Sukoon Biryani</span></h2>
           </div>
           <div class="case-cols" style="margin-top:var(--spacing-5)">
             <div class="case-col">
@@ -84,7 +84,7 @@ def work_body():
         <div>
           <div class="case-head">
             <span class="art-chip" style="position:static">Concept Caf\u00e9 \u00b7 Chandrapur \u00b7 1-month pre-launch</span>
-            <h2 class="h-md">600K+ organic views and a <span class="accent">250+ guest launch</span> at 10 PM</h2>
+            <h2 class="h-md" data-follow-text>600K+ organic views and a <span class="accent">250+ guest launch</span> at 10 PM</h2>
           </div>
           <div class="case-cols" style="margin-top:var(--spacing-5)">
             <div class="case-col">
@@ -139,7 +139,7 @@ def work_body():
 </section>
 
 <!-- ================= REELS & PRODUCTIONS ================= -->
-<section class="section" id="reels" style="padding-top:0">
+<section class="section" id="reels" data-photo-trail="assets/media/showreel.jpg,assets/media/santkrupa-foods.jpg,assets/media/hotel-rajwada.jpg,assets/media/fashion-editorial.jpg,assets/media/roka-glow.jpg,assets/media/konkan-creator.jpg" style="padding-top:0">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow reveal">Video productions</span>
@@ -232,7 +232,7 @@ def about_body():
   <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">ABOUT</p>
-    <h1 class="h-xl reveal" style="--d:.08s">THE RIGHT CREATIVE.<br>THE RIGHT STRATEGY.<br><span class="accent">ONE TEAM.</span></h1>
+    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">THE RIGHT CREATIVE.<br>THE RIGHT STRATEGY.<br><span class="accent">ONE TEAM.</span></h1>
     <p class="lead reveal" style="--d:.16s; margin-top:26px">We're a creative and digital marketing team helping businesses build a stronger presence online \u2014 from producing engaging content to managing advertising campaigns and developing websites.</p>
     <div class="meta-row reveal" style="--d:.24s">
       <span class="meta-pill">Based in <span>{SHARED.get('ADDRESS_SHORT')}</span></span>
@@ -300,7 +300,7 @@ def contact_body():
   <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">CONTACT</p>
-    <h1 class="h-xl reveal" style="--d:.08s">LET'S TALK ABOUT<br><span class="accent">YOUR BUSINESS.</span></h1>
+    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">LET'S TALK ABOUT<br><span class="accent">YOUR BUSINESS.</span></h1>
     <p class="lead reveal" style="--d:.16s; margin-top:26px">Tell us what you're building and what you want to achieve. We'll reply with the right way to make it happen.</p>
     <div class="meta-row reveal" style="--d:.24s">
       <span class="meta-pill">WhatsApp <span>{WHATSAPP_DISPLAY}</span></span>

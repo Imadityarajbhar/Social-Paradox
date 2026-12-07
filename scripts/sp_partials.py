@@ -140,7 +140,7 @@ def head(title, description, slug="", jsonld=True):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
-<noscript><style>.reveal,.reveal-left,.reveal-right,.reveal-scale{{opacity:1 !important;transform:none !important}}</style></noscript>
+<noscript><style>.reveal,.reveal-left,.reveal-right,.reveal-scale,.silk-reveal{{opacity:1 !important;transform:none !important;clip-path:none !important}}</style></noscript>
 {ld}
 </head>
 <body>
@@ -318,7 +318,7 @@ REEL_GALLERY = [
 
 def reel_player(slug, title, preload="none"):
     return (
-        f'<div class="reel-frame">'
+        f'<div class="reel-frame silk-reveal">'
         f'<video class="reel-video" controls playsinline preload="{preload}" '
         f'poster="assets/media/{slug}.jpg" aria-label="{title} video">'
         f'<source src="assets/media/{slug}.mp4" type="video/mp4">'
