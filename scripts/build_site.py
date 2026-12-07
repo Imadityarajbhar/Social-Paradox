@@ -11,17 +11,19 @@ Pages (7):
   contact.html             Contact + project enquiry form
 Plus sitemap.xml and robots.txt.
 """
+import datetime
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import sp_partials as P
 import sp_home
 import sp_services as S
 import sp_pages as G
 
-OUT = "/home/z/my-project/social-paradox-website"
+OUT = os.path.join(ROOT, "social-paradox-website") if os.path.isdir(os.path.join(ROOT, "social-paradox-website")) else ROOT
 
 SHARED = {
     "CHECK": P.CHECK_SVG,
@@ -123,15 +125,16 @@ def main():
         slug = SLUGS[fname]
         html = (P.head(title, desc, slug=slug)
                 + header_html
-n                + '<main id="main">' + body_html + "</main>"
+                + '<main id="main">' + body_html + "</main>"
                 + P.footer())
         write(fname, html)
 
+    today = datetime.date.today().isoformat()
     urls = []
     for fname, _, _, _, _ in PAGES:
         loc = f"{P.SITE_URL}/{SLUGS[fname]}" if SLUGS[fname] else f"{P.SITE_URL}/"
         urls.append(f"  <url><loc>{loc}</loc>"
-                    f"<lastmod>2026-12-07</lastmod>"
+                    f"<lastmod>{today}</lastmod>"
                     f"<priority>{'1.0' if fname == 'index.html' else '0.8'}</priority></url>")
     write("sitemap.xml", SITEMAP.format(urls="\n".join(urls)))
     write("robots.txt", ROBOTS)

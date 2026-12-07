@@ -10,6 +10,8 @@ Copy rules enforced here:
 - No fake case studies, apps, portals or platform claims.
 """
 
+from sp_partials import REEL_GALLERY, reel_card, reel_player
+
 SHARED = dict()  # populated by build script
 
 
@@ -56,29 +58,6 @@ def _split_right(title_html, text, bullets, art, chip, label, link_label="Start 
         <span class="vf-label">{label}</span>
       </div>
       <span class="vf-chip">{chip}</span>
-    </div>
-  </div>
-</section>
-"""
-
-
-def _split_left(title_html, text, bullets, art, chip, label):
-    checks = "".join(f"<li>{SHARED['CHECK']}{b}</li>" for b in bullets)
-    return f"""
-<section class="section" style="padding-top:0">
-  <div class="container split">
-    <div class="visual-frame reveal-left" style="order:1">
-      <div class="vf-art {art}"><div class="vf-grid"></div>
-        <div class="vf-ring" style="width:46%; aspect-ratio:1; bottom:-14%; left:-8%"></div>
-        <span class="vf-label">{label}</span>
-      </div>
-      <span class="vf-chip">{chip}</span>
-    </div>
-    <div class="split-copy" style="order:2">
-      <span class="eyebrow reveal-right">How it works</span>
-      <h2 class="h-md reveal-right" style="--d:.08s">{title_html}</h2>
-      <p class="lead reveal-right" style="--d:.14s">{text}</p>
-      <ul class="check-list reveal-right" style="--d:.2s">{checks}</ul>
     </div>
   </div>
 </section>
@@ -320,20 +299,32 @@ def paid_ads_body():
 # PAGE 02 — CONTENT PRODUCTION
 # ----------------------------------------------------------------------------
 
-def _project_card(name, industry, text, stats, art, label, delay=0):
+def _project_card(name, industry, text, stats, art, label, video_slug=None, delay=0):
     stats_html = "".join(f"<div><b>{v}</b><small>{l}</small></div>" for v, l in stats)
+    if video_slug:
+        visual = (
+            f'<div class="sc-visual has-video">'
+            f'<video class="reel-video" controls playsinline preload="none" '
+            f'poster="assets/media/{video_slug}.jpg" aria-label="{name} video">'
+            f'<source src="assets/media/{video_slug}.mp4" type="video/mp4">'
+            f'</video></div>'
+        )
+    else:
+        visual = (
+            f'<div class="sc-visual"><div class="sc-art {art}"><div class="art-grid"></div>'
+            f'<span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>'
+            f'</div></div>'
+        )
     return f"""
-<div class="work-card reveal" style="--d:{delay}s">
-  <div class="sc-visual"><div class="sc-art {art}"><div class="art-grid"></div>
-    <span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>
-  </div></div>
+<article class="work-card reveal" style="--d:{delay}s">
+  {visual}
   <div class="sc-body">
     <span class="art-chip" style="position:static">{industry}</span>
     <h3 class="h-sm">{name}</h3>
     <p>{text}</p>
     <div class="story-stats">{stats_html}</div>
   </div>
-</div>"""
+</article>"""
 
 
 def content_production_body():
@@ -346,17 +337,29 @@ def content_production_body():
         '<span class="meta-pill">Track record <span>600+ videos produced</span></span>',
         cta_label="Let's Create Something",
     )
-    split1 = _split_right(
-        'Content people <span class="accent">actually watch</span>',
-        "Most business content gets scrolled past in half a second. We plan, script, shoot and edit videos and photos that give people a reason to stop \u2014 built around what makes your business genuinely worth watching.",
-        [
-            "Short-form video and Instagram reels, planned around hooks that hold attention",
-            "Brand films and promotional videos that tell your story properly",
-            "Product, food and business photography shot on location",
-            "Scripts, captions and creative concepts \u2014 not just footage",
-        ],
-        "vf-lav", "Production \u00b7 End to end", "CONCEPT<br>TO EDIT",
-    )
+    split1 = f"""
+<section class="section">
+  <div class="container split">
+    <div class="split-copy">
+      <span class="eyebrow reveal-left">The approach</span>
+      <h2 class="h-md reveal-left" style="--d:.08s">Content people <span class="accent">actually watch</span></h2>
+      <p class="lead reveal-left" style="--d:.14s">Most business content gets scrolled past in half a second. We plan, script, shoot and edit videos and photos that give people a reason to stop \u2014 built around what makes your business genuinely worth watching.</p>
+      <ul class="check-list reveal-left" style="--d:.2s">
+        <li>{SHARED['CHECK']}Short-form video and Instagram reels, planned around hooks that hold attention</li>
+        <li>{SHARED['CHECK']}Brand films and promotional videos that tell your story properly</li>
+        <li>{SHARED['CHECK']}Product, food and business photography shot on location</li>
+        <li>{SHARED['CHECK']}Scripts, captions and creative concepts \u2014 not just footage</li>
+      </ul>
+      <a class="link-arrow reveal-left" style="--d:.26s" href="contact.html">Start a project
+        <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="showreel-wrap reveal-right" style="--d:.15s">
+      {reel_player("showreel", "Social Paradox production showreel", preload="metadata")}
+      <span class="vf-chip">Showreel \u00b7 Concept to final edit</span>
+    </div>
+  </div>
+</section>
+"""
     slider = _dark_slider(
         "What we produce",
         'One team, <span class="accent">every format</span>',
@@ -395,27 +398,34 @@ def content_production_body():
             "SUKOON BIRYANI", "Hospitality \u00b7 Chandrapur",
             "Founder-led films that introduced the people behind the brand \u2014 and helped Chandrapur tell two almost-identical outlets apart.",
             [("2.4x", "local search &amp; DMs"), ("+62%", "repeat dine-in orders"), ("+18K", "local followers")],
-            "vf-accent", "FOUNDERS<br>FIRST", 0.05),
+            "vf-accent", "FOUNDERS<br>FIRST", "sukoon-biryani", 0.05),
         _project_card(
             "THE MANGO TREE", "Concept Caf\u00e9 \u00b7 Chandrapur",
             "A one-month pre-launch content campaign \u2014 shot and produced while the cafe was still under construction.",
             [("600K+", "organic views, zero ads"), ("250+", "opening-night guests"), ("35\u201340K", "engagements in 1 month")],
-            "vf-lav", "10 PM<br>LAUNCH", 0.13),
+            "vf-lav", "10 PM<br>LAUNCH", "mango-tree", 0.13),
         _project_card(
             "CCADD CENTRE", "Healthcare \u00b7 Chandrapur",
             "A complete content shoot for the centre \u2014 from concept to execution, capturing compassion, care and awareness.",
             [("Full", "production shoot"), ("Concept", "to final edit"), ("100%", "client-approved")],
-            "vf-dark", "CARE ON<br>CAMERA", 0.21),
+            "vf-dark", "CARE ON<br>CAMERA", None, 0.21),
     ])
-    projects_tail = """
-      <a class="work-card reveal" style="--d:.28s; display:flex; align-items:center; justify-content:center; text-align:center" href="work.html">
-        <div class="sc-body" style="padding:40px 30px">
-          <h3 class="h-sm">Want the full stories?</h3>
-          <p style="margin:8px 0 18px">Each case study \u2014 challenge, approach and outcome \u2014 lives on the Work page.</p>
-          <span class="btn btn-ink" style="display:inline-flex">View all work
-            <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    featured_reels = "".join(
+        reel_card(slug, title, cat, cap, (k % 3) * 0.06)
+        for k, (slug, title, cat, cap) in enumerate(REEL_GALLERY[1:4])
+    )
+    projects_tail = f"""
+      <a class="work-card reveal" style="--d:.28s; display:flex; align-items:center; justify-content:center; text-align:center" href="work.html#reels">
+        <div class="sc-body" style="padding:40px 30px; align-items:center">
+          <h3 class="h-sm">Want to watch all 11 reels?</h3>
+          <p style="margin:8px 0 18px">Hospitality, food, fashion, weddings, narrative films and creator shoots live on the Work page.</p>
+          <span class="btn btn-ink" style="display:inline-flex">View all reels
+            <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
       </a>
+    </div>
+    <div class="reel-grid" style="margin-top:var(--spacing-7)">
+      {featured_reels}
     </div>
   </div>
 </section>"""

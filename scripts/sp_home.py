@@ -34,15 +34,15 @@ WORK_CARDS = [
     ("SUKOON BIRYANI", "Hospitality \u00b7 Chandrapur", "Content Production &amp; Social",
      "Founder-led content that introduced the people behind two outlets with almost the same name.",
      [("2.4x", "local search &amp; DMs"), ("+62%", "repeat dine-in orders"), ("+18K", "local followers")],
-     "vf-accent", "FOUNDERS<br>FIRST"),
+     "vf-accent", "FOUNDERS<br>FIRST", "sukoon-biryani", "work.html#sukoon-biryani"),
     ("THE MANGO TREE", "Concept Caf\u00e9 \u00b7 Chandrapur", "Launch Campaign",
      "A one-month organic pre-launch campaign for a 150+ seat cafe \u2014 with zero paid ads.",
      [("600K+", "organic views"), ("250+", "opening-night guests"), ("35\u201340K", "engagements in 1 month")],
-     "vf-lav", "10 PM<br>LAUNCH"),
+     "vf-lav", "10 PM<br>LAUNCH", "mango-tree", "work.html#the-mango-tree"),
     ("CCADD CENTRE", "Healthcare \u00b7 Chandrapur", "Content Production",
      "A complete content shoot capturing compassion, care and awareness \u2014 concept to final edit.",
      [("Full", "production shoot"), ("Concept", "to execution"), ("100%", "client-approved")],
-     "vf-dark", "CARE ON<br>CAMERA"),
+     "vf-dark", "CARE ON<br>CAMERA", None, "work.html#ccadd-centre"),
 ]
 
 STEPS = [
@@ -78,14 +78,14 @@ PHONE_FEED = """
 <div class="phone reveal-scale" style="--d:.25s">
   <div class="screen">
     <div class="notch"></div>
+    <video class="phone-reel" data-hero-reel muted loop playsinline preload="metadata" poster="assets/media/showreel.jpg" aria-label="Social Paradox agency production showreel">
+      <source src="assets/media/showreel.mp4" type="video/mp4">
+    </video>
     <div class="mock-top">
       <div class="mock-ava"></div>
-      <span class="mock-handle">socialparadox</span>
-      <span class="mock-menu">\u22ee</span>
+      <span class="mock-handle">@social.paradox_</span>
+      <button class="reel-mute-btn" type="button" data-mute-toggle aria-label="Unmute showreel" aria-pressed="false">Sound off</button>
     </div>
-    <div class="mock-post"></div>
-    <div class="mock-actions"><span class="mock-bar"></span><span class="mock-bar short"></span><span class="mock-bar"></span></div>
-    <div class="mock-caption"><i></i><i></i></div>
   </div>
 </div>
 """
@@ -319,22 +319,34 @@ def body():
 """
 
 
-def work_card(name, industry, cat, text, stats, art, label, delay=0):
+def work_card(name, industry, cat, text, stats, art, label, video_slug=None, href="work.html", delay=0):
     stats_html = "".join(f"<div><b>{v}</b><small>{l}</small></div>" for v, l in stats)
+    if video_slug:
+        visual = (
+            f'<div class="sc-visual has-video">'
+            f'<video class="reel-video" controls playsinline preload="none" '
+            f'poster="assets/media/{video_slug}.jpg" aria-label="{name} video">'
+            f'<source src="assets/media/{video_slug}.mp4" type="video/mp4">'
+            f'</video></div>'
+        )
+    else:
+        visual = (
+            f'<div class="sc-visual"><div class="sc-art {art}"><div class="art-grid"></div>'
+            f'<span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>'
+            f'</div></div>'
+        )
     return f"""
-<a class="work-card reveal" style="--d:{delay}s" href="work.html">
-  <div class="sc-visual"><div class="sc-art {art}"><div class="art-grid"></div>
-    <span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>
-  </div></div>
+<article class="work-card reveal" style="--d:{delay}s">
+  {visual}
   <div class="sc-body">
     <span class="art-chip" style="position:static">{industry}</span>
     <h3 class="h-sm">{name}</h3>
     <p>{text}</p>
     <div class="story-stats">{stats_html}</div>
-    <span class="link-arrow">See the case study
-      <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <a class="link-arrow" href="{href}">See the case study
+      <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
-</a>"""
+</article>"""
 
 
 def build(html, phone, badge, marquee_clients, cap_cards, work_cards, step_rows, reason_cards, cta, t_quote, t_name, t_place):
@@ -357,8 +369,8 @@ def render(partials):
     )
 
     work_cards = "".join(
-        work_card(name, ind, cat, text, stats, art, label, k * 0.08)
-        for k, (name, ind, cat, text, stats, art, label) in enumerate(WORK_CARDS)
+        work_card(name, ind, cat, text, stats, art, label, vslug, href, k * 0.08)
+        for k, (name, ind, cat, text, stats, art, label, vslug, href) in enumerate(WORK_CARDS)
     )
 
     step_rows = "".join(

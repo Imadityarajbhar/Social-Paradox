@@ -6,6 +6,8 @@
 (function () {
   "use strict";
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ---------- Sticky header ---------- */
   const header = document.querySelector(".site-header");
   const onScroll = () => {
@@ -17,37 +19,54 @@
 
   /* ---------- Mobile menu ---------- */
   const burger = document.querySelector(".burger");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    if (burger) burger.setAttribute("aria-expanded", open ? "true" : "false");
+    if (mobileMenu) mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
   if (burger) {
-    burger.addEventListener("click", () => {
-      const open = document.body.classList.toggle("menu-open");
-      burger.setAttribute("aria-expanded", open ? "true" : "false");
-      document.body.style.overflow = open ? "hidden" : "";
-    });
+    burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
     document.querySelectorAll(".mobile-menu a").forEach((a) =>
-      a.addEventListener("click", () => {
-        document.body.classList.remove("menu-open");
-        document.body.style.overflow = "";
-      })
+      a.addEventListener("click", () => setMenu(false))
     );
   }
 
-  /* ---------- Dropdown tap support (touch) ---------- */
+  /* ---------- Dropdown tap support (touch) + keyboard escape ---------- */
+  const closeDropdowns = () => {
+    document.querySelectorAll(".nav-item.open-tap").forEach((item) => {
+      item.classList.remove("open-tap");
+      const link = item.querySelector(":scope > .nav-link[aria-expanded]");
+      if (link) link.setAttribute("aria-expanded", "false");
+    });
+  };
   document.querySelectorAll(".nav-item > .nav-link").forEach((link) => {
     link.addEventListener("click", (e) => {
       const item = link.parentElement;
       const dd = item.querySelector(".dropdown");
       if (dd && window.matchMedia("(hover: none)").matches) {
         e.preventDefault();
-        document.querySelectorAll(".nav-item").forEach((i) => {
-          if (i !== item) i.classList.remove("open-tap");
-        });
-        item.classList.toggle("open-tap");
+        const willOpen = !item.classList.contains("open-tap");
+        closeDropdowns();
+        if (willOpen) {
+          item.classList.add("open-tap");
+          link.setAttribute("aria-expanded", "true");
+        }
       }
     });
   });
-  const style = document.createElement("style");
-  style.textContent = ".nav-item.open-tap .dropdown{opacity:1;visibility:visible;transform:translateY(0)}";
-  document.head.appendChild(style);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-item")) closeDropdowns();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (document.body.classList.contains("menu-open")) {
+      setMenu(false);
+      if (burger) burger.focus();
+    }
+    closeDropdowns();
+  });
 
   /* ---------- Scroll reveal ---------- */
   const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale");
@@ -76,6 +95,10 @@
         const decimals = (el.dataset.count.split(".")[1] || "").length;
         const suffix = el.dataset.suffix || "";
         const prefix = el.dataset.prefix || "";
+        if (reducedMotion) {
+          el.textContent = prefix + target.toFixed(decimals) + suffix;
+          return;
+        }
         const dur = 1600;
         const t0 = performance.now();
         const tick = (t) => {
@@ -139,7 +162,7 @@
 
   /* ---------- Hero parallax float on mouse ---------- */
   const heroVisual = document.querySelector(".hero-visual");
-  if (heroVisual && window.matchMedia("(hover: hover)").matches) {
+  if (heroVisual && !reducedMotion && window.matchMedia("(hover: hover)").matches) {
     const layers = heroVisual.querySelectorAll(".float-card");
     window.addEventListener("mousemove", (e) => {
       const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
@@ -150,12 +173,69 @@
       });
     });
   }
+  /* ---------- Hero reel & single-active video playback ---------- */
+  const heroReel = document.querySelector("[data-hero-reel]");
+  const muteBtn = document.querySelector("[data-mute-toggle]");
+  if (heroReel) {
+    if (!reducedMotion) {
+      const p = heroReel.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+    if (muteBtn) {
+      const syncMute = () => {
+        const unmuted = !heroReel.muted;
+        muteBtn.setAttribute("aria-pressed", unmuted ? "true" : "false");
+        muteBtn.setAttribute("aria-label", unmuted ? "Mute showreel" : "Unmute showreel");
+        muteBtn.textContent = unmuted ? "Sound on" : "Sound off";
+      };
+      muteBtn.addEventListener("click", () => {
+        heroReel.muted = !heroReel.muted;
+        if (!heroReel.muted && heroReel.paused) heroReel.play().catch(() => {});
+        syncMute();
+      });
+      syncMute();
+    }
+  }
+  const allVideos = document.querySelectorAll("video[controls]");
+  allVideos.forEach((vid) => {
+    vid.addEventListener("play", () => {
+      allVideos.forEach((other) => {
+        if (other !== vid && !other.paused) other.pause();
+      });
+      if (heroReel && !heroReel.muted) {
+        heroReel.muted = true;
+        if (muteBtn) {
+          muteBtn.setAttribute("aria-pressed", "false");
+          muteBtn.setAttribute("aria-label", "Unmute showreel");
+          muteBtn.textContent = "Sound off";
+        }
+      }
+    });
+  });
+
   /* ---------- Contact form (composes a real mailto submission) ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
     const CONTACT_EMAIL = "contact@socialparadox.in";
     const err = form.querySelector("#cf-error");
     const ok = form.querySelector("#cf-success");
+    const nameEl = form.querySelector("#cf-name");
+    const emailEl = form.querySelector("#cf-email");
+    const msgEl = form.querySelector("#cf-msg");
+    const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+    [nameEl, emailEl, msgEl].forEach((field) => {
+      if (!field) return;
+      field.addEventListener("input", () => {
+        const v = field.value.trim();
+        const valid = field === emailEl ? isEmail(v) : Boolean(v);
+        if (valid) field.removeAttribute("aria-invalid");
+        if (err && !err.hidden && nameEl.value.trim() && isEmail(emailEl.value.trim()) && msgEl.value.trim()) {
+          err.hidden = true;
+        }
+      });
+    });
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const data = new FormData(form);
@@ -163,10 +243,21 @@
       const name = val("name");
       const email = val("email");
       const msg = val("message");
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!name || !emailOk || !msg) {
+      const invalid = [
+        [!name, nameEl],
+        [!isEmail(email), emailEl],
+        [!msg, msgEl],
+      ];
+      invalid.forEach(([bad, el]) => {
+        if (!el) return;
+        if (bad) el.setAttribute("aria-invalid", "true");
+        else el.removeAttribute("aria-invalid");
+      });
+      const firstBad = invalid.find(([bad]) => bad);
+      if (firstBad) {
         if (err) err.hidden = false;
         if (ok) ok.hidden = true;
+        if (firstBad[1]) firstBad[1].focus();
         return;
       }
       if (err) err.hidden = true;

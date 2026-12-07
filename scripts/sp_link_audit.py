@@ -6,7 +6,8 @@ import re
 import sys
 from html.parser import HTMLParser
 
-SITE = "/home/z/my-project/social-paradox-website"
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(_ROOT, "social-paradox-website") if os.path.isdir(os.path.join(_ROOT, "social-paradox-website")) else _ROOT
 PAGES = ["index.html", "paid-advertising.html", "content-production.html",
          "website-development.html", "work.html", "about.html", "contact.html"]
 

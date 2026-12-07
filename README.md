@@ -43,7 +43,7 @@ Plus `sitemap.xml` and `robots.txt` (canonical base: `https://www.socialparadox.
 The site is generated from Python partials (keeps header/footer/CTA identical across pages):
 
 ```bash
-python3 scripts/build_site.py     # regenerates all pages into social-paradox-website/
+python3 ../scripts/build_site.py     # regenerates all pages into this folder
 ```
 
 To preview:
@@ -57,20 +57,11 @@ python3 -m http.server 3000
 ## Structure
 
 ```
-social-paradox-website/
-  assets/
-    css/styles.css   # full design system (layout, components, animations, responsive)
-    js/main.js       # sticky header, mobile menu, reveals, counters, sliders, FAQ, form
-  *.html             # seven pages sharing the same header / footer partials
-  sitemap.xml, robots.txt
-scripts/
-  build_site.py      # assembles the 7 pages from shared partials
-  sp_partials.py     # verified business data, head/header/footer/CTA/marquee partials
-  sp_home.py         # home page body
-  sp_services.py     # the three core service pages
-  sp_pages.py        # work, about and contact pages
-  sp_preview_server.py    # local preview server (no-cache HTML)
-  sp_link_audit.py, sp_resp_audit.sh   # QA scripts
+assets/
+  css/styles.css   # full design system (layout, components, animations, responsive)
+  js/main.js       # sticky header, mobile menu, reveals, counters, sliders, FAQ, form
+*.html             # seven pages sharing the same header / footer partials
+sitemap.xml, robots.txt
 ```
 
 ## Tech

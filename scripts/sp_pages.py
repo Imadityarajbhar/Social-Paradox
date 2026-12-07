@@ -10,7 +10,8 @@ No fictional clients, no invented performance numbers.
 SHARED = dict()  # populated by build script
 
 from sp_partials import (EMAIL, ADDRESS, MAPS_URL, INSTAGRAM, INSTAGRAM_HANDLE,
-                         whatsapp_href, WHATSAPP_DISPLAY)
+                         whatsapp_href, WHATSAPP_DISPLAY, REEL_GALLERY,
+                         reel_player, reel_card)
 
 # ----------------------------------------------------------------------------
 # WORK
@@ -37,30 +38,38 @@ def work_body():
 {marq}
 
 <!-- ================= CASE STUDY 01 — SUKOON BIRYANI ================= -->
-<section class="section">
+<section class="section" id="sukoon-biryani">
   <div class="container">
     <div class="case-card reveal-scale">
-      <div class="case-head">
-        <span class="art-chip" style="position:static">Hospitality \u00b7 Chandrapur \u00b7 ~4 months</span>
-        <h2 class="h-md">Meet the people behind <span class="accent">Sukoon Biryani</span></h2>
-      </div>
-      <div class="case-cols">
-        <div class="case-col">
-          <b class="case-label">The challenge</b>
-          <p>Two outlets in the same city, with almost the same name. Customers couldn't tell them apart \u2014 and the people behind the food were invisible online.</p>
-        </div>
-        <div class="case-col">
-          <b class="case-label">Our approach</b>
-          <p>Founder-led content production: introducing the people behind Sukoon Biryani, so local customers connected with the originals \u2014 not just a name.</p>
-        </div>
-        <div class="case-col">
-          <b class="case-label">The outcome</b>
-          <p>Reported by the business over roughly four months:</p>
-          <div class="story-stats">
-            <div><b>2.4x</b><small>local search &amp; DMs</small></div>
-            <div><b>+62%</b><small>repeat dine-in orders</small></div>
-            <div><b>+18K</b><small>local followers</small></div>
+      <div class="case-with-media">
+        <div>
+          <div class="case-head">
+            <span class="art-chip" style="position:static">Hospitality \u00b7 Chandrapur \u00b7 ~4 months</span>
+            <h2 class="h-md">Meet the people behind <span class="accent">Sukoon Biryani</span></h2>
           </div>
+          <div class="case-cols" style="margin-top:var(--spacing-6)">
+            <div class="case-col">
+              <b class="case-label">The challenge</b>
+              <p>Two outlets in the same city, with almost the same name. Customers couldn't tell them apart \u2014 and the people behind the food were invisible online.</p>
+            </div>
+            <div class="case-col">
+              <b class="case-label">Our approach</b>
+              <p>Founder-led content production: introducing the people behind Sukoon Biryani, so local customers connected with the originals \u2014 not just a name.</p>
+            </div>
+            <div class="case-col">
+              <b class="case-label">The outcome</b>
+              <p>Reported by the business over roughly four months:</p>
+              <div class="story-stats">
+                <div><b>2.4x</b><small>local search &amp; DMs</small></div>
+                <div><b>+62%</b><small>repeat dine-in orders</small></div>
+                <div><b>+18K</b><small>local followers</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="case-media">
+          {reel_player("sukoon-biryani", "Sukoon Biryani Dastan'e Sukoon reel")}
+          <small class="case-media-cap">Dastan'e Sukoon \u2014 Part 1</small>
         </div>
       </div>
     </div>
@@ -68,30 +77,38 @@ def work_body():
 </section>
 
 <!-- ================= CASE STUDY 02 — THE MANGO TREE ================= -->
-<section class="section" style="padding-top:0">
+<section class="section" id="the-mango-tree" style="padding-top:0">
   <div class="container">
     <div class="case-card reveal-scale">
-      <div class="case-head">
-        <span class="art-chip" style="position:static">Concept Caf\u00e9 \u00b7 Chandrapur \u00b7 1-month pre-launch</span>
-        <h2 class="h-md">600K+ organic views and a <span class="accent">250+ guest launch</span> at 10 PM</h2>
-      </div>
-      <div class="case-cols">
-        <div class="case-col">
-          <b class="case-label">The challenge</b>
-          <p>A 150+ seat concept cafe opening soon \u2014 with no customer base yet, and a launch night that needed to be full from day one.</p>
-        </div>
-        <div class="case-col">
-          <b class="case-label">Our approach</b>
-          <p>While The Mango Tree was still under construction, we ran a one-month organic hype campaign \u2014 planned content, produced reels and built anticipation with zero paid ads.</p>
-        </div>
-        <div class="case-col">
-          <b class="case-label">The outcome</b>
-          <p>Measured across the one-month pre-launch campaign:</p>
-          <div class="story-stats">
-            <div><b>600K+</b><small>organic views (zero ads)</small></div>
-            <div><b>250+</b><small>10 PM launch footfall (150+ seats)</small></div>
-            <div><b>35\u201340K</b><small>organic engagements in 1 month</small></div>
+      <div class="case-with-media">
+        <div>
+          <div class="case-head">
+            <span class="art-chip" style="position:static">Concept Caf\u00e9 \u00b7 Chandrapur \u00b7 1-month pre-launch</span>
+            <h2 class="h-md">600K+ organic views and a <span class="accent">250+ guest launch</span> at 10 PM</h2>
           </div>
+          <div class="case-cols" style="margin-top:var(--spacing-6)">
+            <div class="case-col">
+              <b class="case-label">The challenge</b>
+              <p>A 150+ seat concept cafe opening soon \u2014 with no customer base yet, and a launch night that needed to be full from day one.</p>
+            </div>
+            <div class="case-col">
+              <b class="case-label">Our approach</b>
+              <p>While The Mango Tree was still under construction, we ran a one-month organic hype campaign \u2014 planned content, produced reels and built anticipation with zero paid ads.</p>
+            </div>
+            <div class="case-col">
+              <b class="case-label">The outcome</b>
+              <p>Measured across the one-month pre-launch campaign:</p>
+              <div class="story-stats">
+                <div><b>600K+</b><small>organic views (zero ads)</small></div>
+                <div><b>250+</b><small>10 PM launch footfall (150+ seats)</small></div>
+                <div><b>35\u201340K</b><small>organic engagements in 1 month</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="case-media">
+          {reel_player("mango-tree", "Mango Matcha at The Mango Tree reel")}
+          <small class="case-media-cap">Mango Matcha \u2014 Signature Menu Reel</small>
         </div>
       </div>
     </div>
@@ -99,7 +116,7 @@ def work_body():
 </section>
 
 <!-- ================= CCADD CENTRE — PRODUCTION + TESTIMONIAL ================= -->
-<section class="section" style="padding-top:0">
+<section class="section" id="ccadd-centre" style="padding-top:0">
   <div class="container split" style="align-items:flex-start">
     <div class="split-copy">
       <span class="eyebrow reveal-left">Content production \u00b7 Healthcare</span>
@@ -117,6 +134,20 @@ def work_body():
         <blockquote>Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for \u2014 compassion, care, and awareness. From concept to execution, everything was handled smoothly and with great attention to detail. The team was punctual, cooperative, and highly skilled in showcasing our work through visually engaging and meaningful content. We truly appreciate their efforts in helping us connect with our audience in such an impactful way. Highly recommended for any healthcare or institutional branding projects!</blockquote>
         <p class="q-by">CCADD Centre \u00b7 Chandrapur</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REELS & PRODUCTIONS ================= -->
+<section class="section" id="reels" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal">Video productions</span>
+      <h2 class="h-lg reveal" style="--d:.08s">Reels &amp; films <span class="accent">we've shipped.</span></h2>
+      <p class="lead reveal" style="--d:.14s">Real vertical reels, brand stories, hospitality showcases, wedding highlights and creator shoots \u2014 ready to watch with sound.</p>
+    </div>
+    <div class="reel-grid">
+      {"".join(reel_card(slug, title, cat, cap, (k % 3) * 0.06) for k, (slug, title, cat, cap) in enumerate(REEL_GALLERY))}
     </div>
   </div>
 </section>
@@ -322,7 +353,7 @@ def contact_body():
       <span class="eyebrow reveal-left">Start a project</span>
       <h2 class="h-md reveal-left" style="--d:.08s">Tell us what<br>you're <span class="accent">building.</span></h2>
       <p class="lead reveal-left" style="--d:.14s">Fill this in and your email app will open with your message ready to send to our team \u2014 nothing is stored on this website.</p>
-      <p class="lead reveal-left" style="--d:.18s">Prefer email directly? Write to <a href="mailto:{EMAIL}" style="color:var(--accent); font-weight:600">{EMAIL}</a> and we'll get back to you.</p>
+      <p class="lead reveal-left" style="--d:.18s">Prefer email directly? Write to <a href="mailto:{EMAIL}" style="color:var(--accent-dark); font-weight:600; text-decoration:underline">{EMAIL}</a> and we'll get back to you.</p>
     </div>
     <form class="cform reveal-right" style="--d:.15s" id="contact-form" novalidate>
       <div class="form-row">
@@ -356,10 +387,10 @@ def contact_body():
         <label for="cf-msg">Your message<b>*</b></label>
         <textarea id="cf-msg" name="message" rows="5" required placeholder="Tell us about your business, your goal, and any timeline you have in mind..."></textarea>
       </div>
-      <p class="form-error" id="cf-error" hidden>Please fill in your name, a valid email, and a short message.</p>
+      <p class="form-error" id="cf-error" role="alert" aria-live="polite" hidden>Please fill in your name, a valid email, and a short message.</p>
       <button class="btn btn-accent btn-lg" type="submit">Start a Conversation
-        <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <p class="form-success" id="cf-success" hidden>Your email app should open now with your message ready. If it didn't, write to us directly at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+        <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="form-success" id="cf-success" role="status" aria-live="polite" hidden>Your email app should open now with your message ready. If it didn't, write to us directly at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     </form>
   </div>
 </section>

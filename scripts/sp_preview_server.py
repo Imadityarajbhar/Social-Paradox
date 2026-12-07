@@ -6,11 +6,13 @@ Cache-Control: no-store for HTML documents so the preview always reflects
 the latest build (the old stock http.server allowed heuristic caching, which
 is why the public preview kept showing the previous version).
 """
+import os
 import http.server
 import socketserver
 import functools
 
-ROOT = "/home/z/my-project/social-paradox-website"
+_BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(_BASE, "social-paradox-website") if os.path.isdir(os.path.join(_BASE, "social-paradox-website")) else _BASE
 PORT = 3000
 
 

@@ -50,22 +50,22 @@ def contact_secondary():
 # ---------------------------------------------------------------- svg snippets
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-           "%3Ccircle cx='32' cy='32' r='30' fill='%23101d1c'/%3E"
-           "%3Cpath d='M32 4a28 28 0 0 1 0 56z' fill='%23f8452c'/%3E"
-           "%3Ccircle cx='32' cy='32' r='9' fill='%23f4efeb'/%3E%3C/svg%3E")
+           "%3Ccircle cx='32' cy='32' r='30' fill='%231c0c36'/%3E"
+           "%3Cpath d='M32 4a28 28 0 0 1 0 56z' fill='%2333cc66'/%3E"
+           "%3Ccircle cx='32' cy='32' r='9' fill='%23ffffff'/%3E%3C/svg%3E")
 
 LOGO_SVG = """
 <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-  <circle cx="32" cy="32" r="30" fill="#101d1c"/>
-  <path d="M32 2a30 30 0 0 1 0 60z" fill="#f8452c"/>
-  <circle cx="32" cy="32" r="10" fill="#f4efeb"/>
-  <circle cx="32" cy="32" r="4.5" fill="#101d1c"/>
+  <circle cx="32" cy="32" r="30" fill="#1c0c36"/>
+  <path d="M32 2a30 30 0 0 1 0 60z" fill="#33cc66"/>
+  <circle cx="32" cy="32" r="10" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="4.5" fill="#1c0c36"/>
 </svg>
 """
 
 ARROW_SVG = '<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHEV_SVG = '<svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-CHECK_SVG = '<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+CHECK_SVG = '<span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 
 BADGE_TEXT_DEFAULT = "SOCIAL PARADOX \u2022 ADVERTISE \u2022 CREATE \u2022 BUILD \u2022 "
 
@@ -100,6 +100,7 @@ def local_business_jsonld():
                         "paid advertising, content production and website development."),
         "url": SITE_URL,
         "email": EMAIL,
+        "telephone": f"+{WHATSAPP_NUMBER}",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Akar Layout, Byramji Town",
@@ -122,8 +123,8 @@ def head(title, description, slug="", jsonld=True):
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
-<meta property="og:site_name" content="Social Paradox">
-<meta name="canonical" content="{canon}">"""
+<meta property="og:image" content="{SITE_URL}/assets/media/showreel.jpg">
+<meta property="og:site_name" content="Social Paradox">"""
     ld = local_business_jsonld() if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -137,7 +138,7 @@ def head(title, description, slug="", jsonld=True):
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <noscript><style>.reveal,.reveal-left,.reveal-right,.reveal-scale{{opacity:1 !important;transform:none !important}}</style></noscript>
 {ld}
@@ -168,7 +169,7 @@ def header(active=""):
           <a href="website-development.html"><span class="dot">03</span> Website Development</a>
           <div class="dd-div"></div>
           <a href="index.html#capabilities"><span class="dot">+</span> More ways we help</a>
-          <div class="dd-note">Not sure what you need? <a href="contact.html" style="color:var(--accent)">Talk to us</a> and we'll figure it out together.</div>
+          <div class="dd-note">Not sure what you need? <a href="contact.html">Talk to us</a> and we'll figure it out together.</div>
         </div>"""
 
     items = []
@@ -176,7 +177,7 @@ def header(active=""):
         if key == "services":
             items.append(f"""
       <div class="nav-item">
-        <a class="nav-link {nav_cls('services')}" href="index.html#services" aria-haspopup="true">Services {CHEV_SVG}</a>
+        <a class="nav-link {nav_cls('services')}" href="index.html#services" aria-haspopup="true" aria-expanded="false">Services {CHEV_SVG}</a>
         {services_dropdown}
       </div>""")
         else:
@@ -197,7 +198,7 @@ def header(active=""):
 
     <div class="header-actions">
       <a class="btn btn-accent" href="contact.html">Start a Project {ARROW_SVG}</a>
-      <button class="burger" aria-label="Open menu" aria-expanded="false">
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -205,7 +206,7 @@ def header(active=""):
 </header>
 
 <!-- Mobile menu -->
-<div class="mobile-menu">
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
   <a class="mm-link" style="--d:.06s" href="index.html"><span class="idx">01</span> Home</a>
   <a class="mm-link" style="--d:.11s" href="paid-advertising.html"><span class="idx">02</span> Paid Advertising</a>
   <a class="mm-link" style="--d:.16s" href="content-production.html"><span class="idx">03</span> Content Production</a>
@@ -231,7 +232,7 @@ def badge_svg(text=BADGE_TEXT_DEFAULT, uid="b1"):
     <span class="badge-core">
       <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="4"/>
-        <path d="M32 2a30 30 0 0 1 0 60z" fill="#f8452c" stroke="none"/>
+        <path d="M32 2a30 30 0 0 1 0 60z" fill="#33cc66" stroke="none"/>
         <circle cx="32" cy="32" r="8" fill="currentColor"/>
       </svg>
     </span>"""
@@ -241,7 +242,7 @@ def badge_svg(text=BADGE_TEXT_DEFAULT, uid="b1"):
 PILLAR_ITEMS = ["ADVERTISE", "CREATE", "BUILD"]
 CLIENT_ITEMS = ["SUKOON BIRYANI", "THE MANGO TREE", "CCADD CENTRE",
                 "HOSPITALITY", "EDUCATION", "MANUFACTURING",
-                "CAFS &amp; RESTAURANTS", "HEALTHCARE"]
+                "CAF\u00c9S &amp; RESTAURANTS", "HEALTHCARE"]
 
 
 def marquee(label="ADVERTISE. CREATE. BUILD.", items=None, dark=False):
@@ -289,6 +290,52 @@ def cta_box(kicker="LET'S TALK",
   </div>
 </section>
 """
+
+
+# ---------------------------------------------------------------- video reels
+
+REEL_GALLERY = [
+    ("showreel", "Agency Showreel", "Showreel \u00b7 Multi-Brand",
+     "A 29-second cut across hospitality, food, festive and narrative shoots."),
+    ("santkrupa-foods", "Santkrupa Foods", "Food &amp; Dining \u00b7 Testimonial",
+     "Customer voices and thali craft showcasing homestyle dining."),
+    ("hotel-rajwada", "Hotel Rajwada", "Hospitality \u00b7 Wedding Palace",
+     "Suite walkthrough crafted for family and wedding stays."),
+    ("fashion-editorial", "Floral Market Editorial", "Fashion \u00b7 Brand Film",
+     "Atmospheric outdoor ethnic-wear shoot on location."),
+    ("chandrapur-1am", "1 AM, Chandrapur", "Narrative \u00b7 Short Film",
+     "Night-time visual storytelling filmed at Chandrapur station."),
+    ("roka-glow", "The Glow of Roka", "Events \u00b7 Wedding Highlight",
+     "Candid celebration reel capturing styling and ceremony moments."),
+    ("roka-story", "Uniform to Roka", "Events \u00b7 Storytelling Reel",
+     "Sister-to-bride transition reel built around personal emotion."),
+    ("konkan-creator", "Konkan Road Trip", "Creator \u00b7 Travel Campaign",
+     "2,500 km Marathi creator travelogue from Chandrapur to Konkan."),
+    ("acciojob-campus", "AccioJob Campus Story", "EdTech \u00b7 Student Outcome",
+     "On-campus student placement interview and office walkthrough."),
+]
+
+
+def reel_player(slug, title, preload="none"):
+    return (
+        f'<div class="reel-frame">'
+        f'<video class="reel-video" controls playsinline preload="{preload}" '
+        f'poster="assets/media/{slug}.jpg" aria-label="{title} video">'
+        f'<source src="assets/media/{slug}.mp4" type="video/mp4">'
+        f'</video></div>'
+    )
+
+
+def reel_card(slug, title, category, caption, delay=0):
+    return f"""
+<article class="reel-card reveal" style="--d:{delay}s">
+  {reel_player(slug, title)}
+  <div class="reel-body">
+    <span class="art-chip">{category}</span>
+    <h3 class="h-sm">{title}</h3>
+    <p>{caption}</p>
+  </div>
+</article>"""
 
 # ---------------------------------------------------------------- footer
 
