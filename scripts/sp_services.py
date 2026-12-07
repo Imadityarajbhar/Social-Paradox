@@ -424,7 +424,7 @@ def content_production_body():
         </div>
       </a>
     </div>
-    <div class="reel-grid" style="margin-top:var(--spacing-7)">
+    <div class="reel-grid" style="margin-top:var(--spacing-8)">
       {featured_reels}
     </div>
   </div>

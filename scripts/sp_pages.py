@@ -47,7 +47,7 @@ def work_body():
             <span class="art-chip" style="position:static">Hospitality \u00b7 Chandrapur \u00b7 ~4 months</span>
             <h2 class="h-md">Meet the people behind <span class="accent">Sukoon Biryani</span></h2>
           </div>
-          <div class="case-cols" style="margin-top:var(--spacing-6)">
+          <div class="case-cols" style="margin-top:var(--spacing-5)">
             <div class="case-col">
               <b class="case-label">The challenge</b>
               <p>Two outlets in the same city, with almost the same name. Customers couldn't tell them apart \u2014 and the people behind the food were invisible online.</p>
@@ -86,7 +86,7 @@ def work_body():
             <span class="art-chip" style="position:static">Concept Caf\u00e9 \u00b7 Chandrapur \u00b7 1-month pre-launch</span>
             <h2 class="h-md">600K+ organic views and a <span class="accent">250+ guest launch</span> at 10 PM</h2>
           </div>
-          <div class="case-cols" style="margin-top:var(--spacing-6)">
+          <div class="case-cols" style="margin-top:var(--spacing-5)">
             <div class="case-col">
               <b class="case-label">The challenge</b>
               <p>A 150+ seat concept cafe opening soon \u2014 with no customer base yet, and a launch night that needed to be full from day one.</p>

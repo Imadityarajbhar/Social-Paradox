@@ -51,14 +51,14 @@ def contact_secondary():
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Ccircle cx='32' cy='32' r='30' fill='%231c0c36'/%3E"
-           "%3Cpath d='M32 4a28 28 0 0 1 0 56z' fill='%2333cc66'/%3E"
-           "%3Ccircle cx='32' cy='32' r='9' fill='%23ffffff'/%3E%3C/svg%3E")
+           "%3Cpath d='M32 4a28 28 0 0 1 0 56z' fill='%235ba49e'/%3E"
+           "%3Ccircle cx='32' cy='32' r='9' fill='%23f7f7f7'/%3E%3C/svg%3E")
 
 LOGO_SVG = """
 <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
   <circle cx="32" cy="32" r="30" fill="#1c0c36"/>
-  <path d="M32 2a30 30 0 0 1 0 60z" fill="#33cc66"/>
-  <circle cx="32" cy="32" r="10" fill="#ffffff"/>
+  <path d="M32 2a30 30 0 0 1 0 60z" fill="#5ba49e"/>
+  <circle cx="32" cy="32" r="10" fill="#f7f7f7"/>
   <circle cx="32" cy="32" r="4.5" fill="#1c0c36"/>
 </svg>
 """
@@ -232,7 +232,7 @@ def badge_svg(text=BADGE_TEXT_DEFAULT, uid="b1"):
     <span class="badge-core">
       <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="4"/>
-        <path d="M32 2a30 30 0 0 1 0 60z" fill="#33cc66" stroke="none"/>
+        <path d="M32 2a30 30 0 0 1 0 60z" fill="#5ba49e" stroke="none"/>
         <circle cx="32" cy="32" r="8" fill="currentColor"/>
       </svg>
     </span>"""
