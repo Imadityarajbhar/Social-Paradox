@@ -211,7 +211,7 @@ h1, h2, h3, .display {
 .container { width: min(var(--container), 100% - (var(--gutter) * 2)); margin-inline: auto; }
 .section { padding: clamp(3.5rem, 7vw, var(--spacing-20)) 0; }
 .section-tight { padding: clamp(2.5rem, 5vw, 4rem) 0; }
-.section-head { display: flex; flex-direction: column; gap: var(--spacing-4); margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
+.section-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
 .section-head.row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--spacing-8); flex-wrap: wrap; }
 .grid { display: grid; gap: var(--spacing-5); }
 .g-2 { grid-template-columns: repeat(2, 1fr); }
@@ -339,7 +339,7 @@ h1, h2, h3, .display {
 .dropdown .dd-note a { color: var(--accent-dark); font-weight: 600; text-decoration: underline; }
 .header-actions { display: flex; align-items: center; gap: var(--spacing-3); }
 .header-actions .btn { padding: var(--spacing-3) var(--spacing-5); }
-.burger { display: none; width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--ink); place-items: center; flex-direction: column; gap: 5px; }
+.burger { display: none; width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--ink); align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
 .burger span { display: block; width: 20px; height: 2px; background: var(--color-neutral-50); transition: transform 0.35s var(--ease-out), opacity 0.3s; }
 body.menu-open .burger span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
 body.menu-open .burger span:nth-child(2) { opacity: 0; }
@@ -404,14 +404,14 @@ body.menu-open .mobile-menu .mm-sub { opacity: 1; }
 .hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--spacing-8); align-items: center; }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-5); }
 .hero-cta { display: flex; gap: var(--spacing-4); flex-wrap: wrap; }
-.hero-scroll { position: absolute; left: 50%; bottom: calc(-1 * var(--spacing-2)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); font-size: var(--font-size-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.hero-scroll { position: absolute; left: 50%; bottom: var(--spacing-3); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); font-size: var(--font-size-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .hero-scroll svg { animation: bounce 1.8s ease-in-out infinite; }
 @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
 /* Hero visual composition */
-.hero-visual { position: relative; min-height: 460px; }
+.hero-visual { position: relative; min-height: 500px; display: grid; place-items: center; }
 .phone {
-  width: min(300px, 78%);
+  width: min(296px, 76%);
   aspect-ratio: 9 / 18.6;
   border-radius: var(--radius-2xl);
   border: 9px solid var(--ink);
@@ -449,9 +449,10 @@ body.menu-open .mobile-menu .mm-sub { opacity: 1; }
 
 /* Rotating badge */
 .badge-spin { position: relative; width: 124px; height: 124px; }
-.badge-spin svg { width: 100%; height: 100%; animation: spin 16s linear infinite; }
-.badge-spin svg text { font-family: var(--font-body); font-size: 12.5px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; fill: currentColor; }
+.badge-spin > svg { width: 100%; height: 100%; animation: spin 16s linear infinite; }
+.badge-spin > svg text { font-family: var(--font-body); font-size: 10.5px; font-weight: 700; letter-spacing: 0.21em; text-transform: uppercase; fill: currentColor; }
 .badge-spin .badge-core { position: absolute; inset: 0; display: grid; place-items: center; }
+.badge-spin .badge-core svg { width: 34px; height: 34px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Marquee ---------- */
@@ -744,7 +745,7 @@ body.menu-open .mobile-menu .mm-sub { opacity: 1; }
 }
 @media (max-width: 900px) {
   .main-nav { display: none; }
-  .burger { display: grid; }
+  .burger { display: flex; }
   .header-actions .btn { display: none; }
   .hero-inner, .split { grid-template-columns: 1fr; }
   .hero-visual { min-height: 420px; }
