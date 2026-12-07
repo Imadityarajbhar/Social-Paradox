@@ -23,11 +23,10 @@ def work_body():
     return f"""
 <!-- ================= HERO ================= -->
 <section class="page-hero">
-  <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">WORK</p>
     <h1 class="h-xl reveal" data-follow-text style="--d:.08s">SELECTED <span class="accent">WORK.</span></h1>
-    <p class="lead reveal" style="--d:.16s; margin-top:26px">Real projects for real businesses across Nagpur, Chandrapur and Vidarbha \u2014 with the outcomes those businesses reported.</p>
+    <p class="lead reveal" style="--d:.16s; margin-top:26px">Real projects for real businesses across Nagpur, Chandrapur and Vidarbha, with the outcomes those businesses reported.</p>
     <div class="meta-row reveal" style="--d:.24s">
       <span class="meta-pill">Industries <span>Hospitality \u00b7 Caf\u00e9s \u00b7 Healthcare \u00b7 Education</span></span>
       <span class="meta-pill">Services <span>Content \u00b7 Campaigns \u00b7 Social</span></span>
@@ -50,11 +49,11 @@ def work_body():
           <div class="case-cols" style="margin-top:var(--spacing-5)">
             <div class="case-col">
               <b class="case-label">The challenge</b>
-              <p>Two outlets in the same city, with almost the same name. Customers couldn't tell them apart \u2014 and the people behind the food were invisible online.</p>
+              <p>Two outlets in the same city with almost the same name. Customers couldn't tell them apart, and the people behind the food were invisible online.</p>
             </div>
             <div class="case-col">
               <b class="case-label">Our approach</b>
-              <p>Founder-led content production: introducing the people behind Sukoon Biryani, so local customers connected with the originals \u2014 not just a name.</p>
+              <p>Founder-led content production introducing the people behind Sukoon Biryani, so local customers connected with the originals instead of a copycat name.</p>
             </div>
             <div class="case-col">
               <b class="case-label">The outcome</b>
@@ -89,11 +88,11 @@ def work_body():
           <div class="case-cols" style="margin-top:var(--spacing-5)">
             <div class="case-col">
               <b class="case-label">The challenge</b>
-              <p>A 150+ seat concept cafe opening soon \u2014 with no customer base yet, and a launch night that needed to be full from day one.</p>
+              <p>A 150+ seat concept cafe opening soon with no customer base yet, and a launch night that needed to be full from day one.</p>
             </div>
             <div class="case-col">
               <b class="case-label">Our approach</b>
-              <p>While The Mango Tree was still under construction, we ran a one-month organic hype campaign \u2014 planned content, produced reels and built anticipation with zero paid ads.</p>
+              <p>While The Mango Tree was still under construction, we ran a one-month organic hype campaign with planned content and reels, building anticipation with zero paid ads.</p>
             </div>
             <div class="case-col">
               <b class="case-label">The outcome</b>
@@ -121,7 +120,7 @@ def work_body():
     <div class="split-copy">
       <span class="eyebrow reveal-left">Content production \u00b7 Healthcare</span>
       <h2 class="h-md reveal-left" style="--d:.08s">CCADD Centre,<br><span class="accent">Chandrapur</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">A complete content shoot for the centre \u2014 from concept to execution \u2014 capturing what they stand for: compassion, care and awareness.</p>
+      <p class="lead reveal-left" style="--d:.14s">A complete content shoot for the centre, from concept to execution, capturing what they stand for: compassion, care and awareness.</p>
       <ul class="check-list reveal-left" style="--d:.2s">
         <li>{SHARED['CHECK']}Full production shoot on location</li>
         <li>{SHARED['CHECK']}Concept, planning and shot lists approved first</li>
@@ -144,7 +143,7 @@ def work_body():
     <div class="section-head">
       <span class="eyebrow reveal">Video productions</span>
       <h2 class="h-lg reveal" style="--d:.08s">Reels &amp; films <span class="accent">we've shipped.</span></h2>
-      <p class="lead reveal" style="--d:.14s">Real vertical reels, brand stories, hospitality showcases, wedding highlights and creator shoots \u2014 ready to watch with sound.</p>
+      <p class="lead reveal" style="--d:.14s">Vertical reels, brand stories, hospitality showcases, wedding highlights and creator shoots ready to watch with sound.</p>
     </div>
     <div class="reel-grid">
       {"".join(reel_card(slug, title, cat, cap, (k % 3) * 0.06) for k, (slug, title, cat, cap) in enumerate(REEL_GALLERY))}
@@ -156,9 +155,9 @@ def work_body():
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="honest-band reveal-scale">
-      <span class="eyebrow" style="border-color:var(--line-light)">Keep it real</span>
-      <h2 class="h-md" style="color:var(--cream)">Only work we can show, shown honestly.</h2>
-      <p class="lead" style="color:var(--muted-light)">Every project and figure above comes from work we actually delivered. Paid campaign results and website projects are shared privately on request \u2014 ask on the call and we'll walk you through relevant examples.</p>
+      <span class="eyebrow">Keep it real</span>
+      <h2 class="h-md">Only work we can show, shown honestly.</h2>
+      <p class="lead">Every project and figure above comes from work we actually delivered. Paid campaign results and website projects are shared privately on request. Ask on the call and we'll walk you through relevant examples.</p>
       <div class="hero-cta" style="justify-content:flex-start; margin-top:18px">
         <a class="btn btn-accent btn-lg" href="contact.html">Request more examples
           <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -184,7 +183,7 @@ def about_body():
     marq = SHARED["marquee"]("ADVERTISE. CREATE. BUILD.")
     pillars = [
         ("01", "Advertise", "Targeted Meta campaigns that reach the right people and generate enquiries for your business."),
-        ("02", "Create", "Reels, brand films, photography and design produced end to end \u2014 concept to final edit."),
+        ("02", "Create", "Reels, brand films, photography and design produced end to end from concept to final edit."),
         ("03", "Build", "Professional websites that establish credibility and turn visitors into customers."),
     ]
     pillar_cards = "".join(
@@ -229,11 +228,10 @@ def about_body():
     return f"""
 <!-- ================= HERO ================= -->
 <section class="page-hero">
-  <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">ABOUT</p>
     <h1 class="h-xl reveal" data-follow-text style="--d:.08s">THE RIGHT CREATIVE.<br>THE RIGHT STRATEGY.<br><span class="accent">ONE TEAM.</span></h1>
-    <p class="lead reveal" style="--d:.16s; margin-top:26px">We're a creative and digital marketing team helping businesses build a stronger presence online \u2014 from producing engaging content to managing advertising campaigns and developing websites.</p>
+    <p class="lead reveal" style="--d:.16s; margin-top:26px">We're a creative and digital marketing team helping businesses build a stronger presence online through content production, paid advertising and website development.</p>
     <div class="meta-row reveal" style="--d:.24s">
       <span class="meta-pill">Based in <span>{SHARED.get('ADDRESS_SHORT')}</span></span>
       <span class="meta-pill">Working with <span>Businesses across Vidarbha &amp; India</span></span>
@@ -249,7 +247,7 @@ def about_body():
     <div class="section-head">
       <span class="eyebrow reveal">What we do</span>
       <h2 class="h-lg reveal" style="--d:.08s">Three words.<br><span class="accent">Every project.</span></h2>
-      <p class="lead reveal" style="--d:.14s">Advertise. Create. Build. Three services that work together \u2014 or stand alone.</p>
+      <p class="lead reveal" style="--d:.14s">Advertise. Create. Build. Three services that work together or stand alone.</p>
     </div>
     <div class="grid g-3">{pillar_cards}</div>
   </div>
@@ -273,7 +271,7 @@ def about_body():
     <div class="split-copy" style="position:sticky; top:120px">
       <span class="eyebrow reveal-left">How we work</span>
       <h2 class="h-md reveal-left" style="--d:.08s">Clear process.<br><span class="accent">No surprises.</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">The same four steps on every project \u2014 and nothing goes live without your approval.</p>
+      <p class="lead reveal-left" style="--d:.14s">The same four steps on every project, and nothing goes live without your approval.</p>
     </div>
     <div>{step_rows}</div>
   </div>
@@ -297,7 +295,6 @@ def contact_body():
     return f"""
 <!-- ================= HERO ================= -->
 <section class="page-hero">
-  <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">CONTACT</p>
     <h1 class="h-xl reveal" data-follow-text style="--d:.08s">LET'S TALK ABOUT<br><span class="accent">YOUR BUSINESS.</span></h1>
@@ -352,8 +349,8 @@ def contact_body():
     <div class="split-copy">
       <span class="eyebrow reveal-left">Start a project</span>
       <h2 class="h-md reveal-left" style="--d:.08s">Tell us what<br>you're <span class="accent">building.</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">Fill this in and your email app will open with your message ready to send to our team \u2014 nothing is stored on this website.</p>
-      <p class="lead reveal-left" style="--d:.18s">Prefer email directly? Write to <a href="mailto:{EMAIL}" style="color:var(--accent-dark); font-weight:600; text-decoration:underline">{EMAIL}</a> and we'll get back to you.</p>
+      <p class="lead reveal-left" style="--d:.14s">Fill this in and your email app will open with your message ready to send to our team. Nothing is stored on this website.</p>
+      <p class="lead reveal-left" style="--d:.18s">Prefer email directly? Write to <a href="mailto:{EMAIL}" style="color:var(--royal); font-weight:600; text-decoration:underline">{EMAIL}</a> and we'll get back to you.</p>
     </div>
     <form class="cform reveal-right" style="--d:.15s" id="contact-form" novalidate>
       <div class="form-row">
@@ -401,8 +398,8 @@ def contact_body():
     <div class="band reveal-scale">
       <div class="band-art"></div>
       <div class="band-inner">
-        <span class="eyebrow" style="border-color:var(--line-light)">Prefer to talk first?</span>
-        <h2 class="h-md" style="color:var(--cream)">A 30-MINUTE CALL, ZERO PRESSURE</h2>
+        <span class="eyebrow">Prefer to talk first?</span>
+        <h2 class="h-md">A 30-MINUTE CALL, ZERO PRESSURE</h2>
         <p class="lead" style="color:var(--muted-light); text-align:center">Message us on WhatsApp or email us with a time that suits you and we'll set up a call about your project.</p>
         <div class="hero-cta" style="justify-content:center">
           <a class="btn btn-accent btn-lg" href="{wa}" target="_blank" rel="noopener">Message on WhatsApp

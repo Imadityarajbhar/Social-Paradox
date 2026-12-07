@@ -22,7 +22,6 @@ SHARED = dict()  # populated by build script
 def _hero(crumb, h1, sub, pills="", cta_label="Start a Project", cta_href="contact.html", uid="pbadge"):
     return f"""
 <section class="page-hero">
-  <div class="hero-bg"></div>
   <div class="container" style="position:relative">
     <p class="crumb reveal">SERVICES <span style="color:var(--accent)">/</span> <b>{crumb}</b></p>
     <h1 class="h-xl reveal" data-follow-text style="--d:.08s">{h1}</h1>
@@ -53,9 +52,7 @@ def _split_right(title_html, text, bullets, art, chip, label, link_label="Start 
         <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="visual-frame silk-reveal reveal-right"{spot_attr} style="--d:.15s">
-      <div class="vf-art {art}"><div class="vf-grid"></div>
-        <div class="vf-ring" style="width:52%; aspect-ratio:1; top:-12%; right:-10%"></div>
-        <div class="vf-ring" style="width:30%; aspect-ratio:1; bottom:14%; right:18%; border-color:rgba(244,239,235,0.7)"></div>
+      <div class="vf-art {art}">
         <span class="vf-label">{label}</span>
       </div>
       <span class="vf-chip">{chip}</span>
@@ -151,9 +148,9 @@ def _honest(title, lead, points):
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="honest-band reveal-scale">
-      <span class="eyebrow" style="border-color:var(--line-light)">Honest by default</span>
-      <h2 class="h-md" style="color:var(--cream)">{title}</h2>
-      <p class="lead" style="color:var(--muted-light)">{lead}</p>
+      <span class="eyebrow">Honest by default</span>
+      <h2 class="h-md">{title}</h2>
+      <p class="lead">{lead}</p>
       <ul class="check-list on-dark" style="margin-top:18px">{checks}</ul>
     </div>
   </div>
@@ -191,9 +188,9 @@ def _band(cta_label, band_headline, band_sub):
     <div class="band reveal-scale">
       <div class="band-art"></div>
       <div class="band-inner">
-        <span class="eyebrow" style="border-color:var(--line-light)">Free, 30 minutes</span>
-        <h2 class="h-md" style="color:var(--cream)">{band_headline}</h2>
-        <p class="lead" style="color:var(--muted-light); text-align:center">{band_sub}</p>
+        <span class="eyebrow">Free, 30 minutes</span>
+        <h2 class="h-md">{band_headline}</h2>
+        <p class="lead" style="text-align:center">{band_sub}</p>
         <a class="btn btn-accent btn-lg" href="contact.html">{cta_label}
           <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
@@ -223,7 +220,7 @@ def paid_ads_body():
     )
     split1 = _split_right(
         'Put your business in front of <span class="accent">the right people</span>',
-        "Great products don't sell themselves \u2014 people have to hear about them. Paid advertising puts your offer in front of the customers who are actually looking for what you do, instead of waiting for them to stumble across your page.",
+        "Great products don't sell themselves; people have to hear about them first. Paid advertising puts your offer in front of customers who are actually looking for what you do, instead of waiting for them to stumble across your page.",
         [
             "Meta campaigns on Facebook &amp; Instagram",
             "Lead-generation objectives built around enquiries, not vanity metrics",
@@ -238,11 +235,11 @@ def paid_ads_body():
         'Campaigns built around <span class="accent">real business goals</span>',
         "Every campaign starts with one question: what should a stranger do after seeing your ad? Then we build backwards from that action.",
         [
-            ("01", "Meta advertising", "Facebook and Instagram campaigns \u2014 the platforms where your customers already spend their time."),
+            ("01", "Meta advertising", "Facebook and Instagram campaigns on the platforms where your customers already spend their time."),
             ("02", "Lead generation", "Campaigns designed to bring in enquiries and messages your team can actually follow up."),
             ("03", "Campaign strategy", "The right objective, budget split and campaign structure before a single rupee is spent."),
-            ("04", "Ad creative production", "Scroll-stopping images, videos and copy produced for the campaign \u2014 not recycled."),
-            ("05", "Audience targeting", "Reaching people by location, interest and behaviour \u2014 and retargeting the ones who engaged."),
+            ("04", "Ad creative production", "Scroll-stopping images, videos and copy produced specifically for the campaign."),
+            ("05", "Audience targeting", "Reaching people by location, interest and behaviour, then retargeting visitors who engaged."),
             ("06", "Performance optimisation", "Ongoing monitoring and improvement, with results reported honestly in plain language."),
         ],
         spotlight=True,
@@ -250,20 +247,20 @@ def paid_ads_body():
     process = _process(
         "How campaigns work",
         'Four steps.<br>Every <span class="accent">campaign.</span>',
-        "A clear process from the first conversation to the monthly report \u2014 and you see the real numbers from your own ad account, not a curated story.",
+        "A clear process from the first conversation to the monthly report. You see the real numbers from your own ad account, not a curated story.",
         [
-            ("01", "Understand", "We learn your business, customers and goals \u2014 and what an enquiry is actually worth to you."),
+            ("01", "Understand", "We learn your business, customers and goals, and what an enquiry is actually worth to you."),
             ("02", "Strategise", "We set the objective, audiences, budget plan and creative approach. You approve the plan before launch."),
-            ("03", "Execute", "We build, launch and monitor the campaigns \u2014 creative, targeting and budget all handled by us."),
-            ("04", "Optimise", "We review performance, cut what's wasting money, scale what's working, and report it plainly."),
+            ("03", "Execute", "We build, launch and monitor the campaigns across creative, targeting and budget."),
+            ("04", "Optimise", "We review performance, cut what wastes spend, scale what works and report it plainly."),
         ],
     )
     honest = _honest(
         "What we don't promise",
-        "Plenty of agencies guarantee miracles. We won't. Nobody can honestly promise a fixed number of leads or sales \u2014 anyone who does is guessing.",
+        "Plenty of agencies guarantee miracles. We won't. Nobody can honestly promise a fixed number of leads or sales.",
         [
-            "No guaranteed leads, sales or ROAS \u2014 performance depends on your market, offer and budget",
-            "No sample dashboards presented as results \u2014 you see data from your own ad accounts",
+            "No guaranteed leads, sales or ROAS: performance depends on your market, offer and budget",
+            "No sample dashboards shown as results: you see data directly from your own ad accounts",
             "Ad management fee and media spend are always explained separately, in writing",
             "You keep full ownership and access of your ad account, always",
         ],
@@ -315,7 +312,7 @@ def _project_card(name, industry, text, stats, art, label, video_slug=None, dela
         )
     else:
         visual = (
-            f'<div class="sc-visual silk-reveal"><div class="sc-art {art}"><div class="art-grid"></div>'
+            f'<div class="sc-visual silk-reveal"><div class="sc-art {art}">'
             f'<span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>'
             f'</div></div>'
         )
@@ -347,12 +344,12 @@ def content_production_body():
     <div class="split-copy">
       <span class="eyebrow reveal-left">The approach</span>
       <h2 class="h-md reveal-left" style="--d:.08s">Content people <span class="accent">actually watch</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">Most business content gets scrolled past in half a second. We plan, script, shoot and edit videos and photos that give people a reason to stop \u2014 built around what makes your business genuinely worth watching.</p>
+      <p class="lead reveal-left" style="--d:.14s">Most business content gets scrolled past in half a second. We plan, script, shoot and edit videos and photos that give people a reason to stop, built around what makes your business genuinely worth watching.</p>
       <ul class="check-list reveal-left" style="--d:.2s">
         <li>{SHARED['CHECK']}Short-form video and Instagram reels, planned around hooks that hold attention</li>
         <li>{SHARED['CHECK']}Brand films and promotional videos that tell your story properly</li>
         <li>{SHARED['CHECK']}Product, food and business photography shot on location</li>
-        <li>{SHARED['CHECK']}Scripts, captions and creative concepts \u2014 not just footage</li>
+        <li>{SHARED['CHECK']}Scripts, captions and creative concepts, not just raw footage</li>
       </ul>
       <a class="link-arrow reveal-left" style="--d:.26s" href="contact.html">Start a project
         <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -367,11 +364,11 @@ def content_production_body():
     slider = _dark_slider(
         "What we produce",
         'One team, <span class="accent">every format</span>',
-        "From a single product shoot to a full campaign \u2014 planned, filmed and edited by the same team that plans your strategy.",
+        "From a single product shoot to a full campaign, planned, filmed and edited by the same team behind your strategy.",
         [
-            ("01", "Reels &amp; short-form video", "Hook-first short videos for Instagram and beyond \u2014 the format your audience actually watches."),
+            ("01", "Reels &amp; short-form video", "Hook-first short videos for Instagram and beyond in the vertical format people watch."),
             ("02", "Brand films", "Longer storytelling pieces that show who you are, what you stand for and why it matters."),
-            ("03", "Promotional videos", "Offers, launches, events and seasonal campaigns \u2014 produced to drive a specific action."),
+            ("03", "Promotional videos", "Offers, launches, events and seasonal campaigns produced to drive a specific action."),
             ("04", "Product photography", "Clean, appetising, professional photos of your products, dishes or premises."),
             ("05", "Commercial shoots", "Full on-location shoot days covering everything your business needs for months of content."),
             ("06", "Graphic &amp; social creatives", "Posts, carousels and campaign visuals designed in your brand's style."),
@@ -380,12 +377,12 @@ def content_production_body():
     process = _process(
         "Production process",
         'Approved first.<br>Filmed <span class="accent">properly.</span>',
-        "Nothing goes live without your approval \u2014 and every shoot is planned before anyone picks up a camera.",
+        "Nothing goes live without your approval, and every shoot is planned before anyone picks up a camera.",
         [
             ("01", "Understand", "We learn your business, audience and what your content needs to achieve."),
-            ("02", "Plan", "Concepts, scripts and a shot list \u2014 approved by you before the shoot day."),
+            ("02", "Plan", "Concepts, scripts and a shot list, approved by you before the shoot day."),
             ("03", "Shoot", "On-location filming and photography at your outlet, campus or facility."),
-            ("04", "Deliver", "Edited, captioned, sound-designed and delivered ready to post \u2014 with your sign-off."),
+            ("04", "Deliver", "Edited, captioned, sound-designed and delivered ready to post with your sign-off."),
         ],
     )
     projects_head = """
@@ -400,17 +397,17 @@ def content_production_body():
     projects = "".join([
         _project_card(
             "SUKOON BIRYANI", "Hospitality \u00b7 Chandrapur",
-            "Founder-led films that introduced the people behind the brand \u2014 and helped Chandrapur tell two almost-identical outlets apart.",
+            "Founder-led films that introduced the people behind the brand, and helped Chandrapur tell two almost-identical outlets apart.",
             [("2.4x", "local search &amp; DMs"), ("+62%", "repeat dine-in orders"), ("+18K", "local followers")],
             "vf-accent", "FOUNDERS<br>FIRST", "sukoon-biryani", 0.05),
         _project_card(
             "THE MANGO TREE", "Concept Caf\u00e9 \u00b7 Chandrapur",
-            "A one-month pre-launch content campaign \u2014 shot and produced while the cafe was still under construction.",
+            "A one-month pre-launch content campaign, shot and produced while the cafe was still under construction.",
             [("600K+", "organic views, zero ads"), ("250+", "opening-night guests"), ("35\u201340K", "engagements in 1 month")],
             "vf-lav", "10 PM<br>LAUNCH", "mango-tree", 0.13),
         _project_card(
             "CCADD CENTRE", "Healthcare \u00b7 Chandrapur",
-            "A complete content shoot for the centre \u2014 from concept to execution, capturing compassion, care and awareness.",
+            "A complete content shoot for the centre from concept to execution, capturing compassion, care and awareness.",
             [("Full", "production shoot"), ("Concept", "to final edit"), ("100%", "client-approved")],
             "vf-dark", "CARE ON<br>CAMERA", None, 0.21),
     ])
@@ -471,11 +468,11 @@ def website_dev_body():
     )
     split1 = _split_right(
         'Your website is your <span class="accent">hardest-working asset</span>',
-        "Before anyone calls, visits or walks in, they check you online. A professional website answers their questions, builds trust in seconds and makes taking action easy \u2014 at any hour, on any device.",
+        "Before anyone calls, visits or walks in, they check you online. A professional website answers their questions, builds trust in seconds and makes taking action easy at any hour, on any device.",
         [
             "Clear messaging that explains what you do and why it matters",
             "Fast, responsive design that works on phones, tablets and desktops",
-            "Pages built to turn visitors into enquiries \u2014 calls, messages, orders",
+            "Pages built to turn visitors into enquiries: calls, messages and orders",
             "Easy for your team to update after handover",
         ],
         "vf-dark", "Build standard", "CLEAR,<br>FAST, CREDIBLE",
@@ -483,35 +480,35 @@ def website_dev_body():
     slider = _dark_slider(
         "What we build",
         'The right website for <span class="accent">your business</span>',
-        "No template pushing, no feature lists you don't need. We scope the website your business actually requires \u2014 and build it properly.",
+        "No template pushing, no feature lists you don't need. We scope the website your business actually requires and build it properly.",
         [
             ("01", "Business websites", "A professional multi-page website that explains your services and wins trust."),
-            ("02", "Landing pages", "Single-purpose pages built around one action \u2014 ideal for campaigns and offers."),
+            ("02", "Landing pages", "Single-purpose pages built around one action, ideal for campaigns and offers."),
             ("03", "E-commerce websites", "Online stores that display products well and make checkout straightforward."),
             ("04", "WordPress development", "Familiar, easy-to-manage WordPress builds your team can update themselves."),
             ("05", "Website redesign", "An outdated site quietly costs you customers. We rebuild it around clarity and speed."),
-            ("06", "Maintenance &amp; support", "Updates, backups and small improvements \u2014 so your site stays healthy after launch."),
+            ("06", "Maintenance &amp; support", "Updates, backups and small improvements so your site stays healthy after launch."),
         ],
     )
     process = _process(
         "Our process",
         'Scoped first.<br>Built <span class="accent">properly.</span>',
-        "A clear, staged process \u2014 you know what you're getting, when, and what it costs before we begin.",
+        "A clear, staged process so you know what you're getting, when, and what it costs before we begin.",
         [
             ("01", "Understand", "We learn your business, customers and what the website must achieve."),
-            ("02", "Plan", "Sitemap, structure and content plan \u2014 agreed in writing with a clear scope and quote."),
+            ("02", "Plan", "Sitemap, structure and content plan, agreed in writing with a clear scope and quote."),
             ("03", "Build", "Design and development, checked on real phones, tablets and desktops before you see it."),
             ("04", "Launch &amp; support", "We go live, hand over cleanly, and stay available for maintenance and improvements."),
         ],
     )
     honest = _honest(
         "What we don't promise",
-        "We'd rather under-promise and over-deliver. Here's what you won't hear from us:",
+        "We'd rather under-promise and over-deliver. Here is what you won't hear from us:",
         [
-            "No guaranteed Lighthouse scores or speed figures \u2014 we optimise hard and measure honestly",
-            "No guaranteed delivery dates before scope \u2014 you get a realistic timeline with the written quote",
-            "No claims of proprietary apps or client portals \u2014 we build websites, and build them well",
-            "Every build delivered in your name \u2014 your domain, your hosting, your content",
+            "No guaranteed Lighthouse scores or speed figures: we optimise hard and measure honestly",
+            "No guaranteed delivery dates before scope: you get a realistic timeline with the written quote",
+            "No claims of proprietary apps or client portals: we build websites, and build them well",
+            "Every build delivered in your name: your domain, your hosting, your content",
         ],
     )
     ask_band = f"""
@@ -520,9 +517,9 @@ def website_dev_body():
     <div class="band reveal-scale">
       <div class="band-art"></div>
       <div class="band-inner">
-        <span class="eyebrow" style="border-color:var(--line-light)">See for yourself</span>
-        <h2 class="h-md" style="color:var(--cream)">WANT TO SEE WEBSITES WE'VE BUILT?</h2>
-        <p class="lead" style="color:var(--muted-light); text-align:center">Ask us on the call and we'll share live examples relevant to your industry \u2014 real sites, running right now.</p>
+        <span class="eyebrow">See for yourself</span>
+        <h2 class="h-md">WANT TO SEE WEBSITES WE'VE BUILT?</h2>
+        <p class="lead" style="text-align:center">Ask us on the call and we'll share live examples relevant to your industry, running right now.</p>
         <a class="btn btn-accent btn-lg" href="contact.html">Request examples
           <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>

@@ -25,7 +25,7 @@ CAPABILITIES = [
     ("Influencer Marketing", "Collaborations with creators who already have your audience's trust."),
     ("Campaign Planning", "Focused campaigns for launches, admission drives, festive offers and more."),
     ("Creative Design", "Posts, carousels, posters and story graphics designed in your brand's style."),
-    ("Content Strategy", "A clear plan for what to post, where and how often \u2014 and why it works."),
+    ("Content Strategy", "A clear plan for what to post, where to publish it, and why it works."),
     ("Copywriting", "Captions, scripts, website pages and brochures written in your brand's voice."),
     ("Digital Marketing Consulting", "Honest advice on where your marketing works, and where it leaks."),
 ]
@@ -36,11 +36,11 @@ WORK_CARDS = [
      [("2.4x", "local search &amp; DMs"), ("+62%", "repeat dine-in orders"), ("+18K", "local followers")],
      "vf-accent", "FOUNDERS<br>FIRST", "sukoon-biryani", "work.html#sukoon-biryani"),
     ("THE MANGO TREE", "Concept Caf\u00e9 \u00b7 Chandrapur", "Launch Campaign",
-     "A one-month organic pre-launch campaign for a 150+ seat cafe \u2014 with zero paid ads.",
+     "A one-month organic pre-launch campaign for a 150+ seat cafe with zero paid ads.",
      [("600K+", "organic views"), ("250+", "opening-night guests"), ("35\u201340K", "engagements in 1 month")],
      "vf-lav", "10 PM<br>LAUNCH", "mango-tree", "work.html#the-mango-tree"),
     ("CCADD CENTRE", "Healthcare \u00b7 Chandrapur", "Content Production",
-     "A complete content shoot capturing compassion, care and awareness \u2014 concept to final edit.",
+     "A full content shoot capturing compassion, care and awareness from concept to final edit.",
      [("Full", "production shoot"), ("Concept", "to execution"), ("100%", "client-approved")],
      "vf-dark", "CARE ON<br>CAMERA", None, "work.html#ccadd-centre"),
 ]
@@ -98,12 +98,10 @@ def body():
     return """
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid-bg"></div>
   <div class="container hero-inner">
     <div class="hero-copy">
       <span class="eyebrow reveal">Digital marketing &amp; creative agency</span>
-      <h1 class="h-xl reveal" data-follow-text style="--d:.08s">Get noticed. <span class="accent">Build trust.</span> Grow your <span class="hl-lav">business.</span></h1>
+      <h1 class="h-xl reveal" data-follow-text style="--d:.08s">Get noticed. <span class="accent">Build trust.</span> Grow your business.</h1>
       <p class="lead reveal" style="--d:.16s">We help businesses reach more people and grow online through paid advertising, engaging content and professional website development.</p>
       <div class="hero-cta reveal" style="--d:.24s">
         <a class="btn btn-accent btn-lg" href="contact.html">Let's Talk
@@ -174,11 +172,11 @@ def body():
     <div class="section-head">
       <span class="eyebrow reveal">What we do</span>
       <h2 class="h-lg reveal" style="--d:.08s">Three ways we<br><span class="accent">grow your business.</span></h2>
-      <p class="lead reveal" style="--d:.14s">Three essential ways to help your business grow online \u2014 each with a dedicated team, a clear process and honest reporting.</p>
+      <p class="lead reveal" style="--d:.14s">Three core disciplines, each backed by a dedicated team, a clear process and honest reporting.</p>
     </div>
     <div class="grid g-3">
       <a class="service-card reveal" href="paid-advertising.html">
-        <div class="sc-visual"><div class="sc-art sc-art-1"><div class="art-grid"></div><span class="art-chip">01 \u00b7 Advertise</span><span class="art-word">Get<br>noticed</span></div></div>
+        <div class="sc-visual"><div class="sc-art sc-art-1"><span class="art-chip">01 \u00b7 Advertise</span><span class="art-word">Get<br>noticed</span></div></div>
         <div class="sc-body">
           <h3 class="h-sm">Paid Advertising</h3>
           <p>Reach the right people. Generate more enquiries. We create and manage targeted campaigns across Meta platforms.</p>
@@ -188,7 +186,7 @@ def body():
         </div>
       </a>
       <a class="service-card reveal" style="--d:.1s" href="content-production.html">
-        <div class="sc-visual"><div class="sc-art sc-art-2"><div class="art-grid"></div><span class="art-chip">02 \u00b7 Create</span><span class="art-word">Worth<br>watching</span></div></div>
+        <div class="sc-visual"><img class="sc-photo" src="assets/media/fashion-editorial.jpg" alt="On-location brand film shoot by Social Paradox"><div class="sc-photo-scrim"></div><span class="art-chip">02 \u00b7 Create</span><span class="art-word">Worth<br>watching</span></div>
         <div class="sc-body">
           <h3 class="h-sm">Content Production</h3>
           <p>Make your brand worth watching. We plan, script, shoot and edit content that makes your business stand out.</p>
@@ -198,7 +196,7 @@ def body():
         </div>
       </a>
       <a class="service-card reveal" style="--d:.2s" href="website-development.html">
-        <div class="sc-visual"><div class="sc-art sc-art-3"><div class="art-grid"></div><span class="art-chip">03 \u00b7 Build</span><span class="art-word">Built to<br>convert</span></div></div>
+        <div class="sc-visual"><div class="sc-art sc-art-3"><span class="art-chip">03 \u00b7 Build</span><span class="art-word">Built to<br>convert</span></div></div>
         <div class="sc-body">
           <h3 class="h-sm">Website Development</h3>
           <p>Turn your online presence into an opportunity. Professional websites that build credibility and win customers.</p>
@@ -237,9 +235,7 @@ def body():
         <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="visual-frame silk-reveal reveal-right" style="--d:.15s">
-      <div class="vf-art vf-accent"><div class="vf-grid"></div>
-        <div class="vf-ring" style="width:52%; aspect-ratio:1; top:-12%; right:-10%"></div>
-        <div class="vf-ring" style="width:30%; aspect-ratio:1; bottom:14%; right:18%; border-color:rgba(244,239,235,0.7)"></div>
+      <div class="vf-art vf-accent">
         <span class="vf-label" data-follow-text>ADVERTISE<br>CREATE<br>BUILD</span>
       </div>
       <span class="vf-chip">One team \u00b7 based in Nagpur</span>
@@ -258,7 +254,7 @@ def body():
       <a class="link-arrow reveal" style="--d:.16s" href="work.html">View all work
         <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <p class="lead reveal" style="--d:.12s; margin-bottom:44px">Explore the campaigns, content and digital experiences we've created for businesses \u2014 real projects, real numbers.</p>
+    <p class="lead reveal" style="--d:.12s; margin-bottom:44px">Campaigns, content shoots and digital work delivered for local businesses, with the figures they reported.</p>
     <div class="grid g-3">
       {work_cards}
     </div>
@@ -271,7 +267,7 @@ def body():
     <div class="split-copy" style="position:sticky; top:120px">
       <span class="eyebrow reveal-left">Our approach</span>
       <h2 class="h-md reveal-left" style="--d:.08s">From idea<br>to <span class="accent">execution.</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">The same clear process on every project \u2014 and nothing goes live without your approval.</p>
+      <p class="lead reveal-left" style="--d:.14s">The same four-step process on every project, and nothing goes live without your approval.</p>
     </div>
     <div>
       {step_rows}
@@ -284,7 +280,7 @@ def body():
   <div class="container">
     <div class="section-head">
       <span class="eyebrow reveal">Why Social Paradox</span>
-      <h2 class="h-lg reveal" style="--d:.08s">More than just marketing.<br>A team that <span class="accent">understands your business.</span></h2>
+      <h2 class="h-lg reveal" style="--d:.08s">Straightforward marketing.<br>Built around <span class="accent">your business.</span></h2>
     </div>
     <div class="grid g-3">
       {reason_cards}
@@ -326,7 +322,7 @@ def work_card(name, industry, cat, text, stats, art, label, video_slug=None, hre
         )
     else:
         visual = (
-            f'<div class="sc-visual silk-reveal"><div class="sc-art {art}"><div class="art-grid"></div>'
+            f'<div class="sc-visual silk-reveal"><div class="sc-art {art}">'
             f'<span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>'
             f'</div></div>'
         )
