@@ -393,7 +393,16 @@ body.menu-open .mobile-menu a.mm-link { opacity: 1; transform: none; transition-
 body.menu-open .mobile-menu .mm-sub { opacity: 1; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; padding: clamp(7.5rem, 15vw, 11.5rem) 0 clamp(3.5rem, 6vw, var(--spacing-20)); overflow: hidden; }
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(5.5rem, 9vh, 7.5rem) 0 clamp(3.5rem, 6vh, 5rem);
+  overflow: hidden;
+}
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -409,17 +418,17 @@ body.menu-open .mobile-menu .mm-sub { opacity: 1; }
   -webkit-mask-image: radial-gradient(900px 620px at 70% 30%, rgba(0, 0, 0, 0.85), transparent 78%);
   pointer-events: none;
 }
-.hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--spacing-8); align-items: center; }
-.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-5); }
+.hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--spacing-8); align-items: center; width: min(var(--container), 100% - (var(--gutter) * 2)); margin-inline: auto; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(0.85rem, 2vh, var(--spacing-5)); }
 .hero-cta { display: flex; gap: var(--spacing-4); flex-wrap: wrap; }
-.hero-scroll { position: absolute; left: 50%; bottom: var(--spacing-3); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); font-size: var(--font-size-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.hero-scroll { position: absolute; left: 50%; bottom: var(--spacing-4); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); font-size: var(--font-size-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .hero-scroll svg { animation: bounce 1.8s ease-in-out infinite; }
 @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
 /* Hero visual composition */
-.hero-visual { position: relative; min-height: 500px; display: grid; place-items: center; }
+.hero-visual { position: relative; min-height: clamp(380px, 58vh, 520px); display: grid; place-items: center; }
 .phone {
-  width: min(296px, 76%);
+  width: min(296px, 76%, 32vh);
   aspect-ratio: 9 / 18.6;
   border-radius: var(--radius-2xl);
   border: 9px solid var(--ink);
@@ -797,8 +806,11 @@ body.menu-open .mobile-menu .mm-sub { opacity: 1; }
   .main-nav { display: none; }
   .burger { display: flex; }
   .header-actions .btn { display: none; }
+  .hero { min-height: 100svh; padding: 5.5rem 0 2.75rem; }
   .hero-inner, .split { grid-template-columns: 1fr; }
-  .hero-visual { min-height: 420px; }
+  .hero-inner { gap: var(--spacing-5); }
+  .hero-visual { min-height: 390px; }
+  .phone { width: min(260px, 68vw); }
   .g-3 { grid-template-columns: 1fr; }
   .stats-band { grid-template-columns: repeat(2, 1fr); }
   .section-head.row { flex-direction: column; align-items: flex-start; }
@@ -830,7 +842,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 }
 
 /* ---------- Hero pillar line ---------- */
-.pillar-line { margin-top: var(--spacing-5); font-family: var(--font-display); font-size: clamp(var(--font-size-sm), 1.4vw, var(--font-size-base)); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-3); align-items: center; }
+.pillar-line { margin-top: var(--spacing-2); font-family: var(--font-display); font-size: clamp(var(--font-size-sm), 1.4vw, var(--font-size-base)); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-3); align-items: center; }
 .pillar-line span { color: var(--color-secondary-500); }
 
 /* ---------- Dropdown divider ---------- */
