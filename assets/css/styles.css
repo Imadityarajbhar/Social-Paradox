@@ -56,7 +56,8 @@
 
   --color-success: #cef5ca;
   --color-warning: #fcf8d8;
-  --color-error: #f8452c;
+  --color-error: #9f1239;
+  --error-text: #881337;
 
   --font-family-sans: Inter Variable;
   --font-family-display: Bebas Neue;
@@ -859,14 +860,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .form-row label b { color: var(--accent-dark); margin-left: var(--spacing-2); }
 .cform input, .cform select, .cform textarea {
   font: inherit; color: var(--color-neutral-950); background: var(--color-primary-50);
-  border: 1.5px solid var(--line); border-radius: var(--radius-lg); padding: var(--spacing-3) var(--spacing-4); width: 100%;
+  border: 1.5px solid var(--color-neutral-500); border-radius: var(--radius-lg); padding: var(--spacing-3) var(--spacing-4); width: 100%;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 .cform input::placeholder, .cform textarea::placeholder { color: var(--color-neutral-600); }
 .cform input:focus, .cform select:focus, .cform textarea:focus { border-color: var(--color-secondary-500); box-shadow: 0 0 0 4px rgba(103, 34, 221, 0.14); outline: 2px solid transparent; outline-offset: 2px; }
-.cform input[aria-invalid="true"], .cform textarea[aria-invalid="true"] { border-color: #9f1239; }
+.cform input[aria-invalid="true"], .cform textarea[aria-invalid="true"] { border-color: var(--color-error); }
 .cform textarea { resize: vertical; min-height: 130px; }
-.form-error { font-size: var(--font-size-xs); font-weight: 600; color: #881337; background: var(--color-secondary-50); border: 1px solid #9f1239; border-radius: var(--radius-lg); padding: var(--spacing-3) var(--spacing-4); }
+.form-error { font-size: var(--font-size-xs); font-weight: 600; color: var(--error-text); background: var(--color-secondary-50); border: 1px solid var(--color-error); border-radius: var(--radius-lg); padding: var(--spacing-3) var(--spacing-4); }
 .form-success { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-primary-900); background: var(--color-success); border: 1px solid var(--color-primary-600); border-radius: var(--radius-lg); padding: var(--spacing-3) var(--spacing-4); }
 .form-success a { color: var(--color-primary-900); text-decoration: underline; }
 
