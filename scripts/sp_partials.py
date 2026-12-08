@@ -495,11 +495,7 @@ def footer():
       <div class="sp-footer-brand-col">
         <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
           {LOGO_HTML}
-          <span class="sp-footer-dot" aria-hidden="true"></span>
         </a>
-        <p class="t-body-sm c-muted-dark sp-footer-bio">
-          Social Paradox is a social-first creative and digital growth studio in Nagpur helping hospitality, education and manufacturing businesses grow with 9:16 content, paid media and conversion websites.
-        </p>
       </div>
 
       <nav aria-label="Studio Links" class="sp-footer-col">
@@ -529,7 +525,7 @@ def footer():
 
     <div class="sp-footer-bottom">
       <span class="t-body-sm c-muted-dark">\u00a9 2026 Social Paradox. All rights reserved.</span>
-      <span class="t-mono-sm c-muted-dark">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING</span>
+      <span class="t-body-sm c-muted-dark">Made with caffeine and good edits.</span>
     </div>
   </div>
 </footer>

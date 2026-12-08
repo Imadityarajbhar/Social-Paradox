@@ -1,5 +1,5 @@
 /* ============================================================
-   SOCIAL PARADOX — Interactive Controls (Stitch Architecture)
+   SOCIAL PARADOX - Interactive Controls (Stitch Architecture)
    mobile drawer · dropdown tap · inline 9:16 reels · contact form
    ============================================================ */
 (function () {
@@ -527,7 +527,7 @@
         return;
       }
 
-      const subject = `Project enquiry — ${name} (${svcEl?.value || "Social Paradox"})`;
+      const subject = `Project enquiry: ${name} (${svcEl?.value || "Social Paradox"})`;
       const bodyLines = [
         `Name: ${name}`,
         `Business: ${(bizEl?.value || "").trim() || "Not specified"}`,

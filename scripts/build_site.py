@@ -3,9 +3,9 @@
 
 Pages (7):
   index.html               Home
-  paid-advertising.html    Service 01 — Paid Advertising
-  content-production.html  Service 02 — Content Production
-  website-development.html Service 03 — Website Development
+  paid-advertising.html    Service 01: Paid Advertising
+  content-production.html  Service 02: Content Production
+  website-development.html Service 03: Website Development
   work.html                Selected work (verified projects only)
   about.html               About the agency
   contact.html             Contact + project enquiry form
@@ -50,25 +50,25 @@ SLUGS = {
 
 PAGES = [
     ("index.html", P.header("home"),
-     "Social Paradox \u2014 Digital Marketing & Creative Agency in Nagpur, India",
+     "Social Paradox | Digital Marketing & Creative Agency in Nagpur, India",
      ("Social Paradox helps businesses grow through paid advertising, engaging content "
       "and professional website development. Get noticed. Build trust. Grow your business."),
      sp_home.render(SHARED)),
 
     ("services.html", P.header("services"),
-     "Services \u2014 Content Marketing, Paid Media & Conversion Websites | Social Paradox",
+     "Services: Content Marketing, Paid Media & Conversion Websites | Social Paradox",
      ("Explore Social Paradox services: 9:16 content marketing, Meta and Google paid media "
       "campaigns, and conversion websites built together to bring your business clients."),
      S.services_overview_body()),
 
     ("paid-advertising.html", P.header("services"),
-     "Paid Advertising Services \u2014 Meta Ads Management | Social Paradox",
+     "Paid Advertising Services | Meta Ads Management | Social Paradox",
      ("Reach the right people and generate more enquiries. Social Paradox plans, creates and "
       "manages targeted Meta advertising campaigns for businesses in India."),
      S.paid_ads_body()),
 
     ("content-production.html", P.header("services"),
-     "Content Production Agency \u2014 Video, Reels & Photography | Social Paradox",
+     "Content Production Agency: Video, Reels & Photography | Social Paradox",
      ("Make your brand worth watching. Social Paradox plans, scripts, shoots and edits reels, "
       "brand films, promotional videos and photography for businesses across India."),
      S.content_production_body()),
@@ -80,19 +80,19 @@ PAGES = [
      S.website_dev_body()),
 
     ("work.html", P.header("work"),
-     "Our Work \u2014 Case Studies & Projects | Social Paradox",
+     "Our Work: Case Studies & Projects | Social Paradox",
      ("Selected work from Social Paradox: real content production and campaign projects for "
-      "businesses across Nagpur, Chandrapur and Vidarbha \u2014 with verified outcomes."),
+      "businesses across Nagpur, Chandrapur and Vidarbha, with verified outcomes."),
      G.work_body()),
 
     ("about.html", P.header("about"),
-     "About Social Paradox \u2014 Creative & Digital Marketing Team in Nagpur",
+     "About Social Paradox | Creative & Digital Marketing Team in Nagpur",
      ("Social Paradox is a digital marketing and creative agency in Nagpur helping businesses "
       "grow through paid advertising, content production and website development."),
      G.about_body()),
 
     ("contact.html", P.header("contact"),
-     "Contact Social Paradox \u2014 Start a Project",
+     "Contact Social Paradox | Start a Project",
      ("Tell us what you're building and what you want to achieve. Email Social Paradox to start "
       "a conversation about paid advertising, content production or website development."),
      G.contact_body()),
@@ -120,7 +120,7 @@ def write(path, content):
 
 
 def main():
-    # stale pages from the previous draft — removed entirely
+    # stale pages from the previous draft (removed)
     for stale in ("social-media.html", "web-development.html", "branding.html",
                   "app.html", "case-study.html"):
         stale_path = os.path.join(OUT, stale)

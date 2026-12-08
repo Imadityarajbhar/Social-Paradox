@@ -14,7 +14,7 @@ SHARED = dict()
 def _service_hero(badge, title_html, sub, cta_label="See Our Work", cta_href="work.html"):
     wa = whatsapp_href()
     return f"""
-<!-- 01 — SERVICES HERO -->
+<!-- 01 - SERVICES HERO -->
 <section id="services" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-subhero-grid">
     <div class="sp-subhero-copy">
@@ -385,7 +385,7 @@ def content_production_body():
 def _web_architecture_section():
     specs = [
         ("01 / TRAFFIC MATCH", "Message-Matched First Screens",
-         "Visitors arriving from 9:16 reels or Meta ads see the exact offer, visual mood and clear dual actions within 3 seconds — like our hero splits for AG Elements and AIM's Academy."),
+         "Visitors arriving from 9:16 reels or Meta ads see the exact offer, visual mood and clear dual actions within 3 seconds, like our hero splits for AG Elements and AIM's Academy."),
         ("02 / VISUAL SYSTEM", "Calibrated Brand Typography & Surface",
          "No recycled single template: boutique jewellery calls for warm editorial serif hierarchy, training hubs need structured clarity, and B2B agencies convert on high-contrast proof."),
         ("03 / CONVERSION FLOW", "Frictionless Action & Lead Routing",
@@ -445,7 +445,7 @@ def website_dev_body():
     faq = _faq_section([
         ("Who owns the domain and codebase?", "You do. Domain registration, hosting and all files remain in your business's name."),
         ("Can you build e-commerce stores as well as academy or service sites?", "Yes. We build D2C storefronts (like AG Elements), multi-program education portals (like AIM's Academy) and custom B2B funnel websites (like My Digital Savvy)."),
-        ("Can I see live examples you have built?", "Yes. Explore AG Elements, AIM's Academy and My Digital Savvy right on this page above — each preview links directly to the live site."),
+        ("Can I see live examples you have built?", "Yes. Explore AG Elements, AIM's Academy and My Digital Savvy right on this page above; each preview links directly to the live site."),
         ("How is pricing handled?", "Every build is quoted as a fixed upfront written scope after we align on page count and functional requirements."),
     ])
     return hero + marquee("BUILD \u00b7 STOREFRONTS \u00b7 ACADEMIES \u00b7 AUDIT FUNNELS") + pillar + arch + websites_showcase_section(theme_cls="sp-sec-ivory", uid="website-work", cta_href="contact.html") + steps + faq + _other_services("web")

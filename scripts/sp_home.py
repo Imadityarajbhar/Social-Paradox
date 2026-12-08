@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Home page body for Social Paradox — Exact Stitch Visual Acquisition Funnel."""
+"""Home page body for Social Paradox (Stitch Visual Acquisition Funnel)."""
 
 from sp_partials import ARROW_SVG, CHAT_SVG, reels_carousel, service_mockup_html, whatsapp_href
 
@@ -8,7 +8,7 @@ def render(partials):
     marq = partials["marquee"]("Brands we\u2019ve worked with")
     wa = whatsapp_href()
     return f"""
-<!-- 01 — MINIMAL VISUAL HERO (100VH) -->
+<!-- 01 - MINIMAL VISUAL HERO (100VH) -->
 <section id="hero" class="sp-hero">
   <div class="sp-wrap sp-hero-grid">
     <div class="sp-hero-copy">
@@ -79,10 +79,10 @@ def render(partials):
   </div>
 </section>
 
-<!-- 02 — CLIENT MARQUEE -->
+<!-- 02 - CLIENT MARQUEE -->
 {marq}
 
-<!-- 03 — BEFORE & AFTER -->
+<!-- 03 - BEFORE & AFTER -->
 <section id="before-after" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -138,7 +138,7 @@ def render(partials):
   </div>
 </section>
 
-<!-- 04 — VERTICAL 9:16 REEL MOCKUPS CAROUSEL -->
+<!-- 04 - VERTICAL 9:16 REEL MOCKUPS CAROUSEL -->
 <section id="reels" class="sp-sec-dark sp-py-lg sp-stack-xl">
   <div class="sp-wrap">
     <div class="sp-sec-head">
@@ -154,7 +154,7 @@ def render(partials):
   </div>
 </section>
 
-<!-- 05 — ACQUISITION SYSTEM (CORE CONTENT + 2 SUPPORTING PILLARS) -->
+<!-- 05 - ACQUISITION SYSTEM (CORE CONTENT + 2 SUPPORTING PILLARS) -->
 <section id="system" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -180,7 +180,7 @@ def render(partials):
           <span class="sp-pill sp-pill-yellow">01 / CORE FOUNDATION \u00b7 STARTS HERE</span>
           <h3 class="t-display-md" style="color:var(--sp-charcoal)">Content Marketing earns attention first.</h3>
           <p class="t-body-md" style="color:var(--sp-muted-light)">
-            Without real 9:16 reels and strong hooks, paid ads burn budget and websites sit quiet. Content builds audience trust first \u2014 giving your ads and website something worth scaling.
+            Without real 9:16 reels and strong hooks, paid ads burn budget and websites sit quiet. Content builds audience trust first, giving your ads and website something worth scaling.
           </p>
           <div class="sp-sys-lead-actions">
             <a href="content-production.html" class="sp-link-ul">Explore Content Marketing \u2192</a>
@@ -230,7 +230,7 @@ def render(partials):
   </div>
 </section>
 
-<!-- 06 — CASE STUDIES (MINIMAL BENTO + EDITORIAL SWITCHER + METRIC SPOTLIGHT) -->
+<!-- 06 - CASE STUDIES (MINIMAL BENTO + EDITORIAL SWITCHER + METRIC SPOTLIGHT) -->
 <section id="cases" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -354,7 +354,7 @@ def render(partials):
   </div>
 </section>
 
-<!-- 07 — TESTIMONIALS -->
+<!-- 07 - TESTIMONIALS -->
 <section id="testimonials" class="sp-sec-white sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col">
@@ -366,7 +366,7 @@ def render(partials):
       <article class="sp-quote-card ivory">
         <span class="sp-pill sp-pill-yellow" style="align-self:flex-start;">01 / VERIFIED CLIENT</span>
         <p class="t-body-lg" style="color:var(--sp-charcoal)">
-          &#34;Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for \u2014 compassion, care, and awareness. From concept to execution, everything was handled smoothly and with great attention to detail.&#34;
+          &#34;Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for: compassion, care, and awareness. From concept to execution, everything was handled smoothly and with great attention to detail.&#34;
         </p>
         <span class="t-mono-sm sp-quote-foot" style="color:var(--sp-muted-light)">CADD CENTRE \u00b7 CHANDRAPUR INSTITUTE</span>
       </article>

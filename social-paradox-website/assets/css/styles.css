@@ -1,5 +1,5 @@
 /* ============================================================
-   SOCIAL PARADOX — Stitch Visual Design System
+   SOCIAL PARADOX - Stitch Visual Design System
    Palette:
      Charcoal #1A1613 · Elevated #25201C · Warm Ivory #FFF9EF
      Pure White #FFFFFF · Warm Yellow #FFDC64 · Primary Blue #2C7BC8
@@ -1562,7 +1562,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
 }
 .sp-footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
   gap: 40px;
   align-items: start;
 }
@@ -1575,18 +1575,17 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
 }
-.sp-footer-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--sp-yellow);
-  flex-shrink: 0;
+.sp-footer-logo .sp-brand {
+  gap: 6px;
 }
-.sp-footer-bio {
-  max-width: 22rem;
-  line-height: 1.65;
+.sp-footer-logo .sp-brand img {
+  height: 54px;
+  width: auto;
+}
+.sp-footer-logo .sp-brand span {
+  font-size: 20px;
+  letter-spacing: 0.06em;
 }
 .sp-footer-col {
   display: flex;
@@ -1808,6 +1807,8 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-sys-lead-media .sp-reel-screen { max-width: 190px; margin-inline: auto; }
   .sp-sys-pillar { padding: 18px; }
   .sp-sys-mockup-wide .sp-ui-site { height: 220px; }
+  .sp-footer-logo .sp-brand img { height: 46px; }
+  .sp-footer-logo .sp-brand span { font-size: 17px; }
   .sp-footer-grid { gap: 28px 16px; }
   .sp-footer-contact-col { grid-column: span 2; }
   .sp-footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 28px; }

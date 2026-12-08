@@ -13,7 +13,7 @@ SHARED = dict()
 
 
 # ----------------------------------------------------------------------------
-# WORK (CASE STUDIES) — matches SocialParadoxWork
+# WORK (CASE STUDIES) - matches SocialParadoxWork
 # ----------------------------------------------------------------------------
 
 def work_body():
@@ -21,7 +21,7 @@ def work_body():
     marq = SHARED["marquee"]("SELECTED WORK \u00b7 REAL PROJECTS, REAL NUMBERS", SHARED.get("CLIENT_ITEMS"))
     reels_grid_html = "".join(reel_card(slug, title, cat, cap) for slug, title, cat, cap in REEL_GALLERY)
     return f"""
-<!-- 01 — CASE STUDIES HERO -->
+<!-- 01 - CASE STUDIES HERO -->
 <section id="work" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-subhero-grid">
     <div class="sp-subhero-copy">
@@ -59,7 +59,7 @@ def work_body():
 
 {marq}
 
-<!-- 02 — FEATURED CASE STUDIES 01-02 (DARK FLAGSHIP CARDS) -->
+<!-- 02 - FEATURED CASE STUDIES 01-02 (DARK FLAGSHIP CARDS) -->
 <section id="featured-cases" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col">
@@ -97,7 +97,7 @@ def work_body():
   </div>
 </section>
 
-<!-- 03 — ACROSS SECTORS & FULL REELS ARCHIVE -->
+<!-- 03 - ACROSS SECTORS & FULL REELS ARCHIVE -->
 <section id="reels" class="sp-sec-white sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -113,7 +113,7 @@ def work_body():
 
 {websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href="website-development.html")}
 
-<!-- 04 — CLIENT PROOF & CASE REEL (CADD CENTRE CHANDRAPUR) -->
+<!-- 04 - CLIENT PROOF & CASE REEL (CADD CENTRE CHANDRAPUR) -->
 <section id="cadd-centre" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col">
@@ -157,13 +157,13 @@ def work_body():
 
 
 # ----------------------------------------------------------------------------
-# ABOUT — matches SocialParadoxAbout
+# ABOUT - matches SocialParadoxAbout
 # ----------------------------------------------------------------------------
 
 def about_body():
     wa = whatsapp_href()
     return f"""
-<!-- 01 — ABOUT HERO -->
+<!-- 01 - ABOUT HERO -->
 <section id="about" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-svc-grid">
     <div class="sp-svc-body">
@@ -206,7 +206,7 @@ def about_body():
   </div>
 </section>
 
-<!-- 02 — THE PHILOSOPHY (DARK 3-CARD BAND) -->
+<!-- 02 - THE PHILOSOPHY (DARK 3-CARD BAND) -->
 <section id="philosophy" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col" style="max-width:48rem;">
@@ -236,7 +236,7 @@ def about_body():
   </div>
 </section>
 
-<!-- 03 — INSIDE THE STUDIO -->
+<!-- 03 - INSIDE THE STUDIO -->
 <section id="studio" class="sp-sec-white sp-py-lg">
   <div class="sp-wrap sp-studio-grid">
     <div class="sp-studio-photos">
@@ -279,13 +279,13 @@ def about_body():
 
 
 # ----------------------------------------------------------------------------
-# CONTACT — Stitch Ivory/White/Charcoal layout + verified channels & form
+# CONTACT - Stitch Ivory/White/Charcoal layout + verified channels & form
 # ----------------------------------------------------------------------------
 
 def contact_body():
     wa = whatsapp_href()
     return f"""
-<!-- 01 — CONTACT HERO -->
+<!-- 01 - CONTACT HERO -->
 <section id="contact-hero" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-subhero-grid">
     <div class="sp-subhero-copy">
@@ -311,7 +311,7 @@ def contact_body():
   </div>
 </section>
 
-<!-- 02 — DIRECT CHANNELS & ENQUIRY FORM -->
+<!-- 02 - DIRECT CHANNELS & ENQUIRY FORM -->
 <section id="enquiry" class="sp-sec-white sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));">
