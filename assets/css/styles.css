@@ -1722,7 +1722,8 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-carousel-track { height: 440px; }
   .sp-carousel-track .sp-reel-card { width: 196px; }
   .sp-footer { padding-block: 56px 44px; }
-  .sp-footer-cta-col, .sp-footer-nav-col, .sp-footer-brand-col { grid-column: span 12; }
+  .sp-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sp-footer-cta-col, .sp-footer-nav-col, .sp-footer-brand-col { grid-column: auto; }
   .sp-footer-nav-col { justify-self: start; }
   .sp-footer-brand-col { align-items: flex-start; text-align: left; }
 }
@@ -1757,6 +1758,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-sys-lead-media .sp-reel-screen { max-width: 190px; margin-inline: auto; }
   .sp-sys-pillar { padding: 18px; }
   .sp-sys-mockup-wide .sp-ui-site { height: 220px; }
+  .sp-footer-cta-col h2 { font-size: clamp(24px, 6.8vw, 32px); max-width: 100%; }
   .sp-form { padding: 20px; }
 }
 
