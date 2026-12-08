@@ -488,15 +488,11 @@ def footer():
     wa = whatsapp_href()
     return f"""
 {manifesto_band()}
-<!-- ================= STUDIO INFO + 2-COL NAV + UPPERCASE WORDMARK FOOTER (FOOTER 15) ================= -->
+<!-- ================= STUDIO INFO + CENTER LOGO + 2-COL NAV + UPPERCASE WORDMARK FOOTER ================= -->
 <footer id="book" class="sp-footer">
   <div class="sp-wrap">
     <div class="sp-footer-top">
       <div class="sp-footer-info">
-        <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
-          {LOGO_HTML}
-        </a>
-
         <div class="sp-footer-meta-blk">
           <span class="sp-footer-label">Address:</span>
           <a href="{MAPS_URL}" target="_blank" rel="noopener noreferrer">{ADDRESS}</a>
@@ -509,6 +505,12 @@ def footer():
         </div>
 
         <div class="sp-socials">{SOCIALS_HTML}</div>
+      </div>
+
+      <div class="sp-footer-brand-center">
+        <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
+          {LOGO_HTML}
+        </a>
       </div>
 
       <div class="sp-footer-cols">

@@ -1561,32 +1561,41 @@ body.menu-open .sp-mobile-menu { display: flex; }
   padding-block: 68px 40px;
 }
 .sp-footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 32px 40px;
 }
 .sp-footer-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  max-width: 24rem;
+  justify-self: start;
+  gap: 18px;
+  max-width: 22rem;
+}
+.sp-footer-brand-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  align-self: center;
 }
 .sp-footer-logo {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 }
 .sp-footer-logo .sp-brand {
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 .sp-footer-logo .sp-brand img {
-  height: 42px;
+  height: 28px;
   width: auto;
 }
 .sp-footer-logo .sp-brand span {
-  font-size: 15px;
+  font-size: 11px;
   letter-spacing: 0.05em;
 }
 .sp-footer-meta-blk {
@@ -1612,8 +1621,9 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-footer-meta-blk a:hover { color: var(--sp-yellow); opacity: 1; }
 .sp-footer-cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(150px, auto));
-  gap: 32px 64px;
+  grid-template-columns: repeat(2, minmax(136px, auto));
+  justify-self: end;
+  gap: 32px 48px;
   align-items: start;
 }
 .sp-footer-col {
@@ -1814,9 +1824,10 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-carousel-track { height: 440px; }
   .sp-carousel-track .sp-reel-card { width: 196px; }
   .sp-footer { padding-block: 48px 32px; }
-  .sp-footer-top { flex-direction: column; gap: 36px; }
-  .sp-footer-cols { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
-  .sp-footer-wordmark { margin-top: 40px; }
+  .sp-footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .sp-footer-brand-center { order: -1; justify-self: center; }
+  .sp-footer-cols { width: 100%; justify-self: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .sp-footer-wordmark { margin-top: 40px; text-align: center; }
   .sp-footer-bottom { margin-top: 28px; }
 }
 
