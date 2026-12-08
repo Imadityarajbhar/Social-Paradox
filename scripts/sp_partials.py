@@ -126,11 +126,14 @@ REEL_GALLERY = [
      "2,500 km Marathi creator travelogue from Chandrapur to Konkan."),
     ("acciojob-campus", "AccioJob Campus Story", "EdTech \u00b7 Student Outcome",
      "On-campus student placement interview and office walkthrough."),
+    ("cadd-centre", "CADD Centre Chandrapur", "Institute \u00b7 Student Story",
+     "On-campus CAD coaching and student storytelling reel filmed in Chandrapur."),
 ]
 
 FEED_REELS = [
     ("hotel-rajwada", "Hotel Rajwada", "9:16 REEL", "Hospitality 9:16 reel for Hotel Rajwada"),
     ("acciojob-campus", "AccioJob", "9:16 REEL", "Education 9:16 reel for AccioJob"),
+    ("cadd-centre", "CADD Centre", "9:16 REEL", "Chandrapur institute 9:16 reel for CADD Centre"),
     ("sukoon-biryani", "Sukoon Biryani", "9:16 REEL", "Hospitality 9:16 reel for Sukoon Biryani"),
     ("mango-tree", "The Mango Tree", "9:16 REEL", "Concept cafe 9:16 launch reel for The Mango Tree"),
     ("santkrupa-foods", "Santkrupa Foods", "9:16 REEL", "Food and dining 9:16 reel for Santkrupa Foods"),

@@ -268,12 +268,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   border-color: var(--sp-charcoal);
   transform: translateY(-1px);
 }
-.sp-sec-dark .sp-link-ul {
+.sp-sec-dark .sp-link-ul,
+.sp-case-split .sp-link-ul {
   background: rgba(255, 220, 100, 0.1);
   border-color: var(--sp-yellow);
   color: var(--sp-yellow);
 }
-.sp-sec-dark .sp-link-ul:hover {
+.sp-sec-dark .sp-link-ul:hover,
+.sp-case-split .sp-link-ul:hover {
   background: var(--sp-yellow);
   border-color: var(--sp-yellow);
   color: var(--sp-charcoal);

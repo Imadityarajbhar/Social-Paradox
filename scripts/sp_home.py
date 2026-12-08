@@ -267,11 +267,11 @@ def render(partials):
 
         <button type="button" class="sp-case-tab" role="tab" aria-selected="false" aria-controls="case-panel-2" id="case-tab-2" data-case-tab="2">
           <div class="sp-case-tab-meta">
-            <span class="t-mono-sm">03 / HEALTHCARE</span>
+            <span class="t-mono-sm">03 / CHANDRAPUR INSTITUTE</span>
             <span class="sp-case-chip green">100% Approved</span>
           </div>
           <div class="sp-case-tab-row">
-            <strong>CCADD Centre</strong>
+            <strong>CADD Centre</strong>
             <span class="sp-case-arrow" aria-hidden="true">\u2192</span>
           </div>
         </button>
@@ -329,23 +329,23 @@ def render(partials):
         <article class="sp-case-panel green" role="tabpanel" id="case-panel-2" aria-labelledby="case-tab-2" data-case-panel="2" hidden>
           <div class="sp-case-panel-media">
             <div class="sp-reel-screen">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets/media/santkrupa-foods.jpg" aria-label="CCADD Centre &amp; regional content production preview">
-                <source src="assets/media/santkrupa-foods.mp4" type="video/mp4">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/media/cadd-centre.jpg" aria-label="CADD Centre Chandrapur 9:16 case study reel">
+                <source src="assets/media/cadd-centre.mp4" type="video/mp4">
               </video>
-              <span class="sp-pill sp-pill-dark">HEALTHCARE</span>
+              <span class="sp-pill sp-pill-dark">INSTITUTE</span>
             </div>
           </div>
           <div class="sp-case-panel-body">
             <div class="sp-case-stat">
               <span class="sp-case-num" style="color:var(--sp-green)">100%</span>
-              <span class="t-mono-sm" style="color:var(--sp-muted-dark)">CLIENT-APPROVED PRODUCTION</span>
+              <span class="t-mono-sm" style="color:var(--sp-muted-dark)">CHANDRAPUR INSTITUTE \u00b7 REEL SHOOT</span>
             </div>
             <div class="sp-case-copy">
-              <h3 class="t-headline-md" style="color:var(--sp-white)">CCADD Centre</h3>
-              <p class="t-body-sm" style="color:var(--sp-muted-dark)">Full on-location shoot from concept to final edit crafted around compassion, care and institutional awareness.</p>
+              <h3 class="t-headline-md" style="color:var(--sp-white)">CADD Centre</h3>
+              <p class="t-body-sm" style="color:var(--sp-muted-dark)">On-location campus storytelling showcasing 1-on-1 CAD coaching and practical training for students in Chandrapur.</p>
             </div>
             <div class="sp-case-foot">
-              <a href="work.html#ccadd-centre" class="sp-link-ul">See Case Study \u2192</a>
+              <a href="work.html#cadd-centre" class="sp-link-ul">See Case Study \u2192</a>
             </div>
           </div>
         </article>
@@ -368,7 +368,7 @@ def render(partials):
         <p class="t-body-lg" style="color:var(--sp-charcoal)">
           &#34;Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for \u2014 compassion, care, and awareness. From concept to execution, everything was handled smoothly and with great attention to detail.&#34;
         </p>
-        <span class="t-mono-sm sp-quote-foot" style="color:var(--sp-muted-light)">CCADD CENTRE \u00b7 CHANDRAPUR</span>
+        <span class="t-mono-sm sp-quote-foot" style="color:var(--sp-muted-light)">CADD CENTRE \u00b7 CHANDRAPUR INSTITUTE</span>
       </article>
 
       <article class="sp-quote-card ivory">

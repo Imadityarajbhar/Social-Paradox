@@ -97,7 +97,7 @@ def work_body():
   </div>
 </section>
 
-<!-- 03 — ACROSS SECTORS & FULL 9 REELS ARCHIVE -->
+<!-- 03 — ACROSS SECTORS & FULL REELS ARCHIVE -->
 <section id="reels" class="sp-sec-white sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -111,21 +111,34 @@ def work_body():
   </div>
 </section>
 
-<!-- 04 — CLIENT PROOF (CCADD CENTRE) -->
-<section id="ccadd-centre" class="sp-sec-ivory sp-py-lg">
+<!-- 04 — CLIENT PROOF & CASE REEL (CADD CENTRE CHANDRAPUR) -->
+<section id="cadd-centre" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col">
-      <span class="t-mono-sm c-muted">CLIENT PROOF</span>
-      <h2 class="t-display-lg" style="color:var(--sp-charcoal)">WHAT PARTNERS SAY.</h2>
+      <span class="t-mono-sm c-muted">CHANDRAPUR INSTITUTE \u00b7 CLIENT PROOF</span>
+      <h2 class="t-display-lg" style="color:var(--sp-charcoal)">CADD CENTRE CHANDRAPUR &amp; PARTNER FEEDBACK.</h2>
+    </div>
+
+    <div class="sp-case-split" style="margin-bottom:8px;">
+      <div class="sp-case-split-media">
+        {reel_player("cadd-centre", "CADD Centre Chandrapur institute reel")}
+      </div>
+      <div class="sp-case-split-body">
+        <span class="t-mono-sm c-green">03 / CHANDRAPUR INSTITUTE \u00b7 ON-CAMPUS SHOOT</span>
+        <h3 class="t-headline-md" style="color:var(--sp-white)">CADD Centre Chandrapur</h3>
+        <p class="t-body-sm c-muted-dark">Student-led narrative reel highlighting 1-on-1 CAD training, lab sessions and certification guidance for engineering learners in Chandrapur.</p>
+        <span class="t-mono-sm c-yellow" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">CAMPUS REEL \u00b7 100% CLIENT-APPROVED</span>
+        <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Discuss Similar Project \u2192</a>
+      </div>
     </div>
 
     <div class="sp-grid-2">
       <article class="sp-quote-card white">
         <span class="sp-pill sp-pill-yellow" style="align-self:flex-start;">01 / VERIFIED CLIENT</span>
         <p class="t-body-lg" style="color:var(--sp-charcoal)">
-          &#34;Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for \u2014 compassion, care, and awareness. From concept to execution, everything was handled smoothly and with great attention to detail. The team was punctual, cooperative, and highly skilled in showcasing our work through visually engaging and meaningful content. We truly appreciate their efforts in helping us connect with our audience in such an impactful way. Highly recommended for any healthcare or institutional branding projects!&#34;
+          &#34;Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for. From concept to execution, everything was handled smoothly and with great attention to detail. The team was punctual, cooperative, and highly skilled in showcasing our work through visually engaging and meaningful content.&#34;
         </p>
-        <span class="t-mono-sm c-muted sp-quote-foot">CCADD CENTRE \u00b7 CHANDRAPUR</span>
+        <span class="t-mono-sm c-muted sp-quote-foot">CADD CENTRE \u00b7 CHANDRAPUR INSTITUTE</span>
       </article>
 
       <article class="sp-quote-card white">
