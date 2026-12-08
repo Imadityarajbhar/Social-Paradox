@@ -39,6 +39,7 @@ G.SHARED.update(SHARED)
 
 SLUGS = {
     "index.html": "",
+    "services.html": "services",
     "paid-advertising.html": "paid-advertising",
     "content-production.html": "content-production",
     "website-development.html": "website-development",
@@ -53,6 +54,12 @@ PAGES = [
      ("Social Paradox helps businesses grow through paid advertising, engaging content "
       "and professional website development. Get noticed. Build trust. Grow your business."),
      sp_home.render(SHARED)),
+
+    ("services.html", P.header("services"),
+     "Services \u2014 Content Marketing, Paid Media & Conversion Websites | Social Paradox",
+     ("Explore Social Paradox services: 9:16 content marketing, Meta and Google paid media "
+      "campaigns, and conversion websites built together to bring your business clients."),
+     S.services_overview_body()),
 
     ("paid-advertising.html", P.header("services"),
      "Paid Advertising Services \u2014 Meta Ads Management | Social Paradox",

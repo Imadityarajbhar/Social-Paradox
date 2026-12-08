@@ -208,10 +208,12 @@ def header(active=""):
     </a>
 
     <nav aria-label="Primary Navigation" class="sp-nav">
+      <div class="sp-nav-item"><a class="sp-nav-link{cls('home')}" href="index.html">Home</a></div>
       <div class="sp-nav-item"><a class="sp-nav-link" href="index.html#reels">Showcase</a></div>
       <div class="sp-nav-item">
-        <a class="sp-nav-link{cls('services')}" href="paid-advertising.html" aria-haspopup="true" aria-expanded="false">Services {CHEV_SVG}</a>
+        <a class="sp-nav-link{cls('services')}" href="services.html" aria-haspopup="true" aria-expanded="false">Services {CHEV_SVG}</a>
         <div class="sp-dd">
+          <a href="services.html"><span class="dot">ALL</span> Services Overview</a>
           <a href="content-production.html"><span class="dot">01</span> Content Marketing &amp; Reels</a>
           <a href="paid-advertising.html"><span class="dot">02</span> Paid Media (Meta &amp; Google)</a>
           <a href="website-development.html"><span class="dot">03</span> Conversion Websites</a>
@@ -223,9 +225,9 @@ def header(active=""):
     </nav>
 
     <div class="sp-hdr-right">
-      <a class="sp-btn sp-btn-blue" href="contact.html">
-        <span>Book a Call</span>
-        {ARROW_SVG}
+      <a class="sp-btn sp-btn-green" href="{whatsapp_href()}" target="_blank" rel="noopener noreferrer">
+        {CHAT_SVG}
+        <span>WhatsApp Directly</span>
       </a>
       <button class="sp-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
@@ -237,15 +239,16 @@ def header(active=""):
 <div class="sp-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
   <a class="mm-link" href="index.html"><span class="idx">01</span> Home</a>
   <a class="mm-link" href="index.html#reels"><span class="idx">02</span> Showcase</a>
-  <a class="mm-link" href="content-production.html"><span class="idx">03</span> Content Marketing</a>
-  <a class="mm-link" href="paid-advertising.html"><span class="idx">04</span> Paid Media</a>
-  <a class="mm-link" href="website-development.html"><span class="idx">05</span> Conversion Websites</a>
-  <a class="mm-link" href="work.html"><span class="idx">06</span> Case Studies</a>
-  <a class="mm-link" href="about.html"><span class="idx">07</span> About</a>
-  <a class="mm-link" href="contact.html"><span class="idx">08</span> Contact</a>
+  <a class="mm-link" href="services.html"><span class="idx">03</span> All Services</a>
+  <a class="mm-link" href="content-production.html"><span class="idx">04</span> Content Marketing</a>
+  <a class="mm-link" href="paid-advertising.html"><span class="idx">05</span> Paid Media</a>
+  <a class="mm-link" href="website-development.html"><span class="idx">06</span> Conversion Websites</a>
+  <a class="mm-link" href="work.html"><span class="idx">07</span> Case Studies</a>
+  <a class="mm-link" href="about.html"><span class="idx">08</span> About</a>
+  <a class="mm-link" href="contact.html"><span class="idx">09</span> Contact</a>
   <div class="mm-sub">
+    <a class="sp-btn sp-btn-green" href="{whatsapp_href()}" target="_blank" rel="noopener noreferrer">{CHAT_SVG} <span>WhatsApp Directly</span></a>
     <a class="sp-btn sp-btn-blue" href="contact.html"><span>Book a Discovery Call</span> {ARROW_SVG}</a>
-    <a class="sp-btn sp-btn-green" href="{whatsapp_href()}" target="_blank" rel="noopener noreferrer">{CHAT_SVG} <span>WhatsApp Enquiry</span></a>
   </div>
 </div>
 """
@@ -385,6 +388,7 @@ def footer():
 {cta_box()}
     <div class="sp-footer-mid">
       <nav aria-label="Footer Navigation" class="sp-footer-links">
+        <a href="services.html">Services</a>
         <a href="content-production.html">Content Marketing</a>
         <a href="paid-advertising.html">Paid Media</a>
         <a href="website-development.html">Websites</a>

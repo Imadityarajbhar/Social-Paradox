@@ -162,7 +162,7 @@ def render(partials):
         <span class="t-mono-sm" style="color:var(--sp-muted-light)">3 PILLARS \u00b7 1 ENGINE</span>
         <h2 class="t-display-lg" style="color:var(--sp-charcoal)">HOW WE ACQUIRE CLIENTS.</h2>
       </div>
-      <a href="content-production.html" class="sp-link-ul">Explore Services \u2192</a>
+      <a href="services.html" class="sp-link-ul">Explore Services \u2192</a>
     </div>
 
     <div class="sp-grid-3">

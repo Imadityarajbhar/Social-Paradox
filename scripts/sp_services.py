@@ -52,8 +52,10 @@ def _service_hero(badge, title_html, sub, cta_label="Book a Discovery Call", cta
 """
 
 
-def _pillar_band(section_id, theme_cls, badge_cls, badge, heading, lead, rows, media_slug, media_tag, cta_text, dark=False):
+def _pillar_band(section_id, theme_cls, badge_cls, badge, heading, lead, rows, media_slug, media_tag, cta_text, dark=False, cta_href=None):
     wa = whatsapp_href()
+    href = wa if cta_href is None else cta_href
+    target_attrs = ' target="_blank" rel="noopener noreferrer"' if cta_href is None else ""
     val_color = "var(--sp-white)" if dark else "var(--sp-charcoal)"
     key_cls = "c-yellow" if dark else "c-muted"
     head_color = "var(--sp-white)" if dark else "var(--sp-charcoal)"
@@ -76,7 +78,7 @@ def _pillar_band(section_id, theme_cls, badge_cls, badge, heading, lead, rows, m
       <h2 class="t-display-lg" style="color:{head_color}">{heading}</h2>
       <p class="t-body-md {lead_cls}">{lead}</p>
       <div class="sp-spec-list">{specs}</div>
-      <a class="sp-btn sp-btn-blue" href="{wa}" target="_blank" rel="noopener noreferrer">
+      <a class="sp-btn sp-btn-blue" href="{href}"{target_attrs}>
         <span>{cta_text}</span>
         {ARROW_SVG}
       </a>
@@ -170,6 +172,103 @@ def _other_services(current):
   </div>
 </section>
 """
+
+
+# ----------------------------------------------------------------------------
+# 00 SERVICES OVERVIEW (ALL 3 CORE SERVICES)
+# ----------------------------------------------------------------------------
+
+def services_overview_body():
+    hero = _service_hero(
+        "3 CORE SERVICES \u00b7 1 GROWTH SYSTEM",
+        'SERVICES BUILT TO <span class="sp-hl">BRING CLIENTS.</span>',
+        "Content marketing, paid media and conversion websites planned under one roof so attention turns directly into WhatsApp enquiries and booked calls.",
+        cta_label="Book a Discovery Call",
+    )
+    overview_cards = """
+<section id="all-services" class="sp-sec-white sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head">
+      <div class="sp-sec-head-col">
+        <span class="t-mono-sm c-muted">WHAT WE DO</span>
+        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">THREE CONNECTED SERVICES.</h2>
+      </div>
+      <a href="work.html" class="sp-link-ul">See Client Results \u2192</a>
+    </div>
+
+    <div class="sp-grid-3">
+      <a href="#content-marketing" class="sp-pillar-card">
+        <div class="sp-pillar-media">
+          <img src="assets/media/fashion-editorial.jpg" alt="Content Marketing">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span class="t-mono-sm c-muted">01 / SERVICE</span>
+          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Content Marketing</h3>
+          <p class="t-body-sm c-muted">Hook-led 9:16 reels, shoots and brand films built for organic reach and trust.</p>
+        </div>
+      </a>
+
+      <a href="#paid-media" class="sp-pillar-card featured">
+        <div class="sp-pillar-media">
+          <img src="assets/media/mango-tree.jpg" alt="Paid Media">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span class="t-mono-sm c-yellow">02 / SERVICE</span>
+          <h3 class="t-headline-md" style="color:var(--sp-white)">Paid Media</h3>
+          <p class="t-body-sm c-muted-dark">Meta &amp; Google ad campaigns that test creatives weekly and scale enquiries.</p>
+        </div>
+      </a>
+
+      <a href="#website" class="sp-pillar-card blue-edge">
+        <div class="sp-pillar-media">
+          <img src="assets/media/chandrapur-1am.jpg" alt="Website Development">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span class="t-mono-sm c-muted">03 / SERVICE</span>
+          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Website</h3>
+          <p class="t-body-sm c-muted">Fast, mobile-first conversion sites engineered for booked calls and WhatsApp leads.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+"""
+    content_band = _pillar_band(
+        "content-marketing", "sp-sec-ivory", "sp-pill-yellow", "01 / CONTENT MARKETING", "CONTENT MARKETING",
+        "Attention starts with strong storytelling. We script monthly retention hooks, film on location at your venue, cafe, campus or factory, and edit 9:16 reels ready for both organic growth and paid ad scaling.",
+        [
+            ("01 / STRATEGY", "Monthly content calendar built around audience hooks and real brand proof."),
+            ("02 / PRODUCTION", "On-location video shoots, founder interviews and clean product photography."),
+            ("03 / POST-EDIT", "9:16 vertical cuts, captions, color grading and crisp sound design."),
+        ],
+        "fashion-editorial", "9:16 REELS", "Explore Content Marketing", dark=False, cta_href="content-production.html",
+    )
+    paid_band = _pillar_band(
+        "paid-media", "sp-sec-dark", "sp-pill-soft-blue", "02 / PAID MEDIA", "PAID MEDIA",
+        "Great reels deserve targeted distribution. We structure Meta (Instagram & Facebook) and high-intent Google campaigns around real enquiries, testing hooks every week inside ad accounts you own 100%.",
+        [
+            ("01 / META ADS", "Prospecting, local targeting, retargeting and direct WhatsApp lead flows."),
+            ("02 / GOOGLE ADS", "High-intent search capture for buyers actively searching your category."),
+            ("03 / REPORTING", "Plain-language weekly creative audits and transparent management vs ad spend."),
+        ],
+        "showreel", "META & GOOGLE", "Explore Paid Media", dark=True, cta_href="paid-advertising.html",
+    )
+    web_band = _pillar_band(
+        "website", "sp-sec-white", "sp-pill-green", "03 / WEBSITE", "WEBSITE DEVELOPMENT",
+        "Clicks from reels and ads leak away on slow, generic pages. We build mobile-first business websites and campaign funnels shaped specifically around WhatsApp conversations and discovery calls.",
+        [
+            ("01 / FUNNELS", "Clear offer hierarchy and dedicated landing pages matched to your campaigns."),
+            ("02 / MOBILE SPEED", "Fast responsive layouts designed for 9:16 mobile visitors first."),
+            ("03 / OWNERSHIP", "Direct WhatsApp routing, forms, clean SEO and 100% domain & code ownership."),
+        ],
+        "hotel-rajwada", "CONVERSION UI", "Explore Website Builds", dark=False, cta_href="website-development.html",
+    )
+    steps = _steps_section("HOW THEY CONNECT", "ONE ENGINE. ZERO SILOS.", [
+        ("STEP 01", "Content Captures Attention", "Authentic 9:16 reels show your real work and stop local & buyer scroll."),
+        ("STEP 02", "Paid Media Scales Reach", "Winning hooks become targeted Meta and Google ads reaching ready buyers."),
+        ("STEP 03", "Website Closes Enquiries", "Mobile-first pages convert traffic directly into WhatsApp chats & booked calls."),
+    ])
+    return hero + marquee("CONTENT MARKETING \u00b7 PAID MEDIA \u00b7 WEBSITES") + overview_cards + content_band + paid_band + web_band + steps
 
 
 # ----------------------------------------------------------------------------
