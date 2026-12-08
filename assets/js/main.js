@@ -163,14 +163,18 @@
 
     syncIcon();
     btn.addEventListener("click", toggleReel);
-    vid.addEventListener("click", toggleReel);
+    vid.addEventListener("click", (e) => {
+      if (card.closest("[data-feed-carousel]") && !card.classList.contains("is-center")) return;
+      e.stopPropagation();
+      toggleReel();
+    });
     vid.addEventListener("play", syncIcon);
     vid.addEventListener("pause", syncIcon);
     vid.addEventListener("ended", syncIcon);
     vid.addEventListener("volumechange", syncIcon);
   });
 
-  /* ---------- Built For The Feed: Autoplay Carousel + Left/Right Arrows ---------- */
+  /* ---------- Built For The Feed: Continuous Right-to-Left 5-Card 3D Coverflow ---------- */
   document.querySelectorAll("[data-feed-carousel]").forEach((shell) => {
     const viewport = shell.querySelector("[data-carousel-viewport]");
     const track = shell.querySelector(".sp-carousel-track");
@@ -178,54 +182,164 @@
     const nextBtn = shell.querySelector("[data-carousel-next]");
     if (!viewport || !track) return;
 
-    const getStep = () => {
-      const firstCard = track.querySelector(".sp-reel-card");
-      if (!firstCard) return 320;
-      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || "20") || 20;
-      return firstCard.getBoundingClientRect().width + gap;
+    const cards = Array.from(track.querySelectorAll(".sp-reel-card"));
+    const count = cards.length;
+    if (count === 0) return;
+
+    let pos = 0;
+    let snapTarget = null;
+    let manualPauseUntil = 0;
+    let lastTs = 0;
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartPos = 0;
+
+    const wrapDiff = (raw) => {
+      let d = ((raw % count) + count) % count;
+      if (d > count / 2) d -= count;
+      return d;
     };
 
-    const stepSlide = (dir) => {
-      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
-      if (maxScroll <= 4) return;
-      const step = getStep();
-      if (dir > 0) {
-        if (viewport.scrollLeft >= maxScroll - 8) {
-          viewport.scrollTo({ left: 0, behavior: reducedMotion ? "auto" : "smooth" });
-        } else {
-          viewport.scrollBy({ left: step, behavior: reducedMotion ? "auto" : "smooth" });
+    const getStageMetrics = () => {
+      const stageW = viewport.clientWidth || 1200;
+      const cardW = cards[0].offsetWidth || 232;
+      if (stageW >= 1024) {
+        return { spacing: Math.min(238, Math.max(198, stageW * 0.194)), maxVis: 2.6, centerScale: 1.08, stepScale: 0.18, minScale: 0.68, rotStep: 13 };
+      }
+      if (stageW >= 640) {
+        return { spacing: Math.min(180, stageW * 0.21), maxVis: 2.5, centerScale: 1.07, stepScale: 0.17, minScale: 0.68, rotStep: 14 };
+      }
+      return { spacing: Math.max(115, cardW * 0.68), maxVis: 2.2, centerScale: 1.04, stepScale: 0.18, minScale: 0.66, rotStep: 16 };
+    };
+
+    const renderCoverflow = () => {
+      const m = getStageMetrics();
+      let closestIdx = 0;
+      let closestAbs = Infinity;
+
+      cards.forEach((card, i) => {
+        const diff = wrapDiff(i - pos);
+        const absD = Math.abs(diff);
+        if (absD < closestAbs) {
+          closestAbs = absD;
+          closestIdx = i;
         }
-      } else {
-        if (viewport.scrollLeft <= 8) {
-          viewport.scrollTo({ left: maxScroll, behavior: reducedMotion ? "auto" : "smooth" });
-        } else {
-          viewport.scrollBy({ left: -step, behavior: reducedMotion ? "auto" : "smooth" });
+        if (absD > m.maxVis) {
+          card.style.opacity = "0";
+          card.style.visibility = "hidden";
+          card.style.pointerEvents = "none";
+          card.style.zIndex = "0";
+          card.style.transform = `translate3d(-50%, -50%, -260px) scale(0.6)`;
+          card.classList.remove("is-center");
+          return;
         }
+
+        // Compress spacing slightly on outer slots (|diff| > 1) so 5 cards nest symmetrically
+        const sign = diff < 0 ? -1 : 1;
+        const x =
+          absD <= 1
+            ? diff * m.spacing
+            : sign * (m.spacing + (absD - 1) * m.spacing * 0.84);
+        const scale = Math.max(m.minScale, m.centerScale - absD * m.stepScale);
+        const z = -absD * 68;
+        const rotY = Math.max(-28, Math.min(28, -diff * m.rotStep));
+        const opacity = Math.max(0, 1 - absD * 0.22);
+        const zIndex = Math.round(20 - absD * 4);
+
+        card.style.visibility = "visible";
+        card.style.pointerEvents = "auto";
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(zIndex);
+        card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), -50%, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.classList.toggle("is-center", absD < 0.38);
+      });
+
+      shell.dataset.activeIndex = String(((closestIdx % count) + count) % count);
+      shell.dataset.pos = pos.toFixed(3);
+    };
+
+    const stepCard = (dir) => {
+      manualPauseUntil = performance.now() + 2400;
+      snapTarget = Math.round(pos) + dir;
+      if (reducedMotion) {
+        pos = snapTarget;
+        snapTarget = null;
+        renderCoverflow();
       }
     };
 
-    let pauseUntil = 0;
-    const pauseBriefly = () => { pauseUntil = Date.now() + 7000; };
+    if (prevBtn) prevBtn.addEventListener("click", () => stepCard(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => stepCard(1));
 
-    if (prevBtn) prevBtn.addEventListener("click", () => { pauseBriefly(); stepSlide(-1); });
-    if (nextBtn) nextBtn.addEventListener("click", () => { pauseBriefly(); stepSlide(1); });
+    // Clicking a side reel card centers it smoothly without interrupting button toggles
+    cards.forEach((card, i) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-reel-toggle]")) return;
+        const diff = wrapDiff(i - pos);
+        if (Math.abs(diff) > 0.35) {
+          manualPauseUntil = performance.now() + 2400;
+          snapTarget = pos + diff;
+        }
+      });
+    });
 
-    let isPointerInside = false;
-    shell.addEventListener("pointerenter", () => { isPointerInside = true; });
-    shell.addEventListener("pointerleave", () => { isPointerInside = false; });
-    viewport.addEventListener("touchstart", pauseBriefly, { passive: true });
-    viewport.addEventListener("wheel", pauseBriefly, { passive: true });
+    // Touch / pointer swipe support
+    viewport.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("[data-reel-toggle]") || e.target.closest("[data-carousel-prev]") || e.target.closest("[data-carousel-next]")) return;
+      dragging = true;
+      snapTarget = null;
+      dragStartX = e.clientX;
+      dragStartPos = pos;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const m = getStageMetrics();
+      const dx = e.clientX - dragStartX;
+      pos = dragStartPos - dx / m.spacing;
+      renderCoverflow();
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      manualPauseUntil = performance.now() + 1800;
+      snapTarget = Math.round(pos);
+    };
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("resize", renderCoverflow, { passive: true });
+    renderCoverflow();
 
     if (!reducedMotion) {
       const hasUnmutedReel = () =>
-        Array.from(shell.querySelectorAll("video")).some((v) => !v.muted && !v.paused);
-      const timer = window.setInterval(() => {
-        if (isPointerInside || Date.now() < pauseUntil || shell.contains(document.activeElement) || hasUnmutedReel()) {
-          return;
+        cards.some((c) => {
+          const v = c.querySelector("video");
+          return v && !v.muted && !v.paused;
+        });
+
+      const tick = (ts) => {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        if (!dragging) {
+          if (snapTarget !== null) {
+            const delta = snapTarget - pos;
+            if (Math.abs(delta) < 0.004) {
+              pos = ((snapTarget % count) + count) % count;
+              snapTarget = null;
+            } else {
+              pos += delta * Math.min(1, dt * 8.5);
+            }
+          } else if (ts >= manualPauseUntil && !hasUnmutedReel()) {
+            // Continuous right-to-left motion (~0.26 cards/sec)
+            pos = (pos + dt * 0.26) % count;
+          }
+          renderCoverflow();
         }
-        stepSlide(1);
-      }, 3600);
-      window.addEventListener("pagehide", () => clearInterval(timer));
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
   });
 

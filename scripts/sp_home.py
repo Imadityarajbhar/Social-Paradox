@@ -90,7 +90,10 @@ def render(partials):
         <span class="t-mono-sm" style="color:var(--sp-muted-light)">BEFORE &amp; AFTER</span>
         <h2 class="t-display-lg" style="color:var(--sp-charcoal)">THE TRANSFORMATION.</h2>
       </div>
-      <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul">Chat on WhatsApp \u2192</a>
+      <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-green">
+        {CHAT_SVG}
+        <span>Chat on WhatsApp</span>
+      </a>
     </div>
 
     <div class="sp-ba-grid">
