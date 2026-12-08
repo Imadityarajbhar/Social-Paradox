@@ -336,7 +336,7 @@ def service_mockup_html(kind):
     <span class="sp-ui-url"><span class="lock" aria-hidden="true"></span>Meta Ads Manager</span>
   </div>
   <div class="sp-ui-ads-stage">
-    <img src="assets/media/paid-media-showcase.jpg" alt="Meta Ads Manager multi-campaign dashboard overview managed by Social Paradox" width="1024" height="494">
+    <img src="assets/media/paid-media-showcase.png" alt="Meta Ads Manager multi-campaign dashboard overview managed by Social Paradox" width="1918" height="722">
   </div>
   <div class="sp-ui-foot">CAMPAIGNS \u00b7 AD SETS \u00b7 BREAKDOWNS</div>
 </div>"""
@@ -348,7 +348,7 @@ def service_mockup_html(kind):
   </div>
   <div class="sp-ui-site-stage">
     <div class="sp-ui-site-viewport">
-      <img src="assets/media/website-showcase.jpg" alt="Full-page jewellery e-commerce website designed by Social Paradox" width="197" height="1024">
+      <img src="assets/media/website-showcase.png" alt="Full-page jewellery e-commerce website designed by Social Paradox" width="1120" height="4176">
     </div>
   </div>
 </div>"""

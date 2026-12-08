@@ -1214,8 +1214,8 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-ui-ads-stage img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: left top;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 .sp-pillar-media .sp-ui-ads-stage img,
