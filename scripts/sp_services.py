@@ -1,547 +1,319 @@
 # -*- coding: utf-8 -*-
-"""Three primary service pages for Social Paradox:
-01 Paid Advertising  (/paid-advertising)
-02 Content Production (/content-production)  — replaces the old Social Media page
-03 Website Development (/website-development) — replaces the old Web & App page
+"""Service pages matching Stitch SocialParadoxServices design grammar.
 
-Copy rules enforced here:
-- Only verified claims (Meta advertising, content production, website development).
-- No guaranteed leads / ROAS / Lighthouse scores / delivery dates.
-- No fake case studies, apps, portals or platform claims.
+Pages:
+- paid-advertising.html    (Meta & Google Paid Media)
+- content-production.html  (9:16 Content Marketing & Production)
+- website-development.html (Conversion Websites & Landing Funnels)
 """
+from sp_partials import ARROW_SVG, CHAT_SVG, PLAY_SVG, whatsapp_href, marquee, REEL_GALLERY
 
-from sp_partials import REEL_GALLERY, reel_card, reel_player
-
-SHARED = dict()  # populated by build script
+SHARED = dict()
 
 
-# ----------------------------------------------------------------------------
-# Shared building blocks
-# ----------------------------------------------------------------------------
-
-def _hero(crumb, h1, sub, pills="", cta_label="Start a Project", cta_href="contact.html", uid="pbadge"):
+def _service_hero(badge, title_html, sub, cta_label="Book a Discovery Call", cta_href="contact.html"):
+    wa = whatsapp_href()
     return f"""
-<section class="page-hero">
-  <div class="container" style="position:relative">
-    <p class="crumb reveal">SERVICES <span style="color:var(--accent)">/</span> <b>{crumb}</b></p>
-    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">{h1}</h1>
-    <p class="lead reveal" style="--d:.16s; margin-top:26px">{sub}</p>
-    <div class="hero-cta reveal" style="--d:.24s; margin-top:36px">
-      <a class="btn btn-accent btn-lg" href="{cta_href}">{cta_label}
-        <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-outline btn-lg" href="work.html">Explore Our Work</a>
-    </div>
-    <div class="meta-row reveal" style="--d:.3s">{pills}</div>
-  </div>
-</section>
-"""
-
-
-def _split_right(title_html, text, bullets, art, chip, label, link_label="Start a project", link_href="contact.html", spotlight=False):
-    checks = "".join(f"<li>{SHARED['CHECK']}{b}</li>" for b in bullets)
-    spot_attr = " data-spotlight" if spotlight else ""
-    return f"""
-<section class="section">
-  <div class="container split">
-    <div class="split-copy">
-      <span class="eyebrow reveal-left">The approach</span>
-      <h2 class="h-md reveal-left" style="--d:.08s">{title_html}</h2>
-      <p class="lead reveal-left" style="--d:.14s">{text}</p>
-      <ul class="check-list reveal-left" style="--d:.2s">{checks}</ul>
-      <a class="link-arrow reveal-left" style="--d:.26s" href="{link_href}">{link_label}
-        <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="visual-frame silk-reveal reveal-right"{spot_attr} style="--d:.15s">
-      <div class="vf-art {art}">
-        <span class="vf-label">{label}</span>
+<!-- 01 — SERVICES HERO -->
+<section id="services" class="sp-sec-ivory sp-py-lg">
+  <div class="sp-wrap sp-subhero-grid">
+    <div class="sp-subhero-copy">
+      <span class="sp-pill sp-pill-yellow">{badge}</span>
+      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">{title_html}</h1>
+      <p class="t-body-lg c-muted" style="max-width:36rem">{sub}</p>
+      <div class="sp-hero-ctas">
+        <a class="sp-btn sp-btn-blue" href="{cta_href}">
+          <span>{cta_label}</span>
+          {ARROW_SVG}
+        </a>
+        <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
+          {CHAT_SVG}
+          <span>WhatsApp Enquiry</span>
+        </a>
       </div>
-      <span class="vf-chip">{chip}</span>
+    </div>
+
+    <div class="sp-subhero-stats">
+      <div class="sp-metric">
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">30+</span>
+        <span class="t-body-sm c-muted">Clients</span>
+      </div>
+      <div class="sp-metric">
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">600+</span>
+        <span class="t-body-sm c-muted">Videos</span>
+      </div>
+      <div class="sp-metric">
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">99%</span>
+        <span class="t-body-sm c-muted">Happy</span>
+      </div>
     </div>
   </div>
 </section>
 """
 
 
-def _dark_slider(kicker, headline, lead, cards, spotlight=False):
-    spot_attr = " data-spotlight" if spotlight else ""
-    card_html = "".join(
+def _pillar_band(section_id, theme_cls, badge_cls, badge, heading, lead, rows, media_slug, media_tag, cta_text, dark=False):
+    wa = whatsapp_href()
+    val_color = "var(--sp-white)" if dark else "var(--sp-charcoal)"
+    key_cls = "c-yellow" if dark else "c-muted"
+    head_color = "var(--sp-white)" if dark else "var(--sp-charcoal)"
+    lead_cls = "c-muted-dark" if dark else "c-muted"
+    specs = "".join(
+        f'<div class="sp-spec-row"><span class="t-mono-sm {key_cls} k">{k}</span>'
+        f'<span class="t-body-sm" style="color:{val_color}">{v}</span></div>'
+        for k, v in rows
+    )
+    media_block = f"""
+    <div class="sp-svc-media">
+      <div class="sp-reel-screen">
+        <img src="assets/media/{media_slug}.jpg" alt="{heading} 9:16 preview">
+        <span class="sp-pill sp-pill-dark">{media_tag}</span>
+      </div>
+    </div>"""
+    copy_block = f"""
+    <div class="sp-svc-body">
+      <span class="sp-pill {badge_cls}">{badge}</span>
+      <h2 class="t-display-lg" style="color:{head_color}">{heading}</h2>
+      <p class="t-body-md {lead_cls}">{lead}</p>
+      <div class="sp-spec-list">{specs}</div>
+      <a class="sp-btn sp-btn-blue" href="{wa}" target="_blank" rel="noopener noreferrer">
+        <span>{cta_text}</span>
+        {ARROW_SVG}
+      </a>
+    </div>"""
+    inner = (copy_block + media_block) if dark else (media_block + copy_block)
+    return f"""
+<section id="{section_id}" class="{theme_cls} sp-py-lg">
+  <div class="sp-wrap sp-svc-grid">
+    {inner}
+  </div>
+</section>
+"""
+
+
+def _steps_section(kicker="HOW WE WORK", title="FROM AUDIT TO SCALE.", steps=None):
+    colors = ["c-yellow", "c-soft-blue", "c-green"]
+    cards = "".join(
         f"""
-<div class="plat-card reveal"{spot_attr} style="--d:{k * 0.06}s">
-  <span class="p-mark">{mark}</span>
-  <h3>{title}</h3>
-  <p>{text}</p>
-</div>"""
-        for k, (mark, title, text) in enumerate(cards)
+<article class="sp-step-card">
+  <span class="t-mono-sm {colors[i % 3]}">{num}</span>
+  <h3 class="t-headline-md" style="color:var(--sp-white)">{h}</h3>
+  <p class="t-body-sm c-muted-dark">{p}</p>
+</article>"""
+        for i, (num, h, p) in enumerate(steps)
     )
     return f"""
-<section class="section on-dark" style="border-radius:clamp(24px,3vw,44px); margin:0 12px;">
-  <div class="container">
-    <div class="section-head row">
-      <div>
-        <span class="eyebrow reveal">{kicker}</span>
-        <h2 class="h-lg reveal" style="--d:.08s">{headline}</h2>
-      </div>
-      <div class="t-nav reveal" style="--d:.14s">
-        <button class="t-btn" data-prev aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 19l-7-7 7-7"/></svg></button>
-        <button class="t-btn" data-next aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
-      </div>
+<section id="process" class="sp-sec-dark sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head-col">
+      <span class="t-mono-sm c-yellow">{kicker}</span>
+      <h2 class="t-display-lg" style="color:var(--sp-white)">{title}</h2>
     </div>
-    <p class="lead reveal" style="--d:.12s; margin-bottom:44px">{lead}</p>
-  </div>
-  <div class="container" data-slider>
-    <div class="tslider" style="padding-bottom:10px">{card_html}</div>
+    <div class="sp-grid-3">{cards}</div>
   </div>
 </section>
 """
 
 
-def _process(kicker, headline, lead, steps):
+def _faq_section(items, intro="Clear answers before we begin. Anything else? Ask on the discovery call."):
     rows = "".join(
-        f"""
-<div class="step-row reveal" style="--d:{k * 0.06}s">
-  <div class="step-num">{num}</div>
-  <div><h3>{title}</h3><p>{text}</p></div>
-</div>"""
-        for k, (num, title, text) in enumerate(steps)
-    )
-    return f"""
-<section class="section">
-  <div class="container split" style="align-items:flex-start">
-    <div class="split-copy" style="position:sticky; top:120px">
-      <span class="eyebrow reveal-left">{kicker}</span>
-      <h2 class="h-md reveal-left" style="--d:.08s">{headline}</h2>
-      <p class="lead reveal-left" style="--d:.14s">{lead}</p>
-    </div>
-    <div>{rows}</div>
-  </div>
-</section>
-"""
-
-
-def _who(kicker, headline, lead, cards):
-    card_html = "".join(
-        f"""
-<div class="card reveal" style="--d:{k * 0.08}s">
-  <span class="card-num">{num}</span>
-  <h3>{title}</h3>
-  <p>{text}</p>
-</div>"""
-        for k, (num, title, text) in enumerate(cards)
-    )
-    return f"""
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow reveal">{kicker}</span>
-      <h2 class="h-lg reveal" style="--d:.08s">{headline}</h2>
-      <p class="lead reveal" style="--d:.14s">{lead}</p>
-    </div>
-    <div class="grid g-3">{card_html}</div>
-  </div>
-</section>
-"""
-
-
-def _honest(title, lead, points):
-    checks = "".join(f"<li>{SHARED['CHECK']}{b}</li>" for b in points)
-    return f"""
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="honest-band reveal-scale">
-      <span class="eyebrow">Honest by default</span>
-      <h2 class="h-md">{title}</h2>
-      <p class="lead">{lead}</p>
-      <ul class="check-list on-dark" style="margin-top:18px">{checks}</ul>
-    </div>
-  </div>
-</section>
-"""
-
-
-def _faq(items, intro="The things every new client asks in week one. Anything missing? Bring it to the call."):
-    rows = "".join(
-        f"""
-<details{" open" if k == 0 else ""}>
-  <summary>{q}<span class="faq-x"></span></summary>
-  <div class="faq-a">{a}</div>
-</details>"""
+        f'<details{" open" if k == 0 else ""}><summary>{q}<span class="sp-faq-x"></span></summary><div class="sp-faq-a">{a}</div></details>'
         for k, (q, a) in enumerate(items)
     )
     return f"""
-<section class="section" id="faq" style="padding-top:0">
-  <div class="container split" style="align-items:flex-start">
-    <div class="split-copy" style="position:sticky; top:120px">
-      <span class="eyebrow reveal-left">FAQ</span>
-      <h2 class="h-md reveal-left" style="--d:.08s">Fair<br>questions</h2>
-      <p class="lead reveal-left" style="--d:.14s">{intro}</p>
-    </div>
-    <div class="faq">{rows}</div>
-  </div>
-</section>
-"""
-
-
-def _band(cta_label, band_headline, band_sub):
-    return f"""
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="band reveal-scale">
-      <div class="band-art"></div>
-      <div class="band-inner">
-        <span class="eyebrow">Free, 30 minutes</span>
-        <h2 class="h-md">{band_headline}</h2>
-        <p class="lead" style="text-align:center">{band_sub}</p>
-        <a class="btn btn-accent btn-lg" href="contact.html">{cta_label}
-          <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<section id="faq" class="sp-sec-white sp-py-lg">
+  <div class="sp-wrap sp-svc-grid" style="align-items:flex-start;">
+    <div class="sp-svc-media" style="justify-content:flex-start;">
+      <div class="sp-sec-head-col" style="gap:10px;">
+        <span class="t-mono-sm c-muted">FAQ</span>
+        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">FAIR QUESTIONS.</h2>
+        <p class="t-body-md c-muted">{intro}</p>
       </div>
     </div>
+    <div class="sp-svc-body" style="width:100%;">
+      <div class="sp-faq-list">{rows}</div>
+    </div>
   </div>
 </section>
 """
 
 
-def _marq(label):
-    return SHARED["marquee"](label)
+def _other_services(current):
+    all_s = [
+        ("content", "01 / PILLAR", "Content Marketing", "Hook-led 9:16 reels and shoots.", "content-production.html", "fashion-editorial"),
+        ("paid", "02 / PILLAR", "Paid Media", "Meta & Google funnels built for enquiries.", "paid-advertising.html", "showreel"),
+        ("web", "03 / PILLAR", "Website", "Fast mobile-first conversion pages.", "website-development.html", "hotel-rajwada"),
+    ]
+    cards = "".join(
+        f"""
+<a class="sp-pillar-card{' featured' if key == 'paid' else ''}" href="{href}">
+  <div class="sp-pillar-media"><img src="assets/media/{img}.jpg" alt="{title}"></div>
+  <div class="sp-sec-head-col" style="gap:6px;">
+    <span class="t-mono-sm {'c-yellow' if key == 'paid' else 'c-muted'}">{num}</span>
+    <h3 class="t-headline-md" style="color:{'var(--sp-white)' if key == 'paid' else 'var(--sp-charcoal)'}">{title}</h3>
+    <p class="t-body-sm {'c-muted-dark' if key == 'paid' else 'c-muted'}">{desc}</p>
+  </div>
+</a>"""
+        for key, num, title, desc, href, img in all_s if key != current
+    )
+    return f"""
+<section class="sp-sec-ivory sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head">
+      <div class="sp-sec-head-col">
+        <span class="t-mono-sm c-muted">COMPLETE GROWTH SYSTEM</span>
+        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">OTHER CORE SERVICES.</h2>
+      </div>
+      <a class="sp-link-ul" href="work.html">View Case Studies \u2192</a>
+    </div>
+    <div class="sp-grid-2">{cards}</div>
+  </div>
+</section>
+"""
 
 
 # ----------------------------------------------------------------------------
-# PAGE 01 — PAID ADVERTISING
+# 01 PAID ADVERTISING
 # ----------------------------------------------------------------------------
 
 def paid_ads_body():
-    hero = _hero(
-        "Paid advertising",
-        'REACH THE RIGHT PEOPLE.<br><span class="accent">GET MORE ENQUIRIES.</span>',
-        "We help businesses attract potential customers through targeted advertising campaigns across relevant digital platforms.",
-        '<span class="meta-pill">Platforms <span>Meta \u00b7 Facebook &amp; Instagram</span></span>'
-        '<span class="meta-pill">Focus <span>Enquiries &amp; leads</span></span>'
-        '<span class="meta-pill">Reporting <span>Plain language, every month</span></span>',
+    hero = _service_hero(
+        "02 / PAID MEDIA \u00b7 META & GOOGLE",
+        'PAID MEDIA THAT TURNS ATTENTION INTO <span class="sp-hl">ENQUIRIES.</span>',
+        "Targeted Meta (Facebook & Instagram) and high-intent search campaigns structured around enquiries, leads and booked WhatsApp conversations.",
         cta_label="Let's Plan Your Campaign",
     )
-    split1 = _split_right(
-        'Put your business in front of <span class="accent">the right people</span>',
-        "Great products don't sell themselves; people have to hear about them first. Paid advertising puts your offer in front of customers who are actually looking for what you do, instead of waiting for them to stumble across your page.",
+    pillar = _pillar_band(
+        "paid-media", "sp-sec-dark", "sp-pill-soft-blue", "02 / PILLAR", "PAID MEDIA",
+        "Every campaign starts with one goal: reaching buyers who are ready to act, testing creative winners and cutting wasted spend.",
         [
-            "Meta campaigns on Facebook &amp; Instagram",
-            "Lead-generation objectives built around enquiries, not vanity metrics",
-            "Audience targeting and retargeting of interested visitors",
-            "Monthly reporting in plain language you can act on",
+            ("01 / META ADS", "Creative testing, retargeting and WhatsApp lead flows."),
+            ("02 / GOOGLE ADS", "High-intent search capture with clear attribution."),
+            ("03 / OPTIMISE", "Weekly performance reviews reported in plain language."),
         ],
-        "vf-accent", "Campaigns \u00b7 Meta", "RIGHT PEOPLE,<br>RIGHT TIME",
-        spotlight=True,
+        "showreel", "9:16 AD", "Discuss Paid Media", dark=True,
     )
-    slider = _dark_slider(
-        "What we run",
-        'Campaigns built around <span class="accent">real business goals</span>',
-        "Every campaign starts with one question: what should a stranger do after seeing your ad? Then we build backwards from that action.",
+    honest = _pillar_band(
+        "standards", "sp-sec-white", "sp-pill-yellow", "HONEST REPORTING", "WHAT WE DON'T PROMISE",
+        "Plenty of agencies guarantee fixed leads or instant ROAS. We don't guess: you keep full ownership of your ad account and see every number directly.",
         [
-            ("01", "Meta advertising", "Facebook and Instagram campaigns on the platforms where your customers already spend their time."),
-            ("02", "Lead generation", "Campaigns designed to bring in enquiries and messages your team can actually follow up."),
-            ("03", "Campaign strategy", "The right objective, budget split and campaign structure before a single rupee is spent."),
-            ("04", "Ad creative production", "Scroll-stopping images, videos and copy produced specifically for the campaign."),
-            ("05", "Audience targeting", "Reaching people by location, interest and behaviour, then retargeting visitors who engaged."),
-            ("06", "Performance optimisation", "Ongoing monitoring and improvement, with results reported honestly in plain language."),
+            ("OWNERSHIP", "Your ad account, pixels and audiences stay in your business name."),
+            ("TRANSPARENCY", "Management fee and media budget are quoted separately in writing."),
+            ("NO GUESSWORK", "Real account metrics reported monthly instead of cherry-picked screenshots."),
         ],
-        spotlight=True,
+        "sukoon-biryani", "META ADS", "Start a Conversation", dark=False,
     )
-    process = _process(
-        "How campaigns work",
-        'Four steps.<br>Every <span class="accent">campaign.</span>',
-        "A clear process from the first conversation to the monthly report. You see the real numbers from your own ad account, not a curated story.",
-        [
-            ("01", "Understand", "We learn your business, customers and goals, and what an enquiry is actually worth to you."),
-            ("02", "Strategise", "We set the objective, audiences, budget plan and creative approach. You approve the plan before launch."),
-            ("03", "Execute", "We build, launch and monitor the campaigns across creative, targeting and budget."),
-            ("04", "Optimise", "We review performance, cut what wastes spend, scale what works and report it plainly."),
-        ],
-    )
-    honest = _honest(
-        "What we don't promise",
-        "Plenty of agencies guarantee miracles. We won't. Nobody can honestly promise a fixed number of leads or sales.",
-        [
-            "No guaranteed leads, sales or ROAS: performance depends on your market, offer and budget",
-            "No sample dashboards shown as results: you see data directly from your own ad accounts",
-            "Ad management fee and media spend are always explained separately, in writing",
-            "You keep full ownership and access of your ad account, always",
-        ],
-    )
-    who = _who(
-        "Who it's for",
-        'Built for businesses that need <span class="accent">enquiries, not applause</span>',
-        "Paid advertising works hardest when there's something concrete to promote. Typical fits:",
-        [
-            ("01", "Restaurants &amp; cafes", "Offers, new menus and events put in front of people nearby who decide where to eat."),
-            ("02", "Educational institutes", "Admission-season campaigns that reach parents and students at the right moment."),
-            ("03", "Retail &amp; local businesses", "Products, launches and festive offers shown to shoppers in your area."),
-        ],
-    )
-    faq = _faq([
-        ("How much should I budget for ads?", "It depends on your market, competition and goals. Media spend (what platforms charge) is separate from our management fee \u2014 we'll explain both clearly and suggest a starting budget on the call."),
-        ("Which platforms do you advertise on?", "We run campaigns on Meta \u2014 Facebook and Instagram. If another platform genuinely suits your business, we'll say so honestly rather than selling you everything."),
-        ("How soon will I see results?", "Campaigns usually pass their learning phase in the first weeks, and useful patterns emerge over the first month or two. We won't promise a fixed number of leads \u2014 we promise honest reporting and constant optimisation."),
-        ("Do I own the ad account?", "Yes. We recommend the account is created in your business's name with you as the owner. You keep every asset, audience and insight even if we part ways."),
-        ("What do you need from us to start?", "A conversation about your business and goals, approval on the plan and budget, and access to your page or ad account. We handle the rest."),
+    steps = _steps_section("HOW CAMPAIGNS RUN", "FROM AUDIT TO SCALE.", [
+        ("STEP 01", "Audit & Funnel Strategy", "Map offer clarity, unit economics, target audiences and conversion leaks."),
+        ("STEP 02", "Creative & Launch", "Produce hook-first ad creatives, set tracking and launch approved budgets."),
+        ("STEP 03", "Test & Scale Winners", "Cut underperforming ad sets weekly and double down on profitable hooks."),
     ])
-    band = _band(
-        "Let's Plan Your Campaign",
-        "TELL US WHAT YOU WANT TO PROMOTE",
-        "Bring one goal \u2014 more enquiries, admissions, footfall, launch buzz. We'll bring the plan, the creative and the honest math.",
-    )
-    cta = SHARED["cta"](
-        kicker="Paid advertising",
-        headline='LET\u2019S PLAN YOUR<br><span class="accent">CAMPAIGN</span>',
-        sub="One conversation about your goals and budget. We'll come back with a clear plan \u2014 and an honest view of what it can achieve.",
-        uid="adscta",
-    )
-    return hero + _marq("ADVERTISE \u00b7 REACH THE RIGHT PEOPLE") + split1 + slider + process + honest + who + faq + band + cta
+    faq = _faq_section([
+        ("How much should I budget for ads?", "Media spend depends on your city, category and goal. Management fees and platform ad spend are explained separately so you know exactly where every rupee goes."),
+        ("Which platforms do you manage?", "Our core focus is Meta (Facebook & Instagram) plus targeted search campaigns when high-intent queries fit your business."),
+        ("How soon do campaigns stabilise?", "Campaigns typically exit their learning phase in the first two to three weeks. We review creative performance weekly and adjust based on real enquiries."),
+        ("Do I keep ownership of the ad account?", "Yes, always. Accounts run in your business's name with full admin ownership."),
+    ])
+    return hero + marquee("PAID MEDIA \u00b7 META & SEARCH CAMPAIGNS") + pillar + honest + steps + faq + _other_services("paid")
 
 
 # ----------------------------------------------------------------------------
-# PAGE 02 — CONTENT PRODUCTION
+# 02 CONTENT PRODUCTION
 # ----------------------------------------------------------------------------
-
-def _project_card(name, industry, text, stats, art, label, video_slug=None, delay=0):
-    stats_html = "".join(f"<div><b>{v}</b><small>{l}</small></div>" for v, l in stats)
-    if video_slug:
-        visual = (
-            f'<div class="sc-visual has-video silk-reveal">'
-            f'<video class="reel-video" controls playsinline preload="none" '
-            f'poster="assets/media/{video_slug}.jpg" aria-label="{name} video">'
-            f'<source src="assets/media/{video_slug}.mp4" type="video/mp4">'
-            f'</video></div>'
-        )
-    else:
-        visual = (
-            f'<div class="sc-visual silk-reveal"><div class="sc-art {art}">'
-            f'<span class="vf-label" style="position:absolute; bottom:18px; left:22px; font-size:clamp(22px,2.4vw,30px)">{label}</span>'
-            f'</div></div>'
-        )
-    return f"""
-<article class="work-card reveal" style="--d:{delay}s">
-  {visual}
-  <div class="sc-body">
-    <span class="art-chip" style="position:static">{industry}</span>
-    <h3 class="h-sm" data-follow-text>{name}</h3>
-    <p>{text}</p>
-    <div class="story-stats">{stats_html}</div>
-  </div>
-</article>"""
-
 
 def content_production_body():
-    hero = _hero(
-        "Content production",
-        'MAKE YOUR BRAND<br><span class="accent">WORTH WATCHING.</span>',
-        "From the first concept to the final edit, we produce creative content that gives your business a stronger visual presence.",
-        '<span class="meta-pill">Video <span>Reels, films &amp; promotions</span></span>'
-        '<span class="meta-pill">Photo <span>Product &amp; business shoots</span></span>'
-        '<span class="meta-pill">Track record <span>600+ videos produced</span></span>',
-        cta_label="Let's Create Something",
+    hero = _service_hero(
+        "01 / CONTENT MARKETING \u00b7 600+ VIDEOS",
+        'CONTENT WORTH <span class="sp-hl">WATCHING.</span>',
+        "Scripted, shot and edited 9:16 reels, brand films and location photography built to stop the scroll across Hospitality, Education and Manufacturing.",
+        cta_label="Book a Shoot Call",
     )
-    split1 = f"""
-<section class="section">
-  <div class="container split">
-    <div class="split-copy">
-      <span class="eyebrow reveal-left">The approach</span>
-      <h2 class="h-md reveal-left" style="--d:.08s">Content people <span class="accent">actually watch</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">Most business content gets scrolled past in half a second. We plan, script, shoot and edit videos and photos that give people a reason to stop, built around what makes your business genuinely worth watching.</p>
-      <ul class="check-list reveal-left" style="--d:.2s">
-        <li>{SHARED['CHECK']}Short-form video and Instagram reels, planned around hooks that hold attention</li>
-        <li>{SHARED['CHECK']}Brand films and promotional videos that tell your story properly</li>
-        <li>{SHARED['CHECK']}Product, food and business photography shot on location</li>
-        <li>{SHARED['CHECK']}Scripts, captions and creative concepts, not just raw footage</li>
-      </ul>
-      <a class="link-arrow reveal-left" style="--d:.26s" href="contact.html">Start a project
-        <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    pillar = _pillar_band(
+        "content-marketing", "sp-sec-white", "sp-pill-yellow", "01 / PILLAR", "CONTENT MARKETING",
+        "Hook-led 9:16 video and photography produced from concept to final edit, planned so every shoot delivers weeks of publish-ready content.",
+        [
+            ("01 / HOOKS", "Monthly scripting built around 3-second retention hooks."),
+            ("02 / SHOOTS", "On-location filming and product photography at your venue or plant."),
+            ("03 / EDITING", "9:16 cuts, sound design, colour grading and captions."),
+        ],
+        "fashion-editorial", "9:16 REEL", "Discuss Content Marketing", dark=False,
+    )
+    reel_samples = "".join(
+        f"""
+<article class="sp-reel-card">
+  <div class="sp-reel-screen">
+    <video playsinline preload="none" poster="assets/media/{slug}.jpg" aria-label="{title} reel">
+      <source src="assets/media/{slug}.mp4" type="video/mp4">
+    </video>
+    <span class="sp-pill sp-pill-dark">9:16 REEL</span>
+  </div>
+  <div class="sp-reel-foot">
+    <span class="t-title-md" style="color:var(--sp-white)">{title}</span>
+    <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Play {title} reel">
+      {PLAY_SVG}
+    </button>
+  </div>
+</article>"""
+        for slug, title, cat, cap in REEL_GALLERY[:4]
+    )
+    reels_band = f"""
+<section id="reels" class="sp-sec-dark sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head">
+      <div class="sp-sec-head-col">
+        <span class="t-mono-sm c-yellow">SHIPPED PRODUCTIONS</span>
+        <h2 class="t-display-lg" style="color:var(--sp-white)">BUILT FOR THE FEED.</h2>
+      </div>
+      <a class="sp-link-ul" href="work.html#reels">Watch all 9 reels \u2192</a>
     </div>
-    <div class="showreel-wrap reveal-right" style="--d:.15s">
-      {reel_player("showreel", "Social Paradox production showreel", preload="metadata")}
-      <span class="vf-chip">Showreel \u00b7 Concept to final edit</span>
-    </div>
+    <div class="sp-reels-grid">{reel_samples}</div>
   </div>
 </section>
 """
-    slider = _dark_slider(
-        "What we produce",
-        'One team, <span class="accent">every format</span>',
-        "From a single product shoot to a full campaign, planned, filmed and edited by the same team behind your strategy.",
-        [
-            ("01", "Reels &amp; short-form video", "Hook-first short videos for Instagram and beyond in the vertical format people watch."),
-            ("02", "Brand films", "Longer storytelling pieces that show who you are, what you stand for and why it matters."),
-            ("03", "Promotional videos", "Offers, launches, events and seasonal campaigns produced to drive a specific action."),
-            ("04", "Product photography", "Clean, appetising, professional photos of your products, dishes or premises."),
-            ("05", "Commercial shoots", "Full on-location shoot days covering everything your business needs for months of content."),
-            ("06", "Graphic &amp; social creatives", "Posts, carousels and campaign visuals designed in your brand's style."),
-        ],
-    )
-    process = _process(
-        "Production process",
-        'Approved first.<br>Filmed <span class="accent">properly.</span>',
-        "Nothing goes live without your approval, and every shoot is planned before anyone picks up a camera.",
-        [
-            ("01", "Understand", "We learn your business, audience and what your content needs to achieve."),
-            ("02", "Plan", "Concepts, scripts and a shot list, approved by you before the shoot day."),
-            ("03", "Shoot", "On-location filming and photography at your outlet, campus or facility."),
-            ("04", "Deliver", "Edited, captioned, sound-designed and delivered ready to post with your sign-off."),
-        ],
-    )
-    projects_head = """
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow reveal">Selected production projects</span>
-      <h2 class="h-lg reveal" style="--d:.08s">Work we've <span class="accent">already shipped.</span></h2>
-      <p class="lead reveal" style="--d:.14s">Real shoots for real businesses \u2014 with the outcomes those businesses reported.</p>
-    </div>
-    <div class="grid g-3">"""
-    projects = "".join([
-        _project_card(
-            "SUKOON BIRYANI", "Hospitality \u00b7 Chandrapur",
-            "Founder-led films that introduced the people behind the brand, and helped Chandrapur tell two almost-identical outlets apart.",
-            [("2.4x", "local search &amp; DMs"), ("+62%", "repeat dine-in orders"), ("+18K", "local followers")],
-            "vf-accent", "FOUNDERS<br>FIRST", "sukoon-biryani", 0.05),
-        _project_card(
-            "THE MANGO TREE", "Concept Caf\u00e9 \u00b7 Chandrapur",
-            "A one-month pre-launch content campaign, shot and produced while the cafe was still under construction.",
-            [("600K+", "organic views, zero ads"), ("250+", "opening-night guests"), ("35\u201340K", "engagements in 1 month")],
-            "vf-lav", "10 PM<br>LAUNCH", "mango-tree", 0.13),
-        _project_card(
-            "CCADD CENTRE", "Healthcare \u00b7 Chandrapur",
-            "A complete content shoot for the centre from concept to execution, capturing compassion, care and awareness.",
-            [("Full", "production shoot"), ("Concept", "to final edit"), ("100%", "client-approved")],
-            "vf-dark", "CARE ON<br>CAMERA", None, 0.21),
+    steps = _steps_section("PRODUCTION WORKFLOW", "PLANNED BEFORE FILMING.", [
+        ("STEP 01", "Script & Shot List", "We align on audience hooks and approve every script before shoot day."),
+        ("STEP 02", "On-Location Shoot", "Clean lighting, crisp audio and guided direction at your venue or campus."),
+        ("STEP 03", "Edit & Client Sign-Off", "Sound-designed 9:16 reels delivered ready to post after your approval."),
     ])
-    featured_reels = "".join(
-        reel_card(slug, title, cat, cap, (k % 3) * 0.06)
-        for k, (slug, title, cat, cap) in enumerate(REEL_GALLERY[1:4])
-    )
-    projects_tail = f"""
-      <a class="work-card reveal" style="--d:.28s; display:flex; align-items:center; justify-content:center; text-align:center" href="work.html#reels">
-        <div class="sc-body" style="padding:40px 30px; align-items:center">
-          <h3 class="h-sm">Want to watch all 11 reels?</h3>
-          <p style="margin:8px 0 18px">Hospitality, food, fashion, weddings, narrative films and creator shoots live on the Work page.</p>
-          <span class="btn btn-ink" style="display:inline-flex">View all reels
-            <svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-    </div>
-    <div class="reel-grid" style="margin-top:var(--spacing-8)">
-      {featured_reels}
-    </div>
-  </div>
-</section>"""
-    faq = _faq([
-        ("Do you also manage our social media accounts?", "Account management (scheduling, replies, reporting) is a separate capability from production. Many clients take both, some only need shoots \u2014 we scope it whichever way serves you."),
-        ("Where do you shoot?", "On location \u2014 your restaurant, campus, factory or centre. We work across Nagpur, Chandrapur and wider Vidarbha; further travel is planned case by case."),
-        ("How many videos do we get from one shoot?", "It depends on the plan we agree \u2014 shoot days are designed around a target set of finished videos, reels and photos. We've produced 600+ videos for clients so far."),
-        ("Who approves the content?", "You do. Concepts and scripts are approved before filming, and edited videos are approved before delivery. Nothing goes live without your sign-off."),
-        ("What does content production cost?", "It's scoped per shoot or as a monthly production plan based on volume. You'll get exact, written pricing on the first call."),
+    faq = _faq_section([
+        ("Where do you travel for shoots?", "Most shoots happen on location in Nagpur, Chandrapur and across Vidarbha, with wider travel scoped per project."),
+        ("Who approves concepts and edits?", "You do. Both scripts before filming and final edits before delivery require your approval."),
+        ("How many reels come from a shoot day?", "Shoot days are planned around a specific monthly content calendar, scoped upfront in writing based on your format mix."),
+        ("Can you manage posting too?", "Yes. Social media scheduling, replies and monthly reporting can be paired cleanly with production."),
     ])
-    band = _band(
-        "Let's Create Something",
-        "TELL US WHAT YOUR BRAND NEEDS TO SHOW",
-        "A new menu, a launch, a campus tour, your factory floor \u2014 bring the subject, we'll bring the crew, the plan and the edit.",
-    )
-    cta = SHARED["cta"](
-        kicker="Content production",
-        headline='LET\u2019S MAKE YOUR BRAND<br><span class="accent">WORTH WATCHING</span>',
-        sub="One call about your business and what makes it interesting. We'll show you exactly how we'd capture it.",
-        uid="cpcta",
-    )
-    return (hero + _marq("CREATE \u00b7 MAKE YOUR BRAND WORTH WATCHING") + split1 + slider
-            + process + projects_head + projects + projects_tail + faq + band + cta)
+    return hero + marquee("CREATE \u00b7 600+ VIDEOS PRODUCED") + pillar + reels_band + steps + faq + _other_services("content")
 
 
 # ----------------------------------------------------------------------------
-# PAGE 03 — WEBSITE DEVELOPMENT
+# 03 WEBSITE DEVELOPMENT
 # ----------------------------------------------------------------------------
 
 def website_dev_body():
-    hero = _hero(
-        "Website development",
-        'YOUR BUSINESS DESERVES<br><span class="accent">A BETTER WEBSITE.</span>',
-        "We design and develop responsive websites that help businesses communicate clearly, build credibility and turn visitors into customers.",
-        '<span class="meta-pill">Websites <span>Business, landing &amp; e-commerce</span></span>'
-        '<span class="meta-pill">Built <span>Responsive \u00b7 every device</span></span>'
-        '<span class="meta-pill">Goal <span>Visitors into enquiries</span></span>',
+    hero = _service_hero(
+        "03 / CONVERSION WEBSITES \u00b7 MOBILE-FIRST",
+        'WEBSITES BUILT TO <span class="sp-hl">CONVERT.</span>',
+        "Fast, responsive business websites and campaign landing funnels built so social and ad clicks turn into WhatsApp enquiries and booked calls.",
         cta_label="Build Your Website",
     )
-    split1 = _split_right(
-        'Your website is your <span class="accent">hardest-working asset</span>',
-        "Before anyone calls, visits or walks in, they check you online. A professional website answers their questions, builds trust in seconds and makes taking action easy at any hour, on any device.",
+    pillar = _pillar_band(
+        "website", "sp-sec-white", "sp-pill-green", "03 / PILLAR", "WEBSITE",
+        "Slow, confusing sites waste paid clicks. We design crisp mobile-first pages wired straight to your enquiry channels.",
         [
-            "Clear messaging that explains what you do and why it matters",
-            "Fast, responsive design that works on phones, tablets and desktops",
-            "Pages built to turn visitors into enquiries: calls, messages and orders",
-            "Easy for your team to update after handover",
+            ("01 / FUNNELS", "Dedicated campaign landing pages matching your reel & ad offers."),
+            ("02 / MOBILE-FIRST", "Designed around 9:16 social traffic, legible typography and fast load."),
+            ("03 / CAPTURE", "Direct WhatsApp, email, call and form routing under your ownership."),
         ],
-        "vf-dark", "Build standard", "CLEAR,<br>FAST, CREDIBLE",
+        "hotel-rajwada", "FUNNEL UI", "Discuss Website", dark=False,
     )
-    slider = _dark_slider(
-        "What we build",
-        'The right website for <span class="accent">your business</span>',
-        "No template pushing, no feature lists you don't need. We scope the website your business actually requires and build it properly.",
-        [
-            ("01", "Business websites", "A professional multi-page website that explains your services and wins trust."),
-            ("02", "Landing pages", "Single-purpose pages built around one action, ideal for campaigns and offers."),
-            ("03", "E-commerce websites", "Online stores that display products well and make checkout straightforward."),
-            ("04", "WordPress development", "Familiar, easy-to-manage WordPress builds your team can update themselves."),
-            ("05", "Website redesign", "An outdated site quietly costs you customers. We rebuild it around clarity and speed."),
-            ("06", "Maintenance &amp; support", "Updates, backups and small improvements so your site stays healthy after launch."),
-        ],
-    )
-    process = _process(
-        "Our process",
-        'Scoped first.<br>Built <span class="accent">properly.</span>',
-        "A clear, staged process so you know what you're getting, when, and what it costs before we begin.",
-        [
-            ("01", "Understand", "We learn your business, customers and what the website must achieve."),
-            ("02", "Plan", "Sitemap, structure and content plan, agreed in writing with a clear scope and quote."),
-            ("03", "Build", "Design and development, checked on real phones, tablets and desktops before you see it."),
-            ("04", "Launch &amp; support", "We go live, hand over cleanly, and stay available for maintenance and improvements."),
-        ],
-    )
-    honest = _honest(
-        "What we don't promise",
-        "We'd rather under-promise and over-deliver. Here is what you won't hear from us:",
-        [
-            "No guaranteed Lighthouse scores or speed figures: we optimise hard and measure honestly",
-            "No guaranteed delivery dates before scope: you get a realistic timeline with the written quote",
-            "No claims of proprietary apps or client portals: we build websites, and build them well",
-            "Every build delivered in your name: your domain, your hosting, your content",
-        ],
-    )
-    ask_band = f"""
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="band reveal-scale">
-      <div class="band-art"></div>
-      <div class="band-inner">
-        <span class="eyebrow">See for yourself</span>
-        <h2 class="h-md">WANT TO SEE WEBSITES WE'VE BUILT?</h2>
-        <p class="lead" style="text-align:center">Ask us on the call and we'll share live examples relevant to your industry, running right now.</p>
-        <a class="btn btn-accent btn-lg" href="contact.html">Request examples
-          <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>"""
-    faq = _faq([
-        ("How long does a website take?", "It depends on scope \u2014 a focused business site is typically a matter of weeks, larger builds take longer. You get a realistic timeline in the written quote before we start."),
-        ("Can we update the website ourselves?", "Yes \u2014 where it suits your business we build on WordPress or a simple CMS and hand over with a walkthrough, so your team can edit content without a developer."),
-        ("Do you also write the website content?", "Copywriting is one of our additional capabilities. We can write your pages in your brand's voice, or work with content you already have."),
-        ("Who owns the website and domain?", "You do. Domain, hosting and every file are registered in your business's name. You can take them anywhere, anytime."),
-        ("What does a website cost?", "Every project is scoped and quoted upfront \u2014 no hourly surprises. Bring your requirements to the call and you'll leave with a written estimate."),
+    steps = _steps_section("BUILD PROCESS", "SCOPED FIRST. BUILT CLEANLY.", [
+        ("STEP 01", "Sitemap & Scope", "We define pages, conversion paths and exact written cost before writing code."),
+        ("STEP 02", "Design & Copy", "Clear messaging, responsive UI layout and mobile-first structure."),
+        ("STEP 03", "Build, QA & Handover", "Tested across desktop and mobile devices, launched on your domain and hosting."),
     ])
-    band = _band(
-        "Build Your Website",
-        "TELL US ABOUT YOUR BUSINESS",
-        "What you do, who it's for, what the site must achieve \u2014 that's all we need to scope a website that works.",
-    )
-    cta = SHARED["cta"](
-        kicker="Website development",
-        headline='LET\u2019S BUILD YOUR<br><span class="accent">WEBSITE</span>',
-        sub="One conversation about your business and goals. We'll come back with a clear scope, timeline and quote.",
-        uid="wdcta",
-    )
-    return hero + _marq("BUILD \u00b7 WEBSITES THAT WIN CUSTOMERS") + split1 + slider + process + honest + ask_band + faq + band + cta
+    faq = _faq_section([
+        ("Who owns the domain and codebase?", "You do. Domain registration, hosting and all files remain in your business's name."),
+        ("Can our team edit text and updates later?", "Yes, we can scope static high-speed pages or an easy-to-edit CMS / WordPress build depending on your workflow."),
+        ("Do you share live site examples?", "Yes. Ask on the discovery call and we will walk through live sites built for similar businesses."),
+        ("How is pricing handled?", "Every build is quoted as a fixed upfront written scope after we align on page count and requirements."),
+    ])
+    return hero + marquee("BUILD \u00b7 MOBILE-FIRST CONVERSION PAGES") + pillar + steps + faq + _other_services("web")

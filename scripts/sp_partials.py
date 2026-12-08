@@ -1,19 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Shared partials for the Social Paradox site (head, header, footer, CTA, marquee).
+"""Shared Stitch-system partials for Social Paradox.
 
-VERIFIED BUSINESS DATA
-----------------------
-- Address, email, Facebook and LinkedIn were verified against the live business
-  website (https://www.socialparadox.in/) in December 2026.
-- WhatsApp number verified directly by the owner in December 2026 (international
-  format, no '+' or spaces).
-- Instagram is the OFFICIAL AGENCY ACCOUNT (@social.paradox_) confirmed by the
-  owner. Do NOT replace it with any personal profile.
-
-Do not add or change any detail here without verifying it first.
+Verified business details preserved:
+- Address: Akar Layout, Byramji Town, Nagpur, Maharashtra
+- Email: contact@socialparadox.in
+- WhatsApp: +91 90285 19217 (wa.me/919028519217)
+- Instagram: @social.paradox_
+- Social: Facebook & LinkedIn
 """
+import json
+from urllib.parse import quote
 
-# ---------------------------------------------------------------- verified config
 SITE_URL = "https://www.socialparadox.in"
 EMAIL = "contact@socialparadox.in"
 ADDRESS = "Akar Layout, Byramji Town, Nagpur, Maharashtra"
@@ -24,50 +21,31 @@ INSTAGRAM = "https://www.instagram.com/social.paradox_/"
 INSTAGRAM_HANDLE = "@social.paradox_"
 FACEBOOK = "https://www.facebook.com/imadityarajbhar2004"
 LINKEDIN = "https://www.linkedin.com/in/imadityarajbhar/"
-
-# Verified by the owner (December 2026). International format, digits only.
 WHATSAPP_NUMBER = "919028519217"
 WHATSAPP_DISPLAY = "+91 90285 19217"
-
 WA_MESSAGE = "Hi Social Paradox, I'm interested in your services. I'd like to discuss a project."
 
 
 def whatsapp_href(message=WA_MESSAGE):
-    """Return a wa.me link, or '' while no verified number is configured."""
     if not WHATSAPP_NUMBER:
         return ""
-    from urllib.parse import quote
     return f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(message)}"
 
 
 def contact_secondary():
-    """Secondary CTA for CTA boxes: WhatsApp when verified, email otherwise."""
     wa = whatsapp_href()
     if wa:
-        return ("Talk to Us on WhatsApp", wa, True)  # True -> external link
+        return ("WhatsApp Enquiry", wa, True)
     return ("Email Us", f"mailto:{EMAIL}?subject=Project%20enquiry", False)
 
-# ---------------------------------------------------------------- svg snippets
 
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-           "%3Ccircle cx='32' cy='32' r='30' fill='%233d0974'/%3E"
-           "%3Cpath d='M32 4a28 28 0 0 1 0 56z' fill='%238039de'/%3E"
-           "%3Ccircle cx='32' cy='32' r='9' fill='%23f1f1f1'/%3E%3C/svg%3E")
-
-LOGO_SVG = """
-<svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-  <circle cx="32" cy="32" r="30" fill="#3d0974"/>
-  <path d="M32 2a30 30 0 0 1 0 60z" fill="#8039de"/>
-  <circle cx="32" cy="32" r="10" fill="#f1f1f1"/>
-  <circle cx="32" cy="32" r="4.5" fill="#160b24"/>
-</svg>
-"""
-
-ARROW_SVG = '<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-CHEV_SVG = '<svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# Clean vector icons matching Stitch UI
+ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
+CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 CHECK_SVG = '<span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
-
-BADGE_TEXT_DEFAULT = "SOCIAL PARADOX \u2022 ADVERTISE \u2022 CREATE \u2022 BUILD \u2022 "
 
 SOCIAL_LINKS = [
     ("Instagram", INSTAGRAM),
@@ -82,221 +60,36 @@ SOCIAL_ICONS = {
 }
 
 SOCIALS_HTML = "".join(
-    f'<a href="{url}" target="_blank" rel="noopener" aria-label="{name}">'
-    f'<svg width="17" height="17" {SOCIAL_ICONS[name][1]} fill="currentColor" aria-hidden="true">'
+    f'<a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name}">'
+    f'<svg width="16" height="16" {SOCIAL_ICONS[name][1]} fill="currentColor" aria-hidden="true">'
     f'<path d="{SOCIAL_ICONS[name][0]}"/></svg></a>'
     for name, url in SOCIAL_LINKS
 )
 
-# ---------------------------------------------------------------- json-ld
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+           "%3Crect width='64' height='64' rx='14' fill='%231A1613'/%3E"
+           "%3Cpath d='M16 44L24 20l8 12 8-12 8 24H16z' fill='%23FFDC64'/%3E%3C/svg%3E")
 
-def local_business_jsonld():
-    import json
-    data = {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Social Paradox",
-        "description": ("Digital marketing & creative agency helping businesses grow through "
-                        "paid advertising, content production and website development."),
-        "url": SITE_URL,
-        "email": EMAIL,
-        "telephone": f"+{WHATSAPP_NUMBER}",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Akar Layout, Byramji Town",
-            "addressLocality": "Nagpur",
-            "addressRegion": "Maharashtra",
-            "addressCountry": "IN",
-        },
-        "sameAs": [INSTAGRAM, FACEBOOK, LINKEDIN],
-    }
-    return ('<script type="application/ld+json">'
-            + json.dumps(data, ensure_ascii=False) + "</script>")
+LOGO_HTML = """<span class="sp-brand">
+  <img src="assets/media/wolf-mark-yellow.png" alt="" width="57" height="30">
+  <span>Social Paradox</span>
+</span>"""
 
-# ---------------------------------------------------------------- <head>
-
-def head(title, description, slug="", jsonld=True):
-    """slug '' -> home (canonical /). Others -> /<slug>."""
-    canon = f"{SITE_URL}/{slug}" if slug else f"{SITE_URL}/"
-    og = f"""
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{description}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE_URL}/assets/media/showreel.jpg">
-<meta property="og:site_name" content="Social Paradox">"""
-    ld = local_business_jsonld() if jsonld else ""
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title}</title>
-<meta name="description" content="{description}">
-<link rel="canonical" href="{canon}">
-{og}
-<link rel="icon" href="{FAVICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-<noscript><style>.reveal,.reveal-left,.reveal-right,.reveal-scale,.silk-reveal{{opacity:1 !important;transform:none !important;clip-path:none !important}}</style></noscript>
-{ld}
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-"""
-
-# ---------------------------------------------------------------- header
-
-NAV = [
-    ("home", "Home", "index.html"),
-    ("services", "Services", None),   # dropdown
-    ("work", "Work", "work.html"),
-    ("about", "About", "about.html"),
-    ("contact", "Contact", "contact.html"),
+CLIENT_ITEMS = [
+    "SUKOON BIRYANI",
+    "THE MANGO TREE",
+    "CCADD CENTRE",
+    "HOTEL RAJWADA",
+    "SANTKRUPA FOODS",
+    "ACCIOJOB",
+    "HOSPITALITY",
+    "EDUCATION",
+    "MANUFACTURING",
 ]
-
-
-def header(active=""):
-    def nav_cls(key):
-        return "active" if key == active else ""
-
-    services_dropdown = f"""
-        <div class="dropdown">
-          <a href="paid-advertising.html"><span class="dot">01</span> Paid Advertising</a>
-          <a href="content-production.html"><span class="dot">02</span> Content Production</a>
-          <a href="website-development.html"><span class="dot">03</span> Website Development</a>
-          <div class="dd-div"></div>
-          <a href="index.html#capabilities"><span class="dot">+</span> More ways we help</a>
-          <div class="dd-note">Not sure what you need? <a href="contact.html">Talk to us</a> and we'll figure it out together.</div>
-        </div>"""
-
-    items = []
-    for key, label, href in NAV:
-        if key == "services":
-            items.append(f"""
-      <div class="nav-item">
-        <a class="nav-link {nav_cls('services')}" href="index.html#services" aria-haspopup="true" aria-expanded="false">Services {CHEV_SVG}</a>
-        {services_dropdown}
-      </div>""")
-        else:
-            items.append(f"""
-      <div class="nav-item"><a class="nav-link {nav_cls(key)}" href="{href}">{label}</a></div>""")
-
-    return f"""
-<!-- ================= HEADER ================= -->
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html" aria-label="Social Paradox home">
-      {LOGO_SVG}
-      <span>Social<em>Paradox</em></span>
-    </a>
-
-    <nav class="main-nav" aria-label="Main">{"".join(items)}
-    </nav>
-
-    <div class="header-actions">
-      <a class="btn btn-accent" href="contact.html">Start a Project {ARROW_SVG}</a>
-      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
-  <a class="mm-link" style="--d:.06s" href="index.html"><span class="idx">01</span> Home</a>
-  <a class="mm-link" style="--d:.11s" href="paid-advertising.html"><span class="idx">02</span> Paid Advertising</a>
-  <a class="mm-link" style="--d:.16s" href="content-production.html"><span class="idx">03</span> Content Production</a>
-  <a class="mm-link" style="--d:.21s" href="website-development.html"><span class="idx">04</span> Website Development</a>
-  <a class="mm-link" style="--d:.26s" href="work.html"><span class="idx">05</span> Work</a>
-  <a class="mm-link" style="--d:.31s" href="about.html"><span class="idx">06</span> About</a>
-  <a class="mm-link" style="--d:.36s" href="contact.html"><span class="idx">07</span> Contact</a>
-  <div class="mm-sub">
-    <a class="btn btn-accent" href="contact.html">Start a Project {ARROW_SVG}</a>
-    <a class="btn btn-outline-light" href="mailto:{EMAIL}">{EMAIL}</a>
-  </div>
-</div>
-"""
-
-# ---------------------------------------------------------------- badge
-
-def badge_svg(text=BADGE_TEXT_DEFAULT, uid="b1"):
-    return f"""
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <defs><path id="{uid}" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-      <text><textPath href="#{uid}">{text}</textPath></text>
-    </svg>
-    <span class="badge-core">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="4"/>
-        <path d="M32 2a30 30 0 0 1 0 60z" fill="#8039de" stroke="none"/>
-        <circle cx="32" cy="32" r="8" fill="currentColor"/>
-      </svg>
-    </span>"""
-
-# ---------------------------------------------------------------- marquee
-
-PILLAR_ITEMS = ["ADVERTISE", "CREATE", "BUILD"]
-CLIENT_ITEMS = ["SUKOON BIRYANI", "THE MANGO TREE", "CCADD CENTRE",
-                "HOSPITALITY", "EDUCATION", "MANUFACTURING",
-                "CAF\u00c9S &amp; RESTAURANTS", "HEALTHCARE"]
-
-
-def marquee(label="ADVERTISE. CREATE. BUILD.", items=None, dark=False):
-    items = PILLAR_ITEMS if items is None else items
-    items = list(items) + list(items)  # ensure seamless loop width
-    row = "".join(
-        f'<span class="marquee-item">{b}<span class="sep"></span></span>' for b in items
-    )
-    dark_cls = " on-dark" if dark else ""
-    return f"""
-<section class="logos-strip{dark_cls}">
-  <div class="container">
-    <p class="strip-label">{label}</p>
-  </div>
-  <div class="marquee">
-    <div class="marquee-track">{row}</div>
-    <div class="marquee-track" aria-hidden="true">{row}</div>
-  </div>
-</section>
-"""
-
-# ---------------------------------------------------------------- CTA box
-
-def cta_box(kicker="LET'S TALK",
-            headline='READY TO GROW<br>YOUR <span class="accent">BUSINESS?</span>',
-            sub="Tell us what you're building and what you want to achieve. "
-                "Let's find the right way to make it happen.",
-            primary=("Start a Conversation", "contact.html"),
-            secondary=None, uid="cbadge"):
-    label, href, external = secondary or contact_secondary()
-    rel = ' target="_blank" rel="noopener"' if external else ""
-    return f"""
-<section class="cta-section" id="book">
-  <div class="container">
-    <div class="cta-box reveal-scale">
-      <div class="badge-spin">{badge_svg(uid=uid)}</div>
-      <span class="eyebrow">{kicker}</span>
-      <h2 class="h-lg">{headline}</h2>
-      <p class="lead" style="text-align:center">{sub}</p>
-      <div class="hero-cta" style="justify-content:center">
-        <a class="btn btn-accent btn-lg" href="{primary[1]}">{primary[0]} {ARROW_SVG}</a>
-        <a class="btn btn-outline-light" href="{href}"{rel}>{label} {ARROW_SVG}</a>
-      </div>
-    </div>
-  </div>
-</section>
-"""
-
-
-# ---------------------------------------------------------------- video reels
 
 REEL_GALLERY = [
     ("showreel", "Agency Showreel", "Showreel \u00b7 Multi-Brand",
-     "A 29-second cut across hospitality, food, festive and narrative shoots."),
+     "29-second cut across hospitality, food, festive and narrative shoots."),
     ("santkrupa-foods", "Santkrupa Foods", "Food &amp; Dining \u00b7 Testimonial",
      "Customer voices and thali craft showcasing homestyle dining."),
     ("hotel-rajwada", "Hotel Rajwada", "Hospitality \u00b7 Wedding Palace",
@@ -316,10 +109,182 @@ REEL_GALLERY = [
 ]
 
 
+def local_business_jsonld():
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Social Paradox",
+        "description": ("9:16 reels, paid media and conversion websites built for hospitality, "
+                        "education and manufacturing businesses."),
+        "url": SITE_URL,
+        "email": EMAIL,
+        "telephone": f"+{WHATSAPP_NUMBER}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Akar Layout, Byramji Town",
+            "addressLocality": "Nagpur",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN",
+        },
+        "sameAs": [INSTAGRAM, FACEBOOK, LINKEDIN],
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
+def head(title, description, slug="", jsonld=True):
+    canon = f"{SITE_URL}/{slug}" if slug else f"{SITE_URL}/"
+    og = f"""
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE_URL}/assets/media/showreel.jpg">
+<meta property="og:site_name" content="Social Paradox">"""
+    ld = local_business_jsonld() if jsonld else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{canon}">{og}
+<link rel="icon" href="{FAVICON}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Red+Hat+Display:wght@700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+{ld}
+</head>
+<body>
+<a class="sp-skip" href="#main">Skip to content</a>
+"""
+
+
+def header(active=""):
+    def cls(key):
+        return " active" if key == active else ""
+
+    return f"""
+<!-- ================= STICKY CHARCOAL NAVIGATION ================= -->
+<header class="sp-header">
+  <div class="sp-header-in">
+    <a href="index.html" aria-label="Social Paradox home">
+      {LOGO_HTML}
+    </a>
+
+    <nav aria-label="Primary Navigation" class="sp-nav">
+      <div class="sp-nav-item"><a class="sp-nav-link" href="index.html#reels">Reels</a></div>
+      <div class="sp-nav-item">
+        <a class="sp-nav-link{cls('services')}" href="paid-advertising.html" aria-haspopup="true" aria-expanded="false">Services {CHEV_SVG}</a>
+        <div class="sp-dd">
+          <a href="content-production.html"><span class="dot">01</span> Content Marketing &amp; Reels</a>
+          <a href="paid-advertising.html"><span class="dot">02</span> Paid Media (Meta &amp; Google)</a>
+          <a href="website-development.html"><span class="dot">03</span> Conversion Websites</a>
+        </div>
+      </div>
+      <div class="sp-nav-item"><a class="sp-nav-link{cls('work')}" href="work.html">Case Studies</a></div>
+      <div class="sp-nav-item"><a class="sp-nav-link{cls('about')}" href="about.html">About</a></div>
+      <div class="sp-nav-item"><a class="sp-nav-link{cls('contact')}" href="contact.html">Contact</a></div>
+    </nav>
+
+    <div class="sp-hdr-right">
+      <a class="sp-btn sp-btn-blue" href="contact.html">
+        <span>Book a Call</span>
+        {ARROW_SVG}
+      </a>
+      <button class="sp-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="sp-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+  <a class="mm-link" href="index.html"><span class="idx">01</span> Home</a>
+  <a class="mm-link" href="index.html#reels"><span class="idx">02</span> 9:16 Reels</a>
+  <a class="mm-link" href="content-production.html"><span class="idx">03</span> Content Marketing</a>
+  <a class="mm-link" href="paid-advertising.html"><span class="idx">04</span> Paid Media</a>
+  <a class="mm-link" href="website-development.html"><span class="idx">05</span> Conversion Websites</a>
+  <a class="mm-link" href="work.html"><span class="idx">06</span> Case Studies</a>
+  <a class="mm-link" href="about.html"><span class="idx">07</span> About</a>
+  <a class="mm-link" href="contact.html"><span class="idx">08</span> Contact</a>
+  <div class="mm-sub">
+    <a class="sp-btn sp-btn-blue" href="contact.html"><span>Book a Discovery Call</span> {ARROW_SVG}</a>
+    <a class="sp-btn sp-btn-green" href="{whatsapp_href()}" target="_blank" rel="noopener noreferrer">{CHAT_SVG} <span>WhatsApp Enquiry</span></a>
+  </div>
+</div>
+"""
+
+
+def marquee(label="HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING", items=None):
+    items = CLIENT_ITEMS if items is None else items
+    boxes = "".join(f'<div class="sp-marquee-chip">{item}</div>' for item in items)
+    return f"""
+<!-- ================= CLIENT LOGO MARQUEE ================= -->
+<section aria-label="Clients and Sectors" class="sp-marquee-sec">
+  <div class="sp-marquee-lbl">
+    <span class="t-mono-sm c-muted">{label}</span>
+  </div>
+  <div class="sp-marquee-wrap">
+    <div class="sp-marquee-track">
+      <div class="sp-marquee-grp">{boxes}</div>
+      <div class="sp-marquee-grp" aria-hidden="true">{boxes}</div>
+    </div>
+  </div>
+</section>
+"""
+
+
+def manifesto_band():
+    return """
+<!-- ================= WARM YELLOW MANIFESTO BAND ================= -->
+<section class="sp-manifesto">
+  <div class="sp-wrap sp-manifesto-grid">
+    <div class="sp-manifesto-copy">
+      <h2 class="t-display-lg">ZERO SILOS. PURE MOMENTUM.</h2>
+    </div>
+    <div class="sp-manifesto-mark">
+      <div class="sp-manifesto-box">
+        <img src="assets/media/wolf-mark-dark.png" alt="Social Paradox wolf emblem" width="92" height="49">
+        <span>Social Paradox</span>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
+
+def cta_box(kicker="START A PROJECT", headline="LET'S SCALE YOUR BRAND.",
+            primary_label="Book a Discovery Call", primary_href="contact.html", uid=None):
+    wa = whatsapp_href()
+    return f"""
+<!-- ================= FINAL CTA ================= -->
+<section id="book" class="sp-footer">
+  <div class="sp-wrap">
+    <div class="sp-footer-cta">
+      <div class="sp-sec-head-col" style="max-width:42rem; gap:8px;">
+        <span class="t-mono-sm c-yellow">{kicker}</span>
+        <h2 class="t-display-xl" style="color:var(--sp-white)">{headline}</h2>
+      </div>
+      <div class="sp-footer-ctas">
+        <a class="sp-btn sp-btn-blue" href="{primary_href}">
+          <span>{primary_label}</span>
+          {ARROW_SVG}
+        </a>
+        <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
+          {CHAT_SVG}
+          <span>WhatsApp Enquiry</span>
+        </a>
+      </div>
+    </div>
+"""
+
+
 def reel_player(slug, title, preload="none"):
     return (
-        f'<div class="reel-frame silk-reveal">'
-        f'<video class="reel-video" controls playsinline preload="{preload}" '
+        f'<div class="sp-reel-screen">'
+        f'<video class="sp-video-el" controls playsinline preload="{preload}" '
         f'poster="assets/media/{slug}.jpg" aria-label="{title} video">'
         f'<source src="assets/media/{slug}.mp4" type="video/mp4">'
         f'</video></div>'
@@ -328,82 +293,40 @@ def reel_player(slug, title, preload="none"):
 
 def reel_card(slug, title, category, caption, delay=0):
     return f"""
-<article class="reel-card reveal" style="--d:{delay}s">
+<article class="sp-reel-card-light">
   {reel_player(slug, title)}
-  <div class="reel-body">
-    <span class="art-chip">{category}</span>
-    <h3 class="h-sm">{title}</h3>
-    <p>{caption}</p>
+  <div style="display:flex; flex-direction:column; gap:4px;">
+    <span class="t-mono-sm c-muted">{category}</span>
+    <h3 class="t-headline-md">{title}</h3>
+    <p class="t-body-sm c-muted">{caption}</p>
   </div>
 </article>"""
 
-# ---------------------------------------------------------------- footer
 
 def footer():
     return f"""
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer on-dark">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="logo" href="index.html" style="color:var(--white)">
-          {LOGO_SVG}
-          <span>Social<em>Paradox</em></span>
-        </a>
-        <p>Digital Marketing &amp; Creative Agency. Helping businesses get noticed, build trust and grow online.</p>
-        <div class="socials">{SOCIALS_HTML}</div>
-      </div>
-      <div class="footer-col">
-        <b class="f-title">Explore</b>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="work.html">Work</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <b class="f-title">Core services</b>
-        <ul>
-          <li><a href="paid-advertising.html">Paid Advertising</a></li>
-          <li><a href="content-production.html">Content Production</a></li>
-          <li><a href="website-development.html">Website Development</a></li>
-          <li><a href="index.html#capabilities">More ways we help</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <b class="f-title">Also available</b>
-        <ul>
-          <li><a href="index.html#capabilities">Social Media Management</a></li>
-          <li><a href="index.html#capabilities">Branding</a></li>
-          <li><a href="index.html#capabilities">SEO</a></li>
-          <li><a href="index.html#capabilities">Influencer Marketing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <b class="f-title">Contact</b>
-        <ul>
-          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li><a href="{MAPS_URL}" target="_blank" rel="noopener">{ADDRESS_SHORT}</a></li>
-          <li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram \u00b7 {INSTAGRAM_HANDLE}</a></li>
-          <li><a href="contact.html">Start a project</a></li>
-        </ul>
-      </div>
+{manifesto_band()}
+{cta_box()}
+    <div class="sp-footer-mid">
+      <nav aria-label="Footer Navigation" class="sp-footer-links">
+        <a href="content-production.html">Content Marketing</a>
+        <a href="paid-advertising.html">Paid Media</a>
+        <a href="website-development.html">Websites</a>
+        <a href="work.html">Case Studies</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="sp-socials">{SOCIALS_HTML}</div>
     </div>
 
-    <div class="footer-mega" aria-hidden="true">Social Paradox</div>
-
-    <div class="footer-bottom">
-      <small>\u00a9 2026 Social Paradox \u00b7 Digital Marketing &amp; Creative Agency</small>
-      <div class="fb-links">
-        <a href="{SITE_URL}" target="_blank" rel="noopener">socialparadox.in</a>
-        <a href="{MAPS_URL}" target="_blank" rel="noopener">Nagpur, India</a>
-      </div>
-      <small>Advertise. Create. Build.</small>
+    <div class="sp-footer-bar">
+      <a href="index.html" aria-label="Social Paradox home">
+        {LOGO_HTML}
+      </a>
+      <span class="t-mono-sm c-muted-dark">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING \u00b7 {EMAIL}</span>
     </div>
   </div>
-</footer>
+</section>
 
 <script src="assets/js/main.js"></script>
 </body>

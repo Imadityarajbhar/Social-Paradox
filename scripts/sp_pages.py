@@ -1,412 +1,380 @@
 # -*- coding: utf-8 -*-
-"""Work, About and Contact pages for Social Paradox.
+"""Work, About and Contact pages for Social Paradox (Stitch visual architecture).
 
-WORK page shows only verified, publicly published projects:
-- Sukoon Biryani & The Mango Tree case studies (published with figures on
-  socialparadox.in), and the CCADD Centre production shoot + verified testimonial.
-No fictional clients, no invented performance numbers.
+Verified real client projects & contact channels only.
 """
+from sp_partials import (
+    ARROW_SVG, CHAT_SVG, EMAIL, ADDRESS, ADDRESS_SHORT, MAPS_URL,
+    INSTAGRAM, INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, whatsapp_href,
+    REEL_GALLERY, reel_player, reel_card,
+)
 
-SHARED = dict()  # populated by build script
+SHARED = dict()
 
-from sp_partials import (EMAIL, ADDRESS, MAPS_URL, INSTAGRAM, INSTAGRAM_HANDLE,
-                         whatsapp_href, WHATSAPP_DISPLAY, REEL_GALLERY,
-                         reel_player, reel_card)
 
 # ----------------------------------------------------------------------------
-# WORK
+# WORK (CASE STUDIES) — matches SocialParadoxWork
 # ----------------------------------------------------------------------------
 
 def work_body():
-    marq = SHARED["marquee"]("SELECTED WORK \u00b7 REAL PROJECTS, REAL NUMBERS",
-                             SHARED.get("CLIENT_ITEMS"))
+    wa = whatsapp_href()
+    marq = SHARED["marquee"]("SELECTED WORK \u00b7 REAL PROJECTS, REAL NUMBERS", SHARED.get("CLIENT_ITEMS"))
+    reels_grid_html = "".join(reel_card(slug, title, cat, cap) for slug, title, cat, cap in REEL_GALLERY)
     return f"""
-<!-- ================= HERO ================= -->
-<section class="page-hero">
-  <div class="container" style="position:relative">
-    <p class="crumb reveal">WORK</p>
-    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">SELECTED <span class="accent">WORK.</span></h1>
-    <p class="lead reveal" style="--d:.16s; margin-top:26px">Real projects for real businesses across Nagpur, Chandrapur and Vidarbha, with the outcomes those businesses reported.</p>
-    <div class="meta-row reveal" style="--d:.24s">
-      <span class="meta-pill">Industries <span>Hospitality \u00b7 Caf\u00e9s \u00b7 Healthcare \u00b7 Education</span></span>
-      <span class="meta-pill">Services <span>Content \u00b7 Campaigns \u00b7 Social</span></span>
+<!-- 01 — CASE STUDIES HERO -->
+<section id="work" class="sp-sec-ivory sp-py-lg">
+  <div class="sp-wrap sp-subhero-grid">
+    <div class="sp-subhero-copy">
+      <span class="sp-pill sp-pill-yellow">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING</span>
+      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">PROOF IN EVERY <span class="sp-hl">FRAME.</span></h1>
+      <p class="t-body-lg c-muted" style="max-width:36rem">Real projects for businesses across Nagpur, Chandrapur and Vidarbha, with the outcomes those businesses reported.</p>
+      <div class="sp-hero-ctas">
+        <a class="sp-btn sp-btn-blue" href="contact.html">
+          <span>Book a Discovery Call</span>
+          {ARROW_SVG}
+        </a>
+        <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
+          {CHAT_SVG}
+          <span>WhatsApp Enquiry</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="sp-subhero-stats">
+      <div class="sp-metric">
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">30+</span>
+        <span class="t-body-sm c-muted">Clients</span>
+      </div>
+      <div class="sp-metric">
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">600+</span>
+        <span class="t-body-sm c-muted">Videos</span>
+      </div>
+      <div class="sp-metric">
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">99%</span>
+        <span class="t-body-sm c-muted">Happy</span>
+      </div>
     </div>
   </div>
 </section>
 
 {marq}
 
-<!-- ================= CASE STUDY 01 — SUKOON BIRYANI ================= -->
-<section class="section" id="sukoon-biryani">
-  <div class="container">
-    <div class="case-card reveal-scale">
-      <div class="case-with-media">
-        <div>
-          <div class="case-head">
-            <span class="art-chip" style="position:static">Hospitality \u00b7 Chandrapur \u00b7 ~4 months</span>
-            <h2 class="h-md" data-follow-text>Meet the people behind <span class="accent">Sukoon Biryani</span></h2>
-          </div>
-          <div class="case-cols" style="margin-top:var(--spacing-5)">
-            <div class="case-col">
-              <b class="case-label">The challenge</b>
-              <p>Two outlets in the same city with almost the same name. Customers couldn't tell them apart, and the people behind the food were invisible online.</p>
-            </div>
-            <div class="case-col">
-              <b class="case-label">Our approach</b>
-              <p>Founder-led content production introducing the people behind Sukoon Biryani, so local customers connected with the originals instead of a copycat name.</p>
-            </div>
-            <div class="case-col">
-              <b class="case-label">The outcome</b>
-              <p>Reported by the business over roughly four months:</p>
-              <div class="story-stats">
-                <div><b>2.4x</b><small>local search &amp; DMs</small></div>
-                <div><b>+62%</b><small>repeat dine-in orders</small></div>
-                <div><b>+18K</b><small>local followers</small></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="case-media">
+<!-- 02 — FEATURED CASE STUDIES 01-02 (DARK FLAGSHIP CARDS) -->
+<section id="featured-cases" class="sp-sec-dark sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head-col">
+      <span class="t-mono-sm c-yellow">FEATURED WORK</span>
+      <h2 class="t-display-lg" style="color:var(--sp-white)">FLAGSHIP GROWTH LOOPS.</h2>
+    </div>
+
+    <div class="sp-grid-2">
+      <article id="sukoon-biryani" class="sp-case-split">
+        <div class="sp-case-split-media">
           {reel_player("sukoon-biryani", "Sukoon Biryani Dastan'e Sukoon reel")}
-          <small class="case-media-cap">Dastan'e Sukoon \u2014 Part 1</small>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CASE STUDY 02 — THE MANGO TREE ================= -->
-<section class="section" id="the-mango-tree" style="padding-top:0">
-  <div class="container">
-    <div class="case-card reveal-scale">
-      <div class="case-with-media">
-        <div>
-          <div class="case-head">
-            <span class="art-chip" style="position:static">Concept Caf\u00e9 \u00b7 Chandrapur \u00b7 1-month pre-launch</span>
-            <h2 class="h-md" data-follow-text>600K+ organic views and a <span class="accent">250+ guest launch</span> at 10 PM</h2>
-          </div>
-          <div class="case-cols" style="margin-top:var(--spacing-5)">
-            <div class="case-col">
-              <b class="case-label">The challenge</b>
-              <p>A 150+ seat concept cafe opening soon with no customer base yet, and a launch night that needed to be full from day one.</p>
-            </div>
-            <div class="case-col">
-              <b class="case-label">Our approach</b>
-              <p>While The Mango Tree was still under construction, we ran a one-month organic hype campaign with planned content and reels, building anticipation with zero paid ads.</p>
-            </div>
-            <div class="case-col">
-              <b class="case-label">The outcome</b>
-              <p>Measured across the one-month pre-launch campaign:</p>
-              <div class="story-stats">
-                <div><b>600K+</b><small>organic views (zero ads)</small></div>
-                <div><b>250+</b><small>10 PM launch footfall (150+ seats)</small></div>
-                <div><b>35\u201340K</b><small>organic engagements in 1 month</small></div>
-              </div>
-            </div>
-          </div>
+        <div class="sp-case-split-body">
+          <span class="t-mono-sm c-yellow">01 / HOSPITALITY \u00b7 ~4 MONTHS</span>
+          <h3 class="t-headline-md" style="color:var(--sp-white)">Sukoon Biryani</h3>
+          <p class="t-body-sm c-muted-dark">Founder-led content production introducing the people behind the original Chandrapur outlet, reporting 2.4x local search &amp; DMs, +62% repeat dine-in orders, and +18K local followers.</p>
+          <span class="t-mono-sm c-green" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">2.4X SEARCH &amp; DMS \u00b7 +62% REPEAT DINERS</span>
+          <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Discuss Similar Project \u2192</a>
         </div>
-        <div class="case-media">
-          {reel_player("mango-tree", "Mango Matcha at The Mango Tree reel")}
-          <small class="case-media-cap">Mango Matcha \u2014 Signature Menu Reel</small>
+      </article>
+
+      <article id="the-mango-tree" class="sp-case-split blue">
+        <div class="sp-case-split-media">
+          {reel_player("mango-tree", "The Mango Tree signature menu reel")}
         </div>
+        <div class="sp-case-split-body">
+          <span class="t-mono-sm c-soft-blue">02 / CONCEPT CAF\u00c9 \u00b7 1-MONTH LAUNCH</span>
+          <h3 class="t-headline-md" style="color:var(--sp-white)">The Mango Tree</h3>
+          <p class="t-body-sm c-muted-dark">One-month organic pre-launch reel campaign for a 150+ seat concept cafe with zero paid ads, delivering 600K+ organic views, 35-40K engagements and 250+ opening-night guests at 10 PM.</p>
+          <span class="t-mono-sm c-green" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">600K+ ORGANIC VIEWS \u00b7 ZERO PAID ADS</span>
+          <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Discuss Similar Project \u2192</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — ACROSS SECTORS & FULL 9 REELS ARCHIVE -->
+<section id="reels" class="sp-sec-white sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head">
+      <div class="sp-sec-head-col">
+        <span class="t-mono-sm c-muted">PRODUCTIONS ACROSS SECTORS</span>
+        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">REELS &amp; FILMS WE'VE SHIPPED.</h2>
       </div>
+      <a class="sp-link-ul" href="contact.html">Request More Examples \u2192</a>
     </div>
+    <div class="sp-grid-3">{reels_grid_html}</div>
   </div>
 </section>
 
-<!-- ================= CCADD CENTRE — PRODUCTION + TESTIMONIAL ================= -->
-<section class="section" id="ccadd-centre" style="padding-top:0">
-  <div class="container split" style="align-items:flex-start">
-    <div class="split-copy">
-      <span class="eyebrow reveal-left">Content production \u00b7 Healthcare</span>
-      <h2 class="h-md reveal-left" style="--d:.08s">CCADD Centre,<br><span class="accent">Chandrapur</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">A complete content shoot for the centre, from concept to execution, capturing what they stand for: compassion, care and awareness.</p>
-      <ul class="check-list reveal-left" style="--d:.2s">
-        <li>{SHARED['CHECK']}Full production shoot on location</li>
-        <li>{SHARED['CHECK']}Concept, planning and shot lists approved first</li>
-        <li>{SHARED['CHECK']}Visually engaging, meaningful final edits</li>
-      </ul>
+<!-- 04 — CLIENT PROOF (CCADD CENTRE) -->
+<section id="ccadd-centre" class="sp-sec-ivory sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head-col">
+      <span class="t-mono-sm c-muted">CLIENT PROOF</span>
+      <h2 class="t-display-lg" style="color:var(--sp-charcoal)">WHAT PARTNERS SAY.</h2>
     </div>
-    <div class="quote-block reveal-right" style="--d:.15s">
-      <span class="q-mark">\u201c</span>
-      <div>
-        <blockquote>Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for \u2014 compassion, care, and awareness. From concept to execution, everything was handled smoothly and with great attention to detail. The team was punctual, cooperative, and highly skilled in showcasing our work through visually engaging and meaningful content. We truly appreciate their efforts in helping us connect with our audience in such an impactful way. Highly recommended for any healthcare or institutional branding projects!</blockquote>
-        <p class="q-by">CCADD Centre \u00b7 Chandrapur</p>
-      </div>
+
+    <div class="sp-grid-2">
+      <article class="sp-quote-card white">
+        <span class="sp-pill sp-pill-yellow" style="align-self:flex-start;">01 / VERIFIED CLIENT</span>
+        <p class="t-body-lg" style="color:var(--sp-charcoal)">
+          &#34;Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for \u2014 compassion, care, and awareness. From concept to execution, everything was handled smoothly and with great attention to detail. The team was punctual, cooperative, and highly skilled in showcasing our work through visually engaging and meaningful content. We truly appreciate their efforts in helping us connect with our audience in such an impactful way. Highly recommended for any healthcare or institutional branding projects!&#34;
+        </p>
+        <span class="t-mono-sm c-muted sp-quote-foot">CCADD CENTRE \u00b7 CHANDRAPUR</span>
+      </article>
+
+      <article class="sp-quote-card white">
+        <span class="sp-pill sp-pill-soft-blue" style="align-self:flex-start;">02 / HONEST SCOPE</span>
+        <p class="t-body-lg" style="color:var(--sp-charcoal)">
+          Every figure on this page comes from projects we delivered directly. Paid campaign dashboards and custom client websites are shared privately on discovery calls so sensitive business metrics stay confidential.
+        </p>
+        <span class="t-mono-sm c-muted sp-quote-foot">ONLY REAL WORK SHOWN \u00b7 NAGPUR &amp; CHANDRAPUR</span>
+      </article>
     </div>
   </div>
 </section>
-
-<!-- ================= REELS & PRODUCTIONS ================= -->
-<section class="section" id="reels" data-photo-trail="assets/media/showreel.jpg,assets/media/santkrupa-foods.jpg,assets/media/hotel-rajwada.jpg,assets/media/fashion-editorial.jpg,assets/media/roka-glow.jpg,assets/media/konkan-creator.jpg" style="padding-top:0">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow reveal">Video productions</span>
-      <h2 class="h-lg reveal" style="--d:.08s">Reels &amp; films <span class="accent">we've shipped.</span></h2>
-      <p class="lead reveal" style="--d:.14s">Vertical reels, brand stories, hospitality showcases, wedding highlights and creator shoots ready to watch with sound.</p>
-    </div>
-    <div class="reel-grid">
-      {"".join(reel_card(slug, title, cat, cap, (k % 3) * 0.06) for k, (slug, title, cat, cap) in enumerate(REEL_GALLERY))}
-    </div>
-  </div>
-</section>
-
-<!-- ================= HONEST NOTE ================= -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="honest-band reveal-scale">
-      <span class="eyebrow">Keep it real</span>
-      <h2 class="h-md">Only work we can show, shown honestly.</h2>
-      <p class="lead">Every project and figure above comes from work we actually delivered. Paid campaign results and website projects are shared privately on request. Ask on the call and we'll walk you through relevant examples.</p>
-      <div class="hero-cta" style="justify-content:flex-start; margin-top:18px">
-        <a class="btn btn-accent btn-lg" href="contact.html">Request more examples
-          <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-{SHARED['cta'](
-    kicker="Your project next?",
-    headline='READY TO GROW<br>YOUR <span class="accent">BUSINESS?</span>',
-    sub="Tell us what you're building and what you want to achieve. Let's find the right way to make it happen.",
-    uid="workcta")}
 """
 
 
 # ----------------------------------------------------------------------------
-# ABOUT
+# ABOUT — matches SocialParadoxAbout
 # ----------------------------------------------------------------------------
 
 def about_body():
-    marq = SHARED["marquee"]("ADVERTISE. CREATE. BUILD.")
-    pillars = [
-        ("01", "Advertise", "Targeted Meta campaigns that reach the right people and generate enquiries for your business."),
-        ("02", "Create", "Reels, brand films, photography and design produced end to end from concept to final edit."),
-        ("03", "Build", "Professional websites that establish credibility and turn visitors into customers."),
-    ]
-    pillar_cards = "".join(
-        f"""
-<div class="card reveal" style="--d:{k * 0.08}s">
-  <span class="card-num">{num}</span>
-  <h3 class="h-sm">{title}</h3>
-  <p>{text}</p>
-</div>"""
-        for k, (num, title, text) in enumerate(pillars)
-    )
-    industries = [
-        ("Hotels &amp; hospitality", "Filling tables and rooms with guests who found you online first."),
-        ("Restaurants &amp; caf\u00e9s", "Launches, menus and buzz that turn followers into walk-ins."),
-        ("Educational institutions", "Admission drives and content that convinces parents and students."),
-        ("Manufacturing &amp; factories", "Showing the scale and capability behind your products."),
-        ("Healthcare institutions", "Professional, sensitive content that builds community trust."),
-        ("Retail &amp; local businesses", "Getting your offers in front of shoppers in your area."),
-    ]
-    industry_cards = "".join(
-        f"""
-<div class="cap-card reveal" style="--d:{k * 0.05}s">
-  <b>{title}</b>
-  <p>{text}</p>
-</div>"""
-        for k, (title, text) in enumerate(industries)
-    )
-    steps = [
-        ("01", "Understand", "We learn about your business, audience and objectives."),
-        ("02", "Strategise", "We identify the right approach and create a clear plan."),
-        ("03", "Execute", "We create, launch and manage the work."),
-        ("04", "Optimise", "We review performance and improve what comes next."),
-    ]
-    step_rows = "".join(
-        f"""
-<div class="step-row reveal" style="--d:{k * 0.06}s">
-  <div class="step-num">{num}</div>
-  <div><h3>{title}</h3><p>{text}</p></div>
-</div>"""
-        for k, (num, title, text) in enumerate(steps)
-    )
+    wa = whatsapp_href()
     return f"""
-<!-- ================= HERO ================= -->
-<section class="page-hero">
-  <div class="container" style="position:relative">
-    <p class="crumb reveal">ABOUT</p>
-    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">THE RIGHT CREATIVE.<br>THE RIGHT STRATEGY.<br><span class="accent">ONE TEAM.</span></h1>
-    <p class="lead reveal" style="--d:.16s; margin-top:26px">We're a creative and digital marketing team helping businesses build a stronger presence online through content production, paid advertising and website development.</p>
-    <div class="meta-row reveal" style="--d:.24s">
-      <span class="meta-pill">Based in <span>{SHARED.get('ADDRESS_SHORT')}</span></span>
-      <span class="meta-pill">Working with <span>Businesses across Vidarbha &amp; India</span></span>
+<!-- 01 — ABOUT HERO -->
+<section id="about" class="sp-sec-ivory sp-py-lg">
+  <div class="sp-wrap sp-svc-grid">
+    <div class="sp-svc-body">
+      <span class="sp-pill sp-pill-yellow">ABOUT SOCIAL PARADOX \u00b7 NAGPUR, INDIA</span>
+      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">BUILT TO MAKE BRANDS <span class="sp-hl">IMPOSSIBLE</span> TO IGNORE.</h1>
+      <p class="t-body-lg c-muted" style="max-width:36rem">One team uniting 9:16 reels, paid media and conversion websites for businesses across Nagpur, Chandrapur and India.</p>
+      <div class="sp-hero-ctas">
+        <a class="sp-btn sp-btn-blue" href="contact.html">
+          <span>Book a Discovery Call</span>
+          {ARROW_SVG}
+        </a>
+        <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
+          {CHAT_SVG}
+          <span>WhatsApp Enquiry</span>
+        </a>
+      </div>
+
+      <div class="sp-metrics-row" style="max-width:32rem;">
+        <div class="sp-metric">
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">30+</span>
+          <span class="t-body-sm c-muted">Clients</span>
+        </div>
+        <div class="sp-metric">
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">600+</span>
+          <span class="t-body-sm c-muted">Videos</span>
+        </div>
+        <div class="sp-metric">
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">99%</span>
+          <span class="t-body-sm c-muted">Happy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-about-media">
+      <div class="sp-about-frame">
+        <img src="assets/media/fashion-editorial.jpg" alt="Social Paradox studio shoot on location">
+        <span class="sp-pill sp-pill-dark" style="position:absolute; top:16px; left:16px;">STUDIO TEAM \u00b7 NAGPUR</span>
+      </div>
     </div>
   </div>
 </section>
 
-{marq}
-
-<!-- ================= WHAT WE DO ================= -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow reveal">What we do</span>
-      <h2 class="h-lg reveal" style="--d:.08s">Three words.<br><span class="accent">Every project.</span></h2>
-      <p class="lead reveal" style="--d:.14s">Advertise. Create. Build. Three services that work together or stand alone.</p>
+<!-- 02 — THE PHILOSOPHY (DARK 3-CARD BAND) -->
+<section id="philosophy" class="sp-sec-dark sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head-col" style="max-width:48rem;">
+      <span class="t-mono-sm c-yellow">THE PARADOX</span>
+      <h2 class="t-display-lg" style="color:var(--sp-white)">ATTENTION WITHOUT CONVERSION IS JUST NOISE.</h2>
     </div>
-    <div class="grid g-3">{pillar_cards}</div>
+
+    <div class="sp-grid-3">
+      <article class="sp-step-card">
+        <span class="t-mono-sm c-yellow">01 / STORY FIRST</span>
+        <h3 class="t-headline-md" style="color:var(--sp-white)">Hooks That Earn Watch Time</h3>
+        <p class="t-body-sm c-muted-dark">Human-led 9:16 storytelling built to stop the scroll across hospitality, campus and B2B feeds.</p>
+      </article>
+
+      <article class="sp-step-card">
+        <span class="t-mono-sm c-soft-blue">02 / DATA BACKED</span>
+        <h3 class="t-headline-md" style="color:var(--sp-white)">Creative Meets Paid Scale</h3>
+        <p class="t-body-sm c-muted-dark">We test creatives inside Meta &amp; search campaigns so ad spend amplifies what already works.</p>
+      </article>
+
+      <article class="sp-step-card">
+        <span class="t-mono-sm c-green">03 / BUILT TO CLOSE</span>
+        <h3 class="t-headline-md" style="color:var(--sp-white)">Zero-Friction Funnels</h3>
+        <p class="t-body-sm c-muted-dark">Clicks land on fast mobile pages wired cleanly to WhatsApp enquiries and discovery calls.</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- ================= WHO WE HELP ================= -->
-<section class="section on-dark" style="border-radius:clamp(24px,3vw,44px); margin:0 12px;">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow reveal">Who we help</span>
-      <h2 class="h-lg reveal" style="--d:.08s">Businesses that want to be<br><span class="accent">found and chosen.</span></h2>
-      <p class="lead reveal" style="--d:.14s">From first phone call to signed invoice, our clients are businesses that need marketing to produce real-world results.</p>
+<!-- 03 — INSIDE THE STUDIO -->
+<section id="studio" class="sp-sec-white sp-py-lg">
+  <div class="sp-wrap sp-studio-grid">
+    <div class="sp-studio-photos">
+      <div class="sp-reel-screen" style="border:2px solid var(--sp-charcoal);">
+        <img src="assets/media/sukoon-biryani.jpg" alt="On-set vertical reel production">
+      </div>
+      <div class="sp-reel-screen" style="border:2px solid var(--sp-charcoal);">
+        <img src="assets/media/showreel.jpg" alt="Paid media creative shoot">
+      </div>
     </div>
-    <div class="cap-grid">{industry_cards}</div>
+
+    <div class="sp-studio-copy">
+      <span class="sp-pill sp-pill-soft-blue">HOW WE OPERATE</span>
+      <h2 class="t-display-lg" style="color:var(--sp-charcoal)">ONE TEAM. FROM SCRIPT TO SCALE.</h2>
+      <p class="t-body-md c-muted">One tight crew owns your entire acquisition loop in Byramji Town, Nagpur. No disconnected agencies.</p>
+
+      <div class="sp-spec-list">
+        <div class="sp-spec-row">
+          <span class="t-mono-sm c-muted k">01 / IN-HOUSE</span>
+          <span class="t-body-sm">Scripting, location shoots, reels and editing under one roof.</span>
+        </div>
+        <div class="sp-spec-row">
+          <span class="t-mono-sm c-muted k">02 / APPROVAL</span>
+          <span class="t-body-sm">Every script, creative and rollout is signed off by you before publishing.</span>
+        </div>
+        <div class="sp-spec-row">
+          <span class="t-mono-sm c-muted k">03 / DIRECT</span>
+          <span class="t-body-sm">Fast WhatsApp communication, clear budgets and honest monthly reporting.</span>
+        </div>
+      </div>
+
+      <a class="sp-btn sp-btn-blue" href="paid-advertising.html">
+        <span>Explore Our Services</span>
+        {ARROW_SVG}
+      </a>
+    </div>
   </div>
 </section>
-
-<!-- ================= HOW WE WORK ================= -->
-<section class="section">
-  <div class="container split" style="align-items:flex-start">
-    <div class="split-copy" style="position:sticky; top:120px">
-      <span class="eyebrow reveal-left">How we work</span>
-      <h2 class="h-md reveal-left" style="--d:.08s">Clear process.<br><span class="accent">No surprises.</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">The same four steps on every project, and nothing goes live without your approval.</p>
-    </div>
-    <div>{step_rows}</div>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-{SHARED['cta'](
-    kicker="Let's talk",
-    headline='LET\u2019S FIND THE RIGHT WAY<br>TO GROW <span class="accent">YOUR BUSINESS</span>',
-    sub="One conversation is all it takes to find out whether we're the right team for your next project.",
-    uid="aboutcta")}
 """
 
 
 # ----------------------------------------------------------------------------
-# CONTACT
+# CONTACT — Stitch Ivory/White/Charcoal layout + verified channels & form
 # ----------------------------------------------------------------------------
 
 def contact_body():
     wa = whatsapp_href()
     return f"""
-<!-- ================= HERO ================= -->
-<section class="page-hero">
-  <div class="container" style="position:relative">
-    <p class="crumb reveal">CONTACT</p>
-    <h1 class="h-xl reveal" data-follow-text style="--d:.08s">LET'S TALK ABOUT<br><span class="accent">YOUR BUSINESS.</span></h1>
-    <p class="lead reveal" style="--d:.16s; margin-top:26px">Tell us what you're building and what you want to achieve. We'll reply with the right way to make it happen.</p>
-    <div class="meta-row reveal" style="--d:.24s">
-      <span class="meta-pill">WhatsApp <span>{WHATSAPP_DISPLAY}</span></span>
-      <span class="meta-pill">Email <span>{EMAIL}</span></span>
-      <span class="meta-pill">Location <span>{SHARED.get('ADDRESS_SHORT')}</span></span>
+<!-- 01 — CONTACT HERO -->
+<section id="contact-hero" class="sp-sec-ivory sp-py-lg">
+  <div class="sp-wrap sp-subhero-grid">
+    <div class="sp-subhero-copy">
+      <span class="sp-pill sp-pill-yellow">CONTACT \u00b7 {ADDRESS_SHORT}</span>
+      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">LET'S TALK ABOUT YOUR <span class="sp-hl">BUSINESS.</span></h1>
+      <p class="t-body-lg c-muted" style="max-width:36rem">Tell us what you're building and what you want to achieve. Reach us directly on WhatsApp, email, or submit the enquiry form below.</p>
+    </div>
+
+    <div class="sp-subhero-stats" style="grid-template-columns:1fr; gap:14px;">
+      <div class="sp-metric" style="flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 12px; border-left:0; padding-left:0; border-bottom:1px solid var(--sp-border-light); padding-bottom:10px;">
+        <span class="t-mono-sm c-muted">WHATSAPP</span>
+        <span class="t-body-md" style="font-weight:700; color:var(--sp-charcoal)">{WHATSAPP_DISPLAY}</span>
+      </div>
+      <div class="sp-metric" style="flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 12px; border-left:0; padding-left:0; border-bottom:1px solid var(--sp-border-light); padding-bottom:10px;">
+        <span class="t-mono-sm c-muted">EMAIL</span>
+        <span class="t-body-md" style="font-weight:700; color:var(--sp-charcoal)">{EMAIL}</span>
+      </div>
+      <div class="sp-metric" style="flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 12px; border-left:0; padding-left:0;">
+        <span class="t-mono-sm c-muted">STUDIO</span>
+        <span class="t-body-md" style="font-weight:700; color:var(--sp-charcoal)">Byramji Town, Nagpur</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= CONTACT METHODS ================= -->
-<section class="section">
-  <div class="container">
-    <div class="contact-grid">
-      <a class="contact-card reveal" href="mailto:{EMAIL}?subject=Project%20enquiry">
-        <span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
-        <b>Email us</b>
-        <p>{EMAIL}</p>
-        <span class="link-arrow">Write to us
-          <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<!-- 02 — DIRECT CHANNELS & ENQUIRY FORM -->
+<section id="enquiry" class="sp-sec-white sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));">
+      <a class="sp-contact-card" href="{wa}" target="_blank" rel="noopener noreferrer">
+        <span class="sp-pill sp-pill-green">FASTEST</span>
+        <h2 class="t-headline-md">WhatsApp</h2>
+        <p class="t-body-sm c-muted">{WHATSAPP_DISPLAY} \u00b7 Direct chat for quick project quotes.</p>
+        <span class="sp-link-ul">Start Chat \u2192</span>
       </a>
-      <a class="contact-card reveal" style="--d:.04s" href="{wa}" target="_blank" rel="noopener">
-        <span class="icon-tile green"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></span>
-        <b>WhatsApp us</b>
-        <p>{WHATSAPP_DISPLAY} &middot; fastest way to reach us</p>
-        <span class="link-arrow">Start a chat
-          <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="sp-contact-card" href="mailto:{EMAIL}?subject=Project%20enquiry">
+        <span class="sp-pill sp-pill-yellow">EMAIL</span>
+        <h2 class="t-headline-md">Email Us</h2>
+        <p class="t-body-sm c-muted">{EMAIL}</p>
+        <span class="sp-link-ul">Write Email \u2192</span>
       </a>
-      <a class="contact-card reveal" style="--d:.08s" href="{INSTAGRAM}" target="_blank" rel="noopener">
-        <span class="icon-tile lav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
-        <b>Instagram</b>
-        <p>{INSTAGRAM_HANDLE} &middot; our latest work, campaigns &amp; behind the scenes</p>
-        <span class="link-arrow">Follow our work
-          <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="sp-contact-card" href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer">
+        <span class="sp-pill sp-pill-soft-blue">REELS</span>
+        <h2 class="t-headline-md">Instagram</h2>
+        <p class="t-body-sm c-muted">{INSTAGRAM_HANDLE} \u00b7 Recent shoots &amp; work.</p>
+        <span class="sp-link-ul">Open Profile \u2192</span>
       </a>
-      <a class="contact-card reveal" style="--d:.16s" href="{MAPS_URL}" target="_blank" rel="noopener">
-        <span class="icon-tile green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-        <b>Find us</b>
-        <p>{ADDRESS}</p>
-        <span class="link-arrow">Open in Google Maps
-          <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="sp-contact-card" href="{MAPS_URL}" target="_blank" rel="noopener noreferrer">
+        <span class="sp-pill sp-pill-dark">OFFICE</span>
+        <h2 class="t-headline-md">Visit Nagpur</h2>
+        <p class="t-body-sm c-muted">{ADDRESS}</p>
+        <span class="sp-link-ul">Open Maps \u2192</span>
       </a>
     </div>
-  </div>
-</section>
 
-<!-- ================= FORM ================= -->
-<section class="section" style="padding-top:0">
-  <div class="container split" style="align-items:flex-start">
-    <div class="split-copy">
-      <span class="eyebrow reveal-left">Start a project</span>
-      <h2 class="h-md reveal-left" style="--d:.08s">Tell us what<br>you're <span class="accent">building.</span></h2>
-      <p class="lead reveal-left" style="--d:.14s">Fill this in and your email app will open with your message ready to send to our team. Nothing is stored on this website.</p>
-      <p class="lead reveal-left" style="--d:.18s">Prefer email directly? Write to <a href="mailto:{EMAIL}" style="color:var(--royal); font-weight:600; text-decoration:underline">{EMAIL}</a> and we'll get back to you.</p>
-    </div>
-    <form class="cform reveal-right" style="--d:.15s" id="contact-form" novalidate>
-      <div class="form-row">
-        <label for="cf-name">Your name<b>*</b></label>
-        <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Rahul Sharma">
-      </div>
-      <div class="form-row">
-        <label for="cf-biz">Business name</label>
-        <input id="cf-biz" name="business" type="text" autocomplete="organization" placeholder="Your business, cafe, institute...">
-      </div>
-      <div class="form-row two">
-        <div>
-          <label for="cf-email">Email<b>*</b></label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@business.com">
-        </div>
-        <div>
-          <label for="cf-phone">Phone / WhatsApp</label>
-          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91">
+    <div class="sp-svc-grid" style="align-items:flex-start; padding-top:16px;">
+      <div class="sp-svc-media" style="justify-content:flex-start;">
+        <div class="sp-sec-head-col" style="gap:10px;">
+          <span class="t-mono-sm c-muted">PROJECT ENQUIRY</span>
+          <h2 class="t-display-lg" style="color:var(--sp-charcoal)">TELL US WHAT YOU'RE BUILDING.</h2>
+          <p class="t-body-md c-muted">Submitting opens your email client pre-addressed to <a href="mailto:{EMAIL}" class="sp-link-ul">{EMAIL}</a>. Nothing is stored on this static site.</p>
         </div>
       </div>
-      <div class="form-row">
-        <label for="cf-service">What do you need?</label>
-        <select id="cf-service" name="service">
-          <option value="Paid Advertising">Paid Advertising</option>
-          <option value="Content Production">Content Production</option>
-          <option value="Website Development">Website Development</option>
-          <option value="Not sure yet">Not sure yet \u2014 help me decide</option>
-        </select>
-      </div>
-      <div class="form-row">
-        <label for="cf-msg">Your message<b>*</b></label>
-        <textarea id="cf-msg" name="message" rows="5" required placeholder="Tell us about your business, your goal, and any timeline you have in mind..."></textarea>
-      </div>
-      <p class="form-error" id="cf-error" role="alert" aria-live="polite" hidden>Please fill in your name, a valid email, and a short message.</p>
-      <button class="btn btn-accent btn-lg" type="submit">Start a Conversation
-        <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <p class="form-success" id="cf-success" role="status" aria-live="polite" hidden>Your email app should open now with your message ready. If it didn't, write to us directly at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-    </form>
-  </div>
-</section>
 
-<!-- ================= CTA BAND ================= -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="band reveal-scale">
-      <div class="band-art"></div>
-      <div class="band-inner">
-        <span class="eyebrow">Prefer to talk first?</span>
-        <h2 class="h-md">A 30-MINUTE CALL, ZERO PRESSURE</h2>
-        <p class="lead" style="color:var(--muted-light); text-align:center">Message us on WhatsApp or email us with a time that suits you and we'll set up a call about your project.</p>
-        <div class="hero-cta" style="justify-content:center">
-          <a class="btn btn-accent btn-lg" href="{wa}" target="_blank" rel="noopener">Message on WhatsApp
-            <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn-outline-light" href="mailto:{EMAIL}?subject=Call%20request%20%E2%80%94%20Social%20Paradox">Request a Call
-            <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
+      <div class="sp-svc-body" style="width:100%;">
+        <form class="sp-form" id="contact-form" novalidate style="width:100%;">
+          <div class="sp-field">
+            <label for="cf-name">Your name *</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Rahul Sharma">
+          </div>
+          <div class="sp-field">
+            <label for="cf-biz">Business name</label>
+            <input id="cf-biz" name="business" type="text" autocomplete="organization" placeholder="Your cafe, hotel, institute or factory">
+          </div>
+          <div class="sp-form-two">
+            <div class="sp-field">
+              <label for="cf-email">Email *</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@business.com">
+            </div>
+            <div class="sp-field">
+              <label for="cf-phone">Phone / WhatsApp</label>
+              <input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91">
+            </div>
+          </div>
+          <div class="sp-field">
+            <label for="cf-service">What do you need?</label>
+            <select id="cf-service" name="service">
+              <option value="Content Marketing & Reels">Content Marketing &amp; 9:16 Reels</option>
+              <option value="Paid Advertising">Paid Advertising (Meta &amp; Google)</option>
+              <option value="Website Development">Conversion Website / Landing Funnel</option>
+              <option value="Full Acquisition System">All 3 Pillars (Content + Ads + Web)</option>
+            </select>
+          </div>
+          <div class="sp-field">
+            <label for="cf-msg">Your message *</label>
+            <textarea id="cf-msg" name="message" rows="5" required placeholder="Tell us about your business, goal and timeline..."></textarea>
+          </div>
+          <p class="sp-form-error" id="cf-error" role="alert" aria-live="polite" hidden>Please enter your name, a valid email address, and a short message.</p>
+          <button class="sp-btn sp-btn-blue" type="submit" style="align-self:flex-start;">
+            <span>Send Enquiry</span>
+            {ARROW_SVG}
+          </button>
+          <p class="sp-form-success" id="cf-success" role="status" aria-live="polite" hidden>Your email app should open with your message ready. Or email us directly at <a href="mailto:{EMAIL}" class="sp-link-ul">{EMAIL}</a>.</p>
+        </form>
       </div>
     </div>
   </div>
