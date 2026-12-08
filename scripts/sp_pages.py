@@ -29,8 +29,8 @@ def work_body():
       <h1 class="t-display-xl" style="color:var(--sp-charcoal)">PROOF IN EVERY <span class="sp-hl">FRAME.</span></h1>
       <p class="t-body-lg c-muted" style="max-width:36rem">Real projects for businesses across Nagpur, Chandrapur and Vidarbha, with the outcomes those businesses reported.</p>
       <div class="sp-hero-ctas">
-        <a class="sp-btn sp-btn-blue" href="contact.html">
-          <span>Book a Discovery Call</span>
+        <a class="sp-btn sp-btn-blue" href="#featured-cases">
+          <span>See Our Work</span>
           {ARROW_SVG}
         </a>
         <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
@@ -171,8 +171,8 @@ def about_body():
       <h1 class="t-display-xl" style="color:var(--sp-charcoal)">BUILT TO MAKE BRANDS <span class="sp-hl">IMPOSSIBLE</span> TO IGNORE.</h1>
       <p class="t-body-lg c-muted" style="max-width:36rem">One team uniting 9:16 reels, paid media and conversion websites for businesses across Nagpur, Chandrapur and India.</p>
       <div class="sp-hero-ctas">
-        <a class="sp-btn sp-btn-blue" href="contact.html">
-          <span>Book a Discovery Call</span>
+        <a class="sp-btn sp-btn-blue" href="work.html">
+          <span>See Our Work</span>
           {ARROW_SVG}
         </a>
         <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">

@@ -131,12 +131,36 @@ REEL_GALLERY = [
 ]
 
 WEBSITE_PORTFOLIO = [
-    ("website-showcase.png", "Boutique Jewellery Storefront", "E-COMMERCE \u00b7 STOREFRONT",
-     "Editorial product storefront with category circles, founder story section, gift concierge CTA and responsive catalogue."),
-    ("website-showcase-aims.png", "AIM's Academy (Training Institute)", "EDUCATION \u00b7 TRAINING SITE",
-     "Skill & career coaching platform showcasing 8 modular programs, institute partners, testimonials and enquiry capture."),
-    ("website-showcase-trading.png", "Growth & Local SEO Agency Funnel", "B2B FUNNEL \u00b7 DARK UI",
-     "High-contrast audit funnel presenting search growth metrics, service architecture, client proof and lead form."),
+    {
+        "img": "website-showcase.png",
+        "title": "AG Elements",
+        "url": "https://www.agelements.in/",
+        "domain": "agelements.in",
+        "tag": "01 / D2C JEWELLERY STOREFRONT",
+        "desc": "925 sterling silver e-commerce storefront crafted around high-intent category navigation, verified buyer trust and friction-free checkout.",
+        "arch": "Playfair Display serif headers + Hanken Grotesk body on editorial white & soft lavender surfaces with jewel-violet offer strips.",
+        "features": ["Quick-Add Store Grid", "Gift Finder Funnel", "Founder Note & FAQ"],
+    },
+    {
+        "img": "website-showcase-aims.png",
+        "title": "AIM's Academy",
+        "url": "https://aimsoftskilltraining.in/",
+        "domain": "aimsoftskilltraining.in",
+        "tag": "02 / TRAINING & CAREER ACADEMY",
+        "desc": "Soft-skills training and personality development site built for Chandrapur students, working professionals and institutional batches.",
+        "arch": "Poppins display + DM Sans copy, full-bleed classroom hero, institution partner bar and clear 5-pillar course differentiation.",
+        "features": ["Course vs Consult CTAs", "Institutional Logos", "5-Field Enquiry Form"],
+    },
+    {
+        "img": "website-showcase-trading.png",
+        "title": "My Digital Savvy",
+        "url": "https://www.mydigitalsavvy.com/",
+        "domain": "mydigitalsavvy.com",
+        "tag": "03 / AGENCY AUDIT FUNNEL",
+        "desc": "High-contrast dark B2B performance marketing site designed to convert local search and paid ad traffic into booked audit calls.",
+        "arch": "#080808 dark surface, bold Inter uppercase display, verifiable metrics strip (185+ clients, 320+ reviews, 4.9 rating) and modular service cards.",
+        "features": ["Sector-Adaptive Hero", "Deliverables Matrix", "Free Audit Capture"],
+    },
 ]
 
 FEED_REELS = [
@@ -260,7 +284,7 @@ def header(active=""):
   <a class="mm-link" href="contact.html"><span class="idx">09</span> Contact</a>
   <div class="mm-sub">
     <a class="sp-btn sp-btn-green" href="{whatsapp_href()}" target="_blank" rel="noopener noreferrer">{CHAT_SVG} <span>WhatsApp Directly</span></a>
-    <a class="sp-btn sp-btn-blue" href="contact.html"><span>Book a Discovery Call</span> {ARROW_SVG}</a>
+    <a class="sp-btn sp-btn-blue" href="work.html"><span>See Our Work</span> {ARROW_SVG}</a>
   </div>
 </div>
 """
@@ -312,7 +336,7 @@ def manifesto_band():
 
 
 def cta_box(kicker="START A PROJECT", headline="LET'S SCALE YOUR BRAND.",
-            primary_label="Book a Discovery Call", primary_href="contact.html", uid=None):
+            primary_label="See Our Work", primary_href="work.html", uid=None):
     return ""
 
 
@@ -339,22 +363,29 @@ def websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href=
         f"""
       <article class="sp-web-card{' dark' if is_dark else ''}">
         <div class="sp-web-preview">
-          {website_browser_frame(fname, f"{title} full-page screenshot", title, dark=False)}
+          {website_browser_frame(w["img"], f"{w['title']} full-page live capture", w["domain"], dark=False)}
         </div>
         <div class="sp-web-body">
-          <span class="t-mono-sm {'c-soft-blue' if is_dark else 'c-muted'}">{tag}</span>
-          <h3 class="t-headline-md" style="color:{head_color}">{title}</h3>
-          <p class="t-body-sm {'c-muted-dark' if is_dark else 'c-muted'}">{desc}</p>
+          <span class="t-mono-sm {'c-soft-blue' if is_dark else 'c-muted'}">{w["tag"]}</span>
+          <div class="sp-web-title-row">
+            <h3 class="t-headline-md" style="color:{head_color}">{w["title"]}</h3>
+            <a class="sp-web-live-link" href="{w["url"]}" target="_blank" rel="noopener noreferrer">Visit Site \u2197</a>
+          </div>
+          <p class="t-body-sm {'c-muted-dark' if is_dark else 'c-muted'}">{w["desc"]}</p>
+          <p class="sp-web-arch t-body-sm {'c-muted-dark' if is_dark else 'c-muted'}"><strong>UI System:</strong> {w["arch"]}</p>
+          <div class="sp-web-chips">
+            {''.join(f'<span class="sp-web-chip">{feat}</span>' for feat in w["features"])}
+          </div>
         </div>
       </article>"""
-        for fname, title, tag, desc in WEBSITE_PORTFOLIO
+        for w in WEBSITE_PORTFOLIO
     )
     return f"""
 <section id="{uid}" class="{theme_cls} sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm {kicker_cls}">CONVERSION WEBSITES \u00b7 CLIENT BUILDS</span>
+        <span class="t-mono-sm {kicker_cls}">CONVERSION WEBSITES \u00b7 LIVE CLIENT BUILDS</span>
         <h2 class="t-display-lg" style="color:{head_color}">WEBSITES WE'VE DESIGNED &amp; BUILT.</h2>
       </div>
       <a class="sp-link-ul" href="{cta_href}">Start Your Website \u2192</a>
@@ -378,18 +409,18 @@ def service_mockup_html(kind):
   <div class="sp-ui-foot">CAMPAIGNS \u00b7 AD SETS \u00b7 BREAKDOWNS</div>
 </div>"""
     if kind == "website":
-        return """<div class="sp-ui-mock sp-ui-web sp-ui-site" data-site-switcher aria-label="Full-page client website portfolio switcher">
+        return """<div class="sp-ui-mock sp-ui-web sp-ui-site" data-site-switcher aria-label="Full-page live client website portfolio switcher">
   <div class="sp-ui-browser">
     <span class="sp-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <div class="sp-site-tabs" role="tablist" aria-label="Client website previews">
-      <button type="button" class="sp-site-tab is-active" role="tab" aria-selected="true" data-site-tab="0" data-site-src="assets/media/website-showcase.png" data-site-alt="Boutique jewellery e-commerce storefront designed by Social Paradox">Storefront</button>
-      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="1" data-site-src="assets/media/website-showcase-aims.png" data-site-alt="AIM's Training Academy website designed by Social Paradox">AIM's</button>
-      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="2" data-site-src="assets/media/website-showcase-trading.png" data-site-alt="Growth &amp; Trading marketing website designed by Social Paradox">Agency UI</button>
+    <div class="sp-site-tabs" role="tablist" aria-label="Live client website previews">
+      <button type="button" class="sp-site-tab is-active" role="tab" aria-selected="true" data-site-tab="0" data-site-src="assets/media/website-showcase.png" data-site-alt="AG Elements 925 silver jewellery e-commerce storefront">AG Elements</button>
+      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="1" data-site-src="assets/media/website-showcase-aims.png" data-site-alt="AIM's Training Academy soft skills website">AIM's</button>
+      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="2" data-site-src="assets/media/website-showcase-trading.png" data-site-alt="My Digital Savvy dark B2B agency website">DigitalSavvy</button>
     </div>
   </div>
   <div class="sp-ui-site-stage">
     <div class="sp-ui-site-viewport">
-      <img src="assets/media/website-showcase.png" alt="Boutique jewellery e-commerce storefront designed by Social Paradox" width="1120" height="4176" data-site-img>
+      <img src="assets/media/website-showcase.png" alt="AG Elements 925 silver jewellery e-commerce storefront" width="1280" height="7800" data-site-img>
     </div>
   </div>
 </div>"""
@@ -457,52 +488,48 @@ def footer():
     wa = whatsapp_href()
     return f"""
 {manifesto_band()}
-<!-- ================= CLEAN 3-COLUMN ARCHITECTURAL FOOTER ================= -->
+<!-- ================= CLEAN 4-COLUMN STUDIO FOOTER ================= -->
 <footer id="book" class="sp-footer">
   <div class="sp-wrap">
     <div class="sp-footer-grid">
-      <div class="sp-footer-cta-col">
-        <span class="t-mono-sm c-yellow">START A PROJECT</span>
-        <h2 class="t-display-lg" style="color:var(--sp-white)">LET'S SCALE YOUR BRAND.</h2>
-        <div class="sp-footer-ctas">
-          <a class="sp-btn sp-btn-blue" href="contact.html">
-            <span>Book a Discovery Call</span>
-            {ARROW_SVG}
-          </a>
-          <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
-            {CHAT_SVG}
-            <span>WhatsApp Enquiry</span>
-          </a>
-        </div>
+      <div class="sp-footer-brand-col">
+        <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
+          {LOGO_HTML}
+          <span class="sp-footer-dot" aria-hidden="true"></span>
+        </a>
+        <p class="t-body-sm c-muted-dark sp-footer-bio">
+          Social Paradox is a social-first creative and digital growth studio in Nagpur helping hospitality, education and manufacturing businesses grow with 9:16 content, paid media and conversion websites.
+        </p>
       </div>
 
-      <nav aria-label="Footer Navigation" class="sp-footer-nav-col">
-        <div class="sp-footer-nav-grp">
-          <span class="t-mono-sm c-yellow">SERVICES</span>
-          <a href="services.html">All Services</a>
-          <a href="content-production.html">Content Marketing</a>
-          <a href="paid-advertising.html">Paid Media</a>
-          <a href="website-development.html">Websites</a>
-        </div>
-        <div class="sp-footer-nav-grp">
-          <span class="t-mono-sm c-yellow">AGENCY</span>
-          <a href="index.html">Home</a>
-          <a href="work.html">Case Studies</a>
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-        </div>
+      <nav aria-label="Studio Links" class="sp-footer-col">
+        <span class="sp-footer-heading t-mono-sm c-yellow">STUDIO</span>
+        <a href="index.html#reels">Showcase</a>
+        <a href="work.html">Case Studies</a>
+        <a href="about.html">How We Work</a>
+        <a href="contact.html">Contact</a>
       </nav>
 
-      <div class="sp-footer-brand-col">
-        <a href="index.html" aria-label="Social Paradox home">
-          {LOGO_HTML}
-        </a>
-        <div class="sp-footer-meta">
-          <span class="t-mono-sm c-muted-dark">{EMAIL}</span>
-          <span class="t-mono-sm c-muted-dark">NAGPUR \u00b7 CHANDRAPUR \u00b7 VIDARBHA</span>
-        </div>
+      <nav aria-label="Services Links" class="sp-footer-col">
+        <span class="sp-footer-heading t-mono-sm c-yellow">SERVICES</span>
+        <a href="services.html">All Services</a>
+        <a href="content-production.html">Content Marketing</a>
+        <a href="paid-advertising.html">Paid Media</a>
+        <a href="website-development.html">Conversion Websites</a>
+      </nav>
+
+      <div class="sp-footer-col sp-footer-contact-col">
+        <span class="sp-footer-heading t-mono-sm c-yellow">SAY HELLO</span>
+        <a href="mailto:{EMAIL}">{EMAIL}</a>
+        <a href="{MAPS_URL}" target="_blank" rel="noopener noreferrer">{ADDRESS_SHORT}</a>
+        <a href="{wa}" target="_blank" rel="noopener noreferrer">WhatsApp Directly \u2192</a>
         <div class="sp-socials">{SOCIALS_HTML}</div>
       </div>
+    </div>
+
+    <div class="sp-footer-bottom">
+      <span class="t-body-sm c-muted-dark">\u00a9 2026 Social Paradox. All rights reserved.</span>
+      <span class="t-mono-sm c-muted-dark">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING</span>
     </div>
   </div>
 </footer>

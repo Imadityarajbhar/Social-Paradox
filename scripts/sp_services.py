@@ -11,7 +11,7 @@ from sp_partials import ARROW_SVG, CHAT_SVG, whatsapp_href, marquee, reels_carou
 SHARED = dict()
 
 
-def _service_hero(badge, title_html, sub, cta_label="Book a Discovery Call", cta_href="contact.html"):
+def _service_hero(badge, title_html, sub, cta_label="See Our Work", cta_href="work.html"):
     wa = whatsapp_href()
     return f"""
 <!-- 01 — SERVICES HERO -->
@@ -191,7 +191,8 @@ def services_overview_body():
         "3 CORE SERVICES \u00b7 1 GROWTH SYSTEM",
         'SERVICES BUILT TO <span class="sp-hl">BRING CLIENTS.</span>',
         "Content marketing, paid media and conversion websites planned under one roof so attention turns directly into WhatsApp enquiries and booked calls.",
-        cta_label="Book a Discovery Call",
+        cta_label="See Our Work",
+        cta_href="work.html",
     )
     overview_cards = f"""
 <section id="all-services" class="sp-sec-white sp-py-lg">
@@ -265,11 +266,11 @@ def services_overview_body():
     )
     web_band = _pillar_band(
         "website", "sp-sec-white", "sp-pill-green", "03 / WEBSITE", "WEBSITE DEVELOPMENT",
-        "Clicks from reels and ads leak away on slow, generic pages. We build mobile-first business websites and campaign funnels shaped specifically around WhatsApp conversations and discovery calls.",
+        "Clicks from reels and ads leak away on slow, confusing templates. We architect fast, mobile-first D2C storefronts, training academy sites and B2B audit funnels designed directly around WhatsApp conversations and bookings.",
         [
-            ("01 / FUNNELS", "Clear offer hierarchy and dedicated landing pages matched to your campaigns."),
-            ("02 / MOBILE SPEED", "Fast responsive layouts designed for 9:16 mobile visitors first."),
-            ("03 / OWNERSHIP", "Direct WhatsApp routing, forms, clean SEO and 100% domain & code ownership."),
+            ("01 / STOREFRONTS", "Editorial D2C catalogues (like AG Elements) with quick-add grids, trust strips and gift finders."),
+            ("02 / ACADEMIES", "Training & coaching hubs (like AIM's Academy) pairing program clarity with enquiry routing."),
+            ("03 / B2B FUNNELS", "High-contrast audit platforms (like My Digital Savvy) built for speed, SEO and direct lead intake."),
         ],
         "hotel-rajwada", "CONVERSION UI", "Explore Website Builds", dark=False, cta_href="website-development.html", mockup_kind="website",
     )
@@ -381,32 +382,70 @@ def content_production_body():
 # 03 WEBSITE DEVELOPMENT
 # ----------------------------------------------------------------------------
 
+def _web_architecture_section():
+    specs = [
+        ("01 / TRAFFIC MATCH", "Message-Matched First Screens",
+         "Visitors arriving from 9:16 reels or Meta ads see the exact offer, visual mood and clear dual actions within 3 seconds — like our hero splits for AG Elements and AIM's Academy."),
+        ("02 / VISUAL SYSTEM", "Calibrated Brand Typography & Surface",
+         "No recycled single template: boutique jewellery calls for warm editorial serif hierarchy, training hubs need structured clarity, and B2B agencies convert on high-contrast proof."),
+        ("03 / CONVERSION FLOW", "Frictionless Action & Lead Routing",
+         "Built-in Gift Finders, Quick-Add product shelves, multi-field academy forms, free audit requests and direct WhatsApp triggers placed right where buyer questions peak."),
+        ("04 / TECHNICAL CORE", "Core Speed, SEO & 100% Ownership",
+         "Semantic heading trees, clean metadata, Google Analytics/Pixel readiness and fast mobile loading hosted cleanly in your business's own domain and name."),
+    ]
+    cards = "".join(
+        f"""
+<article class="sp-step-card">
+  <span class="t-mono-sm c-green">{num}</span>
+  <h3 class="t-headline-md" style="color:var(--sp-white)">{title}</h3>
+  <p class="t-body-sm c-muted-dark">{copy}</p>
+</article>"""
+        for num, title, copy in specs
+    )
+    return f"""
+<section id="architecture" class="sp-sec-dark sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head">
+      <div class="sp-sec-head-col">
+        <span class="t-mono-sm c-yellow">INSIDE EVERY BUILD</span>
+        <h2 class="t-display-lg" style="color:var(--sp-white)">HOW OUR WEBSITES TURN CLICKS INTO LEADS.</h2>
+      </div>
+      <a class="sp-link-ul" href="work.html#websites">Inspect Live Case Studies \u2192</a>
+    </div>
+    <div class="sp-grid-2">{cards}</div>
+  </div>
+</section>
+"""
+
+
 def website_dev_body():
     hero = _service_hero(
         "03 / CONVERSION WEBSITES \u00b7 MOBILE-FIRST",
         'WEBSITES BUILT TO <span class="sp-hl">CONVERT.</span>',
-        "Fast, responsive business websites and campaign landing funnels built so social and ad clicks turn into WhatsApp enquiries and booked calls.",
-        cta_label="Build Your Website",
+        "Fast, mobile-first storefronts, training academy portals and agency audit funnels designed so every reel view and ad click lands cleanly on a conversion path.",
+        cta_label="See Our Work",
+        cta_href="work.html#websites",
     )
     pillar = _pillar_band(
-        "website", "sp-sec-white", "sp-pill-green", "03 / PILLAR", "WEBSITE",
-        "Slow, confusing sites waste paid clicks. We design crisp mobile-first pages wired straight to your enquiry channels.",
+        "website", "sp-sec-white", "sp-pill-green", "03 / PILLAR", "WEBSITE ENGINEERING",
+        "Attention from social content and paid media breaks down if your landing page feels slow or generic. We build bespoke web systems aligned directly to how your buyers decide.",
         [
-            ("01 / FUNNELS", "Dedicated campaign landing pages matching your reel & ad offers."),
-            ("02 / MOBILE-FIRST", "Designed around 9:16 social traffic, legible typography and fast load."),
-            ("03 / CAPTURE", "Direct WhatsApp, email, call and form routing under your ownership."),
+            ("01 / E-COMMERCE", "925 silver stores like AG Elements with category circles, Trust Strips, Gift Finder & Quick Add."),
+            ("02 / ACADEMIES", "Training portals like AIM's Academy balancing syllabus proof, partner strips & consultation forms."),
+            ("03 / AGENCY & B2B", "Dark performance sites like My Digital Savvy combining proof stats with Free Audit workflows."),
         ],
-        "hotel-rajwada", "FUNNEL UI", "Discuss Website", dark=False, mockup_kind="website",
+        "hotel-rajwada", "FUNNEL UI", "Discuss Your Website", dark=False, mockup_kind="website",
     )
+    arch = _web_architecture_section()
     steps = _steps_section("BUILD PROCESS", "SCOPED FIRST. BUILT CLEANLY.", [
-        ("STEP 01", "Sitemap & Scope", "We define pages, conversion paths and exact written cost before writing code."),
-        ("STEP 02", "Design & Copy", "Clear messaging, responsive UI layout and mobile-first structure."),
-        ("STEP 03", "Build, QA & Handover", "Tested across desktop and mobile devices, launched on your domain and hosting."),
+        ("STEP 01", "Sitemap & Funnel Scope", "We map page hierarchy, proof sections, lead captures and exact written cost before writing code."),
+        ("STEP 02", "Custom UI System & Copy", "Tailored typography, palette, responsive mobile-first wireframes and crisp conversion copy."),
+        ("STEP 03", "Build, QA & Live Handover", "Tested across desktop and mobile viewports, wired to analytics and launched on your own domain."),
     ])
     faq = _faq_section([
         ("Who owns the domain and codebase?", "You do. Domain registration, hosting and all files remain in your business's name."),
-        ("Can our team edit text and updates later?", "Yes, we can scope static high-speed pages or an easy-to-edit CMS / WordPress build depending on your workflow."),
-        ("Do you share live site examples?", "Yes. Ask on the discovery call and we will walk through live sites built for similar businesses."),
-        ("How is pricing handled?", "Every build is quoted as a fixed upfront written scope after we align on page count and requirements."),
+        ("Can you build e-commerce stores as well as academy or service sites?", "Yes. We build D2C storefronts (like AG Elements), multi-program education portals (like AIM's Academy) and custom B2B funnel websites (like My Digital Savvy)."),
+        ("Can I see live examples you have built?", "Yes. Explore AG Elements, AIM's Academy and My Digital Savvy right on this page above — each preview links directly to the live site."),
+        ("How is pricing handled?", "Every build is quoted as a fixed upfront written scope after we align on page count and functional requirements."),
     ])
-    return hero + marquee("BUILD \u00b7 MOBILE-FIRST CONVERSION PAGES") + pillar + websites_showcase_section(theme_cls="sp-sec-ivory", uid="website-work", cta_href="work.html#websites") + steps + faq + _other_services("web")
+    return hero + marquee("BUILD \u00b7 STOREFRONTS \u00b7 ACADEMIES \u00b7 AUDIT FUNNELS") + pillar + arch + websites_showcase_section(theme_cls="sp-sec-ivory", uid="website-work", cta_href="contact.html") + steps + faq + _other_services("web")

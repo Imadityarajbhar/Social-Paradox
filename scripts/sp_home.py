@@ -24,8 +24,8 @@ def render(partials):
       </div>
 
       <div class="sp-hero-ctas">
-        <a href="contact.html" class="sp-btn sp-btn-blue">
-          <span>Book a Discovery Call</span>
+        <a href="work.html" class="sp-btn sp-btn-blue">
+          <span>See Our Work</span>
           {ARROW_SVG}
         </a>
         <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-green">
