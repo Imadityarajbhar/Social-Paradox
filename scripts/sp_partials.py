@@ -528,10 +528,9 @@ def footer():
       </div>
     </div>
 
-    <a href="index.html" class="sp-footer-wordmark-row" aria-label="Social Paradox home">
-      <img src="assets/media/wolf-mark-yellow.png" alt="" width="76" height="40">
-      <span class="sp-footer-wordmark">SOCIAL PARADOX</span>
-    </a>
+    <div class="sp-footer-wordmark-row">
+      <a href="index.html" class="sp-footer-wordmark" aria-label="Social Paradox home">SOCIAL PARADOX</a>
+    </div>
 
     <div class="sp-footer-bottom">
       <span>\u00a9 2026 Social Paradox. All rights reserved.</span>
