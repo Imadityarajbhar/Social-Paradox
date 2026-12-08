@@ -488,17 +488,11 @@ def footer():
     wa = whatsapp_href()
     return f"""
 {manifesto_band()}
-<!-- ================= CLEAN 4-COLUMN STUDIO FOOTER ================= -->
+<!-- ================= BALANCED 3-COLUMN + SERVICES STUDIO FOOTER ================= -->
 <footer id="book" class="sp-footer">
   <div class="sp-wrap">
     <div class="sp-footer-grid">
-      <div class="sp-footer-brand-col">
-        <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
-          {LOGO_HTML}
-        </a>
-      </div>
-
-      <nav aria-label="Studio Links" class="sp-footer-col">
+      <nav aria-label="Studio Links" class="sp-footer-col sp-footer-studio-col">
         <span class="sp-footer-heading t-mono-sm c-yellow">STUDIO</span>
         <a href="index.html#reels">Showcase</a>
         <a href="work.html">Case Studies</a>
@@ -506,13 +500,11 @@ def footer():
         <a href="contact.html">Contact</a>
       </nav>
 
-      <nav aria-label="Services Links" class="sp-footer-col">
-        <span class="sp-footer-heading t-mono-sm c-yellow">SERVICES</span>
-        <a href="services.html">All Services</a>
-        <a href="content-production.html">Content Marketing</a>
-        <a href="paid-advertising.html">Paid Media</a>
-        <a href="website-development.html">Conversion Websites</a>
-      </nav>
+      <div class="sp-footer-brand-col">
+        <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
+          {LOGO_HTML}
+        </a>
+      </div>
 
       <div class="sp-footer-col sp-footer-contact-col">
         <span class="sp-footer-heading t-mono-sm c-yellow">SAY HELLO</span>
@@ -522,6 +514,16 @@ def footer():
         <div class="sp-socials">{SOCIALS_HTML}</div>
       </div>
     </div>
+
+    <nav aria-label="Services Links" class="sp-footer-services-bar">
+      <span class="sp-footer-heading t-mono-sm c-yellow">SERVICES</span>
+      <div class="sp-footer-services-links">
+        <a href="services.html">All Services</a>
+        <a href="content-production.html">Content Marketing</a>
+        <a href="paid-advertising.html">Paid Media</a>
+        <a href="website-development.html">Conversion Websites</a>
+      </div>
+    </nav>
 
     <div class="sp-footer-bottom">
       <span class="t-body-sm c-muted-dark">\u00a9 2026 Social Paradox. All rights reserved.</span>

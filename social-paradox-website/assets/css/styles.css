@@ -1554,7 +1554,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-manifesto-box img { width: 92px; height: auto; object-fit: contain; }
 .sp-manifesto-box span { font-family: var(--font-display); font-weight: 800; font-size: 13px; letter-spacing: 0.05em; color: var(--sp-charcoal); text-transform: uppercase; }
 
-/* ---------- 09 Clean 4-Column Studio Footer ---------- */
+/* ---------- 09 Balanced Studio Footer (Studio Left | Logo Center | Say Hello Right | Services Bottom) ---------- */
 .sp-footer {
   background: var(--sp-charcoal);
   color: var(--sp-white);
@@ -1562,19 +1562,28 @@ body.menu-open .sp-mobile-menu { display: flex; }
 }
 .sp-footer-grid {
   display: grid;
-  grid-template-columns: minmax(200px, auto) repeat(3, minmax(0, auto));
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 40px;
   align-items: start;
+}
+.sp-footer-studio-col {
+  justify-self: start;
+  align-items: flex-start;
+  text-align: left;
 }
 .sp-footer-brand-col {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  justify-self: center;
   align-self: center;
   text-align: center;
   gap: 14px;
+}
+.sp-footer-contact-col {
+  justify-self: end;
+  align-items: flex-start;
 }
 .sp-footer-logo {
   display: inline-flex;
@@ -1617,8 +1626,34 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-socials { display: flex; gap: 10px; }
 .sp-socials a { width: 38px; height: 38px; border-radius: var(--radius-full); border: 1px solid var(--sp-border-dark); color: var(--sp-white); display: grid; place-items: center; transition: border-color 150ms, color 150ms, background 150ms; }
 .sp-socials a:hover { background: var(--sp-yellow); border-color: var(--sp-yellow); color: var(--sp-charcoal); }
+.sp-footer-services-bar {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--sp-border-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.sp-footer-services-bar .sp-footer-heading { margin-bottom: 0; }
+.sp-footer-services-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 32px;
+}
+.sp-footer-services-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sp-white);
+  opacity: 0.86;
+  transition: color 150ms, opacity 150ms;
+}
+.sp-footer-services-links a:hover { color: var(--sp-yellow); opacity: 1; }
 .sp-footer-bottom {
-  margin-top: 48px;
+  margin-top: 26px;
   padding-top: 22px;
   border-top: 1px solid var(--sp-border-dark);
   display: flex;
@@ -1781,8 +1816,10 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-carousel-track .sp-reel-card { width: 196px; }
   .sp-footer { padding-block: 52px 32px; }
   .sp-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: space-between; gap: 32px 24px; }
-  .sp-footer-brand-col { grid-column: span 2; align-items: center; justify-content: center; text-align: center; padding-bottom: 6px; }
-  .sp-footer-bottom { margin-top: 36px; }
+  .sp-footer-brand-col { order: -1; grid-column: span 2; justify-self: center; align-items: center; justify-content: center; text-align: center; padding-bottom: 6px; }
+  .sp-footer-contact-col { justify-self: end; }
+  .sp-footer-services-bar { margin-top: 32px; padding-top: 22px; }
+  .sp-footer-bottom { margin-top: 22px; }
 }
 
 @media (max-width: 639px) {
@@ -1818,8 +1855,9 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-footer-logo .sp-brand img { height: 50px; }
   .sp-footer-logo .sp-brand span { font-size: 18px; }
   .sp-footer-grid { gap: 28px 16px; }
-  .sp-footer-contact-col { grid-column: span 2; }
-  .sp-footer-bottom { flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 6px; margin-top: 28px; }
+  .sp-footer-contact-col { justify-self: start; grid-column: span 2; }
+  .sp-footer-services-links { gap: 10px 20px; }
+  .sp-footer-bottom { flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 6px; margin-top: 22px; }
   .sp-form { padding: 20px; }
 }
 
