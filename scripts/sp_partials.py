@@ -488,7 +488,7 @@ def footer():
     wa = whatsapp_href()
     return f"""
 {manifesto_band()}
-<!-- ================= STUDIO INFO + CENTER LOGO + 2-COL NAV + UPPERCASE WORDMARK FOOTER ================= -->
+<!-- ================= FOOTER 15 WITH INLINE WOLF MARK + WORDMARK LOCKUP ================= -->
 <footer id="book" class="sp-footer">
   <div class="sp-wrap">
     <div class="sp-footer-top">
@@ -505,12 +505,6 @@ def footer():
         </div>
 
         <div class="sp-socials">{SOCIALS_HTML}</div>
-      </div>
-
-      <div class="sp-footer-brand-center">
-        <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
-          {LOGO_HTML}
-        </a>
       </div>
 
       <div class="sp-footer-cols">
@@ -534,7 +528,10 @@ def footer():
       </div>
     </div>
 
-    <div class="sp-footer-wordmark" aria-hidden="true">SOCIAL PARADOX</div>
+    <a href="index.html" class="sp-footer-wordmark-row" aria-label="Social Paradox home">
+      <img src="assets/media/wolf-mark-yellow.png" alt="" width="76" height="40">
+      <span class="sp-footer-wordmark">SOCIAL PARADOX</span>
+    </a>
 
     <div class="sp-footer-bottom">
       <span>\u00a9 2026 Social Paradox. All rights reserved.</span>
