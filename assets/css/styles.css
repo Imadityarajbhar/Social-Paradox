@@ -1252,19 +1252,16 @@ body.menu-open .sp-mobile-menu { display: flex; }
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
-  justify-content: center;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid var(--sp-border-light);
-  background: #F4EFE4;
+  background: var(--sp-white);
 }
 .sp-ui-site-viewport {
   width: 100%;
-  max-width: 245px;
   height: 100%;
   overflow: hidden;
   background: var(--sp-white);
-  box-shadow: 0 6px 20px rgba(26, 22, 19, 0.08);
 }
 .sp-ui-site-viewport img {
   width: 100%;
