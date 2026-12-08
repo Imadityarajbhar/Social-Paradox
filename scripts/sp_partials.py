@@ -75,17 +75,33 @@ LOGO_HTML = """<span class="sp-brand">
   <span>Social Paradox</span>
 </span>"""
 
-CLIENT_ITEMS = [
-    "SUKOON BIRYANI",
-    "THE MANGO TREE",
-    "CCADD CENTRE",
-    "HOTEL RAJWADA",
-    "SANTKRUPA FOODS",
-    "ACCIOJOB",
-    "HOSPITALITY",
-    "EDUCATION",
-    "MANUFACTURING",
+CLIENT_LOGOS = [
+    ("logo-09.png", "Sukoon Biryani"),
+    ("logo-24.png", "The Mango Tree"),
+    ("logo-10.png", "CADD Centre Chandrapur"),
+    ("logo-16.png", "Hotel Rajwada"),
+    ("logo-13.png", "Santkrupa Foods"),
+    ("logo-06.png", "Gravity Cafe"),
+    ("logo-07.png", "Kendre Classes"),
+    ("logo-08.png", "Yuva Warriors"),
+    ("logo-11.png", "Holiday Tickets"),
+    ("logo-14.png", "Foodicted"),
+    ("logo-15.png", "Kancha's Cafeteria"),
+    ("logo-17.png", "BRTC"),
+    ("logo-20.png", "Moccino Cafe"),
+    ("logo-21.png", "Radiant Coaching Classes"),
+    ("logo-22.png", "DGCT Academy"),
+    ("logo-23.png", "Mogra Memoirs Flower Shop"),
+    ("logo-25.png", "Thrivedu Career Solutions"),
+    ("logo-26.png", "Hero Amit Motors"),
+    ("logo-04.png", "Partner Brand"),
+    ("logo-05.png", "Deepak News"),
+    ("logo-12.png", "Cultural Brand"),
+    ("logo-18.png", "Public Campaign Partner"),
+    ("logo-19.png", "Leadership Campaign Partner"),
 ]
+
+CLIENT_ITEMS = CLIENT_LOGOS
 
 REEL_GALLERY = [
     ("showreel", "Agency Showreel", "Showreel \u00b7 Multi-Brand",
@@ -217,19 +233,26 @@ def header(active=""):
 """
 
 
-def marquee(label="HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING", items=None):
-    items = CLIENT_ITEMS if items is None else items
-    boxes = "".join(f'<div class="sp-marquee-chip">{item}</div>' for item in items)
+def marquee(label="TRUSTED BY 30+ BRANDS \u00b7 HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING", items=None):
+    items = CLIENT_LOGOS if items is None else items
+    boxes = "".join(
+        f'<div class="sp-marquee-item">'
+        f'<div class="sp-marquee-logo"><img src="assets/media/logos/{fname}" alt="{alt}" width="76" height="76"></div>'
+        f'</div>'
+        for fname, alt in items
+    )
     return f"""
 <!-- ================= CLIENT LOGO MARQUEE ================= -->
-<section aria-label="Clients and Sectors" class="sp-marquee-sec">
-  <div class="sp-marquee-lbl">
-    <span class="t-mono-sm c-muted">{label}</span>
-  </div>
-  <div class="sp-marquee-wrap">
-    <div class="sp-marquee-track">
-      <div class="sp-marquee-grp">{boxes}</div>
-      <div class="sp-marquee-grp" aria-hidden="true">{boxes}</div>
+<section aria-label="Clients and Brands" class="sp-marquee-sec">
+  <div class="sp-wrap sp-marquee-inner">
+    <div class="sp-marquee-lbl">
+      <span class="t-mono-sm c-muted">{label}</span>
+    </div>
+    <div class="sp-marquee-wrap">
+      <div class="sp-marquee-track">
+        <div class="sp-marquee-grp">{boxes}</div>
+        <div class="sp-marquee-grp" aria-hidden="true">{boxes}</div>
+      </div>
     </div>
   </div>
 </section>

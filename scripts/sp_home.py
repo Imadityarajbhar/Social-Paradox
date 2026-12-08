@@ -50,18 +50,30 @@ def render(partials):
       </div>
     </div>
 
-    <div class="sp-hero-reels">
-      <div class="sp-hcard sp-hcard-1">
-        <img src="assets/media/sukoon-biryani.jpg" alt="Hospitality 9:16 reel for Sukoon Biryani">
-        <span class="sp-hcard-tag">HOSPITALITY</span>
+    <div class="sp-hero-reels" data-hero-reels>
+      <div class="sp-hcard sp-hcard-1" data-depth="0.45">
+        <div class="sp-hcard-inner">
+          <video muted loop playsinline preload="metadata" poster="assets/media/sukoon-biryani.jpg" aria-label="Hospitality 9:16 reel for Sukoon Biryani">
+            <source src="assets/media/sukoon-biryani.mp4" type="video/mp4">
+          </video>
+          <span class="sp-hcard-tag">HOSPITALITY</span>
+        </div>
       </div>
-      <div class="sp-hcard sp-hcard-2">
-        <img src="assets/media/acciojob-campus.jpg" alt="Education 9:16 reel for AccioJob">
-        <span class="sp-hcard-tag">EDUCATION</span>
+      <div class="sp-hcard sp-hcard-2" data-depth="0.85">
+        <div class="sp-hcard-inner">
+          <video muted loop playsinline preload="metadata" poster="assets/media/acciojob-campus.jpg" aria-label="Education 9:16 reel for AccioJob">
+            <source src="assets/media/acciojob-campus.mp4" type="video/mp4">
+          </video>
+          <span class="sp-hcard-tag">EDUCATION</span>
+        </div>
       </div>
-      <div class="sp-hcard sp-hcard-3">
-        <img src="assets/media/fashion-editorial.jpg" alt="Brand film 9:16 shoot">
-        <span class="sp-hcard-tag">B2B</span>
+      <div class="sp-hcard sp-hcard-3" data-depth="0.55">
+        <div class="sp-hcard-inner">
+          <video muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Brand film 9:16 shoot">
+            <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
+          </video>
+          <span class="sp-hcard-tag">B2B</span>
+        </div>
       </div>
     </div>
   </div>

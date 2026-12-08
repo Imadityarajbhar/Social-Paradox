@@ -118,6 +118,77 @@
     vid.addEventListener("ended", syncIcon);
   });
 
+  /* ---------- Hero Reels: Option B (Cursor Depth Parallax) + Option C (Muted Loop Sequence) ---------- */
+  const heroSection = document.getElementById("hero");
+  const heroReels = document.querySelector("[data-hero-reels]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (heroReels && !reducedMotion) {
+    const cards = Array.from(heroReels.querySelectorAll(".sp-hcard"));
+    let activeIdx = 0;
+    let hoveredCard = null;
+
+    const activateCard = (idx) => {
+      cards.forEach((card, i) => {
+        const vid = card.querySelector("video");
+        const on = i === idx;
+        card.classList.toggle("is-live", on);
+        if (!vid) return;
+        if (on) {
+          vid.muted = true;
+          const p = vid.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } else if (!vid.paused) {
+          vid.pause();
+        }
+      });
+    };
+
+    activateCard(0);
+    let seqTimer = window.setInterval(() => {
+      if (hoveredCard !== null) return;
+      activeIdx = (activeIdx + 1) % cards.length;
+      activateCard(activeIdx);
+    }, 4500);
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("pointerenter", () => {
+        hoveredCard = idx;
+        activateCard(idx);
+      });
+      card.addEventListener("pointerleave", () => {
+        if (hoveredCard === idx) hoveredCard = null;
+      });
+    });
+
+    if (heroSection && finePointer) {
+      let raf = 0;
+      heroSection.addEventListener("pointermove", (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = heroSection.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+          const dy = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+          cards.forEach((card) => {
+            const d = parseFloat(card.dataset.depth || "0.6") * 10;
+            card.style.setProperty("--px", `${(dx * d).toFixed(1)}px`);
+            card.style.setProperty("--py", `${(dy * d * 0.7).toFixed(1)}px`);
+          });
+        });
+      }, { passive: true });
+
+      heroSection.addEventListener("pointerleave", () => {
+        cards.forEach((card) => {
+          card.style.setProperty("--px", "0px");
+          card.style.setProperty("--py", "0px");
+        });
+      });
+    }
+    window.addEventListener("pagehide", () => clearInterval(seqTimer));
+  }
+
   /* ---------- Contact form validation & mailto fallback ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
