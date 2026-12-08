@@ -69,10 +69,10 @@ def render(partials):
       </div>
       <div class="sp-hcard sp-hcard-3" data-depth="0.55">
         <div class="sp-hcard-inner">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Brand film 9:16 shoot">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Fashion content 9:16 reel">
             <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
           </video>
-          <span class="sp-hcard-tag">B2B</span>
+          <span class="sp-hcard-tag">FASHION</span>
         </div>
       </div>
     </div>
