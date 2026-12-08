@@ -870,154 +870,116 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-pillar-card.blue-edge .sp-pillar-media { border-color: var(--sp-blue); }
 .sp-pillar-media img, .sp-pillar-media video { width: 100%; height: 100%; object-fit: cover; }
 
-/* Content-First Asymmetric 1 + 2 Services Bento (#system) */
-.sp-sys-bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+/* Clean Core Foundation + 2 Supporting Pillars Architecture (#system) */
+.sp-sys-stack {
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-  align-items: stretch;
 }
-.sp-sys-core {
-  grid-column: span 5;
+.sp-sys-lead {
   background: var(--sp-white);
   border: 1.5px solid var(--sp-charcoal);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+.sp-sys-lead-media .sp-reel-screen {
+  width: 100%;
+  border: 2px solid var(--sp-charcoal);
+}
+.sp-sys-lead-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 42rem;
+}
+.sp-sys-lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding-top: 4px;
+}
+.sp-sys-bridge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sp-sys-bridge .line {
+  flex: 1;
+  height: 1px;
+  background: var(--sp-border-light);
+}
+.sp-sys-pillar {
   border-radius: var(--radius-lg);
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
-  transition: transform 180ms var(--ease-state), box-shadow 180ms var(--ease-state);
-}
-.sp-sys-core.is-hi { box-shadow: 0 16px 36px rgba(26, 22, 19, 0.12); transform: translateY(-2px); }
-.sp-sys-core-top { display: flex; flex-direction: column; gap: 8px; }
-.sp-sys-badge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.sp-sys-core-media { display: flex; justify-content: center; }
-.sp-sys-core-media .sp-reel-screen {
-  width: 13.5rem;
-  border: 2px solid var(--sp-charcoal);
-}
-.sp-sys-core-foot { display: flex; justify-content: flex-start; }
-
-.sp-sys-pillars {
-  grid-column: span 7;
-  display: flex;
-  flex-direction: column;
   gap: 20px;
 }
-.sp-sys-sub {
-  flex: 1;
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  display: grid;
-  grid-template-columns: 204px minmax(0, 1fr);
-  gap: 22px;
-  align-items: center;
-  transition: transform 180ms var(--ease-state), box-shadow 180ms var(--ease-state);
-}
-.sp-sys-sub.dark {
+.sp-sys-pillar.dark {
   background: var(--sp-charcoal);
   border: 2px solid var(--sp-yellow);
   color: var(--sp-white);
 }
-.sp-sys-sub.web {
+.sp-sys-pillar.web {
   background: var(--sp-white);
   border: 1.5px solid var(--sp-blue);
   color: var(--sp-charcoal);
 }
-.sp-sys-sub.is-hi { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(26, 22, 19, 0.14); }
-.sp-sys-sub.dark.is-hi { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
-.sp-sys-sub-media {
-  width: 204px;
-  height: 274px;
+.sp-sys-mockup-wide {
+  width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1.5px solid var(--sp-yellow);
+  border: 1px solid rgba(255, 220, 100, 0.35);
   background: var(--sp-charcoal-elevated);
 }
-.sp-sys-sub-media .sp-ui-mock { padding: 10px 8px; gap: 4px; }
-.sp-sys-sub-media .sp-ui-ad-hd { padding: 4px 7px; }
-.sp-sys-sub-media .sp-ui-ad-stage { padding: 7px 7px; gap: 3px; }
-.sp-sys-sub-media .sp-ui-ad-cta { padding: 4px 6px; font-size: 8.5px; }
-.sp-sys-sub-media .sp-ui-row { padding: 3px 6px; font-size: 9px; }
-.sp-sys-sub-media .sp-ui-web-hero { padding: 8px 7px; gap: 5px; }
-.sp-sys-sub-media .sp-ui-web-hero strong { font-size: 12px; }
-.sp-sys-sub-media .sp-ui-blk { padding: 5px 7px; }
-.sp-sys-sub-media .sp-ui-foot { padding-top: 4px; }
-.sp-sys-sub-media.web {
-  border-color: var(--sp-blue);
-  background: var(--sp-white);
+.sp-sys-mockup-wide.web {
+  border-color: rgba(44, 123, 200, 0.35);
+  background: var(--sp-ivory);
 }
-.sp-sys-sub-body {
+/* Adapt Paid Media & Website UI mockups cleanly to wide landscape cards */
+.sp-sys-mockup-wide .sp-ui-mock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  padding: 14px;
+  height: auto;
+  align-items: stretch;
+}
+.sp-sys-mockup-wide .sp-ui-top,
+.sp-sys-mockup-wide .sp-ui-browser {
+  grid-column: 1 / -1;
+}
+.sp-sys-mockup-wide .sp-ui-foot {
+  grid-column: 1 / -1;
+}
+.sp-sys-mockup-wide .sp-ui-rows,
+.sp-sys-mockup-wide .sp-ui-web-blocks {
+  justify-content: space-between;
+}
+.sp-sys-pillar-copy {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  flex: 1;
 }
-.sp-sys-sub.dark .sp-link-ul {
+.sp-sys-pillar-copy .sp-link-ul { margin-top: auto; }
+.sp-sys-pillar.dark .sp-link-ul {
   background: rgba(255, 220, 100, 0.12);
   border-color: var(--sp-yellow);
   color: var(--sp-yellow);
 }
-.sp-sys-sub.dark .sp-link-ul:hover {
+.sp-sys-pillar.dark .sp-link-ul:hover {
   background: var(--sp-yellow);
   color: var(--sp-charcoal);
 }
-.sp-sys-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.sp-sys-tags span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 9px;
-  border-radius: var(--radius-full);
-  background: var(--sp-ivory);
-  border: 1px solid var(--sp-border-light);
-  color: var(--sp-charcoal);
-}
-.sp-sys-tags.dark span {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--sp-border-dark);
-  color: var(--sp-white);
-}
-
-.sp-sys-flow {
-  background: var(--sp-white);
-  border: 1px solid var(--sp-border-light);
-  border-radius: var(--radius-md);
-  padding: 16px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.sp-flow-step {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: default;
-  flex: 1;
-}
-.sp-flow-step .n {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-full);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  flex: 0 0 auto;
-  color: var(--sp-charcoal);
-}
-.sp-flow-step .n.yellow { background: var(--sp-yellow); }
-.sp-flow-step .n.blue { background: var(--sp-soft-blue); }
-.sp-flow-step .n.green { background: var(--sp-green); }
-.sp-flow-step strong { display: block; font-size: 14px; font-weight: 700; color: var(--sp-charcoal); line-height: 1.2; }
-.sp-flow-step span:not(.n) { display: block; font-size: 12.5px; color: var(--sp-muted-light); line-height: 1.3; }
-.sp-flow-sep { color: var(--sp-muted-light); font-weight: 700; font-size: 18px; flex: 0 0 auto; }
 
 /* Service UI Mockups inside 9:16 frames (Paid Media & Website) */
 .sp-ui-mock {
@@ -1562,12 +1524,10 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-manifesto-copy, .sp-manifesto-mark,
   .sp-case-split-media, .sp-case-split-body,
   .sp-case-tabs, .sp-case-stage,
-  .sp-case-panel-media, .sp-case-panel-body,
-  .sp-sys-core, .sp-sys-pillars {
+  .sp-case-panel-media, .sp-case-panel-body {
     grid-column: span 12;
   }
-  .sp-sys-flow { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .sp-flow-sep { display: none; }
+  .sp-sys-lead { grid-template-columns: 165px minmax(0, 1fr); gap: 24px; padding: 24px; }
   .sp-hero-reels { margin-left: 0; max-width: none; gap: 10px; }
   .sp-hcard-1 .sp-hcard-inner, .sp-hcard-2 .sp-hcard-inner, .sp-hcard-3 .sp-hcard-inner { transform: none; }
   .sp-manifesto-mark { justify-content: flex-start; }
@@ -1622,9 +1582,10 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-case-tab { padding: 16px 14px; }
   .sp-case-panel { padding: 18px; gap: 18px; }
   .sp-case-panel-media .sp-reel-screen { max-width: 196px; }
-  .sp-sys-sub { grid-template-columns: 1fr; padding: 18px; }
-  .sp-sys-sub-media { margin-inline: auto; }
-  .sp-sys-core { padding: 18px; }
+  .sp-sys-lead { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
+  .sp-sys-lead-media .sp-reel-screen { max-width: 190px; margin-inline: auto; }
+  .sp-sys-pillar { padding: 18px; }
+  .sp-sys-mockup-wide .sp-ui-mock { grid-template-columns: 1fr; padding: 12px; }
   .sp-form { padding: 20px; }
 }
 
