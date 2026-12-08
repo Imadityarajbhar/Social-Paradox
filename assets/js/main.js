@@ -405,6 +405,50 @@
     window.addEventListener("pagehide", () => clearInterval(seqTimer));
   }
 
+  /* ---------- Multi-Website Browser Switcher (Storefront / AIM's / Agency UI) ---------- */
+  document.querySelectorAll("[data-site-switcher]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll("[data-site-tab]"));
+    const img = root.querySelector("[data-site-img]");
+    if (!tabs.length || !img) return;
+    let activeIdx = 0;
+    let paused = false;
+
+    const activateSite = (idx) => {
+      activeIdx = idx;
+      const tab = tabs[idx];
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const nextSrc = tab.getAttribute("data-site-src");
+      const nextAlt = tab.getAttribute("data-site-alt") || "";
+      if (nextSrc && img.getAttribute("src") !== nextSrc) {
+        img.src = nextSrc;
+        img.alt = nextAlt;
+      }
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", (e) => {
+        e.stopPropagation();
+        paused = true;
+        activateSite(idx);
+      });
+    });
+
+    root.addEventListener("pointerenter", () => { paused = true; });
+    root.addEventListener("pointerleave", () => { paused = false; });
+
+    if (!reducedMotion) {
+      const rot = window.setInterval(() => {
+        if (paused) return;
+        activateSite((activeIdx + 1) % tabs.length);
+      }, 6500);
+      window.addEventListener("pagehide", () => clearInterval(rot));
+    }
+  });
+
   /* ---------- Case Studies Switcher (Minimal Bento + Editorial List) ---------- */
   document.querySelectorAll("[data-cases-switcher]").forEach((root) => {
     const tabs = Array.from(root.querySelectorAll("[data-case-tab]"));

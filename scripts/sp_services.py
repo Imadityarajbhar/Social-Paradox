@@ -6,7 +6,7 @@ Pages:
 - content-production.html  (9:16 Content Marketing & Production)
 - website-development.html (Conversion Websites & Landing Funnels)
 """
-from sp_partials import ARROW_SVG, CHAT_SVG, whatsapp_href, marquee, reels_carousel, service_mockup_html
+from sp_partials import ARROW_SVG, CHAT_SVG, whatsapp_href, marquee, reels_carousel, service_mockup_html, websites_showcase_section
 
 SHARED = dict()
 
@@ -409,4 +409,4 @@ def website_dev_body():
         ("Do you share live site examples?", "Yes. Ask on the discovery call and we will walk through live sites built for similar businesses."),
         ("How is pricing handled?", "Every build is quoted as a fixed upfront written scope after we align on page count and requirements."),
     ])
-    return hero + marquee("BUILD \u00b7 MOBILE-FIRST CONVERSION PAGES") + pillar + steps + faq + _other_services("web")
+    return hero + marquee("BUILD \u00b7 MOBILE-FIRST CONVERSION PAGES") + pillar + websites_showcase_section(theme_cls="sp-sec-ivory", uid="website-work", cta_href="work.html#websites") + steps + faq + _other_services("web")

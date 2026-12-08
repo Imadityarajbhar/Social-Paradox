@@ -130,6 +130,15 @@ REEL_GALLERY = [
      "On-campus CAD coaching and student storytelling reel filmed in Chandrapur."),
 ]
 
+WEBSITE_PORTFOLIO = [
+    ("website-showcase.png", "Boutique Jewellery Storefront", "E-COMMERCE \u00b7 STOREFRONT",
+     "Editorial product storefront with category circles, founder story section, gift concierge CTA and responsive catalogue."),
+    ("website-showcase-aims.png", "AIM's Academy (Training Institute)", "EDUCATION \u00b7 TRAINING SITE",
+     "Skill & career coaching platform showcasing 8 modular programs, institute partners, testimonials and enquiry capture."),
+    ("website-showcase-trading.png", "Growth & Local SEO Agency Funnel", "B2B FUNNEL \u00b7 DARK UI",
+     "High-contrast audit funnel presenting search growth metrics, service architecture, client proof and lead form."),
+]
+
 FEED_REELS = [
     ("hotel-rajwada", "Hotel Rajwada", "9:16 REEL", "Hospitality 9:16 reel for Hotel Rajwada"),
     ("acciojob-campus", "AccioJob", "9:16 REEL", "Education 9:16 reel for AccioJob"),
@@ -304,27 +313,55 @@ def manifesto_band():
 
 def cta_box(kicker="START A PROJECT", headline="LET'S SCALE YOUR BRAND.",
             primary_label="Book a Discovery Call", primary_href="contact.html", uid=None):
-    wa = whatsapp_href()
-    return f"""
-<!-- ================= FINAL CTA ================= -->
-<section id="book" class="sp-footer">
-  <div class="sp-wrap">
-    <div class="sp-footer-cta">
-      <div class="sp-sec-head-col" style="max-width:42rem; gap:8px;">
-        <span class="t-mono-sm c-yellow">{kicker}</span>
-        <h2 class="t-display-xl" style="color:var(--sp-white)">{headline}</h2>
-      </div>
-      <div class="sp-footer-ctas">
-        <a class="sp-btn sp-btn-blue" href="{primary_href}">
-          <span>{primary_label}</span>
-          {ARROW_SVG}
-        </a>
-        <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
-          {CHAT_SVG}
-          <span>WhatsApp Enquiry</span>
-        </a>
-      </div>
+    return ""
+
+
+def website_browser_frame(img_file, alt, title, dark=False):
+    theme = " dark" if dark else ""
+    return f"""<div class="sp-ui-mock sp-ui-web sp-ui-site{theme}" aria-label="{title}">
+  <div class="sp-ui-browser{theme}">
+    <span class="sp-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sp-ui-url"><span class="lock" aria-hidden="true"></span>{title}</span>
+  </div>
+  <div class="sp-ui-site-stage">
+    <div class="sp-ui-site-viewport">
+      <img src="assets/media/{img_file}" alt="{alt}">
     </div>
+  </div>
+</div>"""
+
+
+def websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href="contact.html"):
+    is_dark = theme_cls == "sp-sec-dark"
+    kicker_cls = "c-yellow" if is_dark else "c-muted"
+    head_color = "var(--sp-white)" if is_dark else "var(--sp-charcoal)"
+    cards = "".join(
+        f"""
+      <article class="sp-web-card{' dark' if is_dark else ''}">
+        <div class="sp-web-preview">
+          {website_browser_frame(fname, f"{title} full-page screenshot", title, dark=False)}
+        </div>
+        <div class="sp-web-body">
+          <span class="t-mono-sm {'c-soft-blue' if is_dark else 'c-muted'}">{tag}</span>
+          <h3 class="t-headline-md" style="color:{head_color}">{title}</h3>
+          <p class="t-body-sm {'c-muted-dark' if is_dark else 'c-muted'}">{desc}</p>
+        </div>
+      </article>"""
+        for fname, title, tag, desc in WEBSITE_PORTFOLIO
+    )
+    return f"""
+<section id="{uid}" class="{theme_cls} sp-py-lg">
+  <div class="sp-wrap sp-stack-xl">
+    <div class="sp-sec-head">
+      <div class="sp-sec-head-col">
+        <span class="t-mono-sm {kicker_cls}">CONVERSION WEBSITES \u00b7 CLIENT BUILDS</span>
+        <h2 class="t-display-lg" style="color:{head_color}">WEBSITES WE'VE DESIGNED &amp; BUILT.</h2>
+      </div>
+      <a class="sp-link-ul" href="{cta_href}">Start Your Website \u2192</a>
+    </div>
+    <div class="sp-grid-3">{cards}</div>
+  </div>
+</section>
 """
 
 
@@ -341,14 +378,18 @@ def service_mockup_html(kind):
   <div class="sp-ui-foot">CAMPAIGNS \u00b7 AD SETS \u00b7 BREAKDOWNS</div>
 </div>"""
     if kind == "website":
-        return """<div class="sp-ui-mock sp-ui-web sp-ui-site" aria-label="Full-page client website preview built by Social Paradox">
+        return """<div class="sp-ui-mock sp-ui-web sp-ui-site" data-site-switcher aria-label="Full-page client website portfolio switcher">
   <div class="sp-ui-browser">
     <span class="sp-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="sp-ui-url"><span class="lock" aria-hidden="true"></span>Client Website Showcase</span>
+    <div class="sp-site-tabs" role="tablist" aria-label="Client website previews">
+      <button type="button" class="sp-site-tab is-active" role="tab" aria-selected="true" data-site-tab="0" data-site-src="assets/media/website-showcase.png" data-site-alt="Boutique jewellery e-commerce storefront designed by Social Paradox">Storefront</button>
+      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="1" data-site-src="assets/media/website-showcase-aims.png" data-site-alt="AIM's Training Academy website designed by Social Paradox">AIM's</button>
+      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="2" data-site-src="assets/media/website-showcase-trading.png" data-site-alt="Growth &amp; Trading marketing website designed by Social Paradox">Agency UI</button>
+    </div>
   </div>
   <div class="sp-ui-site-stage">
     <div class="sp-ui-site-viewport">
-      <img src="assets/media/website-showcase.png" alt="Full-page jewellery e-commerce website designed by Social Paradox" width="1120" height="4176">
+      <img src="assets/media/website-showcase.png" alt="Boutique jewellery e-commerce storefront designed by Social Paradox" width="1120" height="4176" data-site-img>
     </div>
   </div>
 </div>"""
@@ -413,30 +454,58 @@ def reel_card(slug, title, category, caption, delay=0):
 
 
 def footer():
+    wa = whatsapp_href()
     return f"""
 {manifesto_band()}
-{cta_box()}
-    <div class="sp-footer-mid">
-      <nav aria-label="Footer Navigation" class="sp-footer-links">
-        <a href="services.html">Services</a>
-        <a href="content-production.html">Content Marketing</a>
-        <a href="paid-advertising.html">Paid Media</a>
-        <a href="website-development.html">Websites</a>
-        <a href="work.html">Case Studies</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <div class="sp-socials">{SOCIALS_HTML}</div>
-    </div>
+<!-- ================= CLEAN 3-COLUMN ARCHITECTURAL FOOTER ================= -->
+<footer id="book" class="sp-footer">
+  <div class="sp-wrap">
+    <div class="sp-footer-grid">
+      <div class="sp-footer-cta-col">
+        <span class="t-mono-sm c-yellow">START A PROJECT</span>
+        <h2 class="t-display-lg" style="color:var(--sp-white)">LET'S SCALE YOUR BRAND.</h2>
+        <div class="sp-footer-ctas">
+          <a class="sp-btn sp-btn-blue" href="contact.html">
+            <span>Book a Discovery Call</span>
+            {ARROW_SVG}
+          </a>
+          <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
+            {CHAT_SVG}
+            <span>WhatsApp Enquiry</span>
+          </a>
+        </div>
+      </div>
 
-    <div class="sp-footer-bar">
-      <a href="index.html" aria-label="Social Paradox home">
-        {LOGO_HTML}
-      </a>
-      <span class="t-mono-sm c-muted-dark">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING \u00b7 {EMAIL}</span>
+      <nav aria-label="Footer Navigation" class="sp-footer-nav-col">
+        <div class="sp-footer-nav-grp">
+          <span class="t-mono-sm c-yellow">SERVICES</span>
+          <a href="services.html">All Services</a>
+          <a href="content-production.html">Content Marketing</a>
+          <a href="paid-advertising.html">Paid Media</a>
+          <a href="website-development.html">Websites</a>
+        </div>
+        <div class="sp-footer-nav-grp">
+          <span class="t-mono-sm c-yellow">AGENCY</span>
+          <a href="index.html">Home</a>
+          <a href="work.html">Case Studies</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+
+      <div class="sp-footer-brand-col">
+        <a href="index.html" aria-label="Social Paradox home">
+          {LOGO_HTML}
+        </a>
+        <div class="sp-footer-meta">
+          <span class="t-mono-sm c-muted-dark">{EMAIL}</span>
+          <span class="t-mono-sm c-muted-dark">NAGPUR \u00b7 CHANDRAPUR \u00b7 VIDARBHA</span>
+        </div>
+        <div class="sp-socials">{SOCIALS_HTML}</div>
+      </div>
     </div>
   </div>
-</section>
+</footer>
 
 <script src="assets/js/main.js"></script>
 </body>

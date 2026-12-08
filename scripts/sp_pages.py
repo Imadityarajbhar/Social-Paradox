@@ -6,7 +6,7 @@ Verified real client projects & contact channels only.
 from sp_partials import (
     ARROW_SVG, CHAT_SVG, EMAIL, ADDRESS, ADDRESS_SHORT, MAPS_URL,
     INSTAGRAM, INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, whatsapp_href,
-    REEL_GALLERY, reel_player, reel_card,
+    REEL_GALLERY, reel_player, reel_card, websites_showcase_section,
 )
 
 SHARED = dict()
@@ -110,6 +110,8 @@ def work_body():
     <div class="sp-grid-3">{reels_grid_html}</div>
   </div>
 </section>
+
+{websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href="website-development.html")}
 
 <!-- 04 — CLIENT PROOF & CASE REEL (CADD CENTRE CHANDRAPUR) -->
 <section id="cadd-centre" class="sp-sec-ivory sp-py-lg">
