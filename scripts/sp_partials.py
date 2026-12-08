@@ -233,11 +233,11 @@ def header(active=""):
 """
 
 
-def marquee(label="TRUSTED BY 30+ BRANDS \u00b7 HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING", items=None):
+def marquee(label="Brands we've worked with", items=None):
     items = CLIENT_LOGOS if items is None else items
     boxes = "".join(
         f'<div class="sp-marquee-item">'
-        f'<div class="sp-marquee-logo"><img src="assets/media/logos/{fname}" alt="{alt}" width="76" height="76"></div>'
+        f'<div class="sp-marquee-logo"><img src="assets/media/logos/{fname}" alt="{alt}" width="64" height="64"></div>'
         f'</div>'
         for fname, alt in items
     )
@@ -246,7 +246,7 @@ def marquee(label="TRUSTED BY 30+ BRANDS \u00b7 HOSPITALITY \u00b7 EDUCATION \u0
 <section aria-label="Clients and Brands" class="sp-marquee-sec">
   <div class="sp-wrap sp-marquee-inner">
     <div class="sp-marquee-lbl">
-      <span class="t-mono-sm c-muted">{label}</span>
+      <span class="sp-marquee-title">{label}</span>
     </div>
     <div class="sp-marquee-wrap">
       <div class="sp-marquee-track">

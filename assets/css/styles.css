@@ -551,18 +551,19 @@ body.menu-open .sp-mobile-menu { display: flex; }
   text-transform: uppercase;
 }
 
-/* ---------- 02 Client Marquee (Hero-Aligned Width + Smooth Fade + 100% Circles) ---------- */
+/* ---------- 02 Client Marquee (Centered Inset Width + Generous Height + Smooth Fade) ---------- */
 .sp-marquee-sec {
   background: var(--sp-white);
   color: var(--sp-charcoal);
-  padding-block: 22px 18px;
+  padding-block: clamp(34px, 4vw, 46px);
   border-bottom: 1px solid var(--sp-border-light);
   overflow: hidden;
 }
 .sp-marquee-inner {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 24px);
 }
 .sp-marquee-lbl {
   display: flex;
@@ -570,13 +571,22 @@ body.menu-open .sp-mobile-menu { display: flex; }
   justify-content: center;
   text-align: center;
 }
+.sp-marquee-title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--sp-muted-light);
+}
 .sp-marquee-wrap {
   position: relative;
   overflow: hidden;
   width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
   padding-block: 10px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
 }
 .sp-marquee-wrap::before,
 .sp-marquee-wrap::after {
@@ -584,7 +594,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
   position: absolute;
   top: 0;
   bottom: 0;
-  width: clamp(40px, 7vw, 96px);
+  width: clamp(56px, 9vw, 120px);
   z-index: 2;
   pointer-events: none;
 }
@@ -594,7 +604,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
   display: flex;
   align-items: center;
   width: max-content;
-  animation: sp-marquee 42s linear infinite;
+  animation: sp-marquee 44s linear infinite;
 }
 .sp-marquee-wrap:hover .sp-marquee-track { animation-play-state: paused; }
 @keyframes sp-marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
@@ -602,8 +612,8 @@ body.menu-open .sp-mobile-menu { display: flex; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 2.4vw, 28px);
-  padding-right: clamp(18px, 2.4vw, 28px);
+  gap: clamp(24px, 2.8vw, 38px);
+  padding-right: clamp(24px, 2.8vw, 38px);
 }
 .sp-marquee-item {
   display: flex;
@@ -612,11 +622,11 @@ body.menu-open .sp-mobile-menu { display: flex; }
   flex: 0 0 auto;
 }
 .sp-marquee-logo {
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
   border-radius: 100%;
   overflow: hidden;
-  border: 1.5px solid var(--sp-border-light);
+  border: 1px solid rgba(26, 22, 19, 0.09);
   background: var(--sp-white);
   display: flex;
   align-items: center;
@@ -624,7 +634,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
   flex: 0 0 auto;
   transition: transform 200ms var(--ease-state), border-color 200ms var(--ease-state);
 }
-.sp-marquee-logo:hover { transform: scale(1.06); border-color: var(--sp-charcoal); }
+.sp-marquee-logo:hover { transform: scale(1.08); border-color: var(--sp-charcoal); }
 .sp-marquee-logo img {
   width: 100%;
   height: 100%;
@@ -1000,7 +1010,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-hdr-right .sp-btn { padding: 9px 14px; font-size: 13px; line-height: 18px; }
   .sp-hero-ctas { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .sp-hero-ctas .sp-btn { width: 100%; padding: 11px 8px; font-size: 12.5px; gap: 5px; }
-  .sp-marquee-logo { width: 62px; height: 62px; }
+  .sp-marquee-logo { width: 54px; height: 54px; }
   .sp-form-two { grid-template-columns: 1fr; }
   .sp-ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .sp-ba-card { padding: 8px; gap: 8px; }

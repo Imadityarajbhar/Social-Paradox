@@ -5,7 +5,7 @@ from sp_partials import ARROW_SVG, CHAT_SVG, PLAY_SVG, whatsapp_href
 
 
 def render(partials):
-    marq = partials["marquee"]("HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING")
+    marq = partials["marquee"]("Brands we\u2019ve worked with")
     wa = whatsapp_href()
     return f"""
 <!-- 01 — MINIMAL VISUAL HERO (100VH) -->
