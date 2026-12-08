@@ -405,6 +405,15 @@
     window.addEventListener("pagehide", () => clearInterval(seqTimer));
   }
 
+  /* ---------- Growth Flow Strip Highlights Corresponding Pillar Card ---------- */
+  document.querySelectorAll("[data-flow-target]").forEach((step) => {
+    const key = step.getAttribute("data-flow-target");
+    const target = document.querySelector(`[data-pillar-card="${key}"]`);
+    if (!target) return;
+    step.addEventListener("pointerenter", () => target.classList.add("is-hi"));
+    step.addEventListener("pointerleave", () => target.classList.remove("is-hi"));
+  });
+
   /* ---------- Case Studies Switcher (Minimal Bento + Editorial List) ---------- */
   document.querySelectorAll("[data-cases-switcher]").forEach((root) => {
     const tabs = Array.from(root.querySelectorAll("[data-case-tab]"));

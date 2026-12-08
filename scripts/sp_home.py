@@ -154,52 +154,105 @@ def render(partials):
   </div>
 </section>
 
-<!-- 05 — ACQUISITION SYSTEM (3 SERVICES) -->
+<!-- 05 — ACQUISITION SYSTEM (CONTENT FOUNDATION + SUPPORTING PILLARS BENTO) -->
 <section id="system" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm" style="color:var(--sp-muted-light)">CORE SERVICES \u00b7 3 PILLARS</span>
+        <span class="t-mono-sm" style="color:var(--sp-muted-light)">CONTENT FIRST \u00b7 TWO SUPPORTING PILLARS</span>
         <h2 class="t-display-lg" style="color:var(--sp-charcoal)">THREE WAYS WE GROW BRANDS.</h2>
       </div>
       <a href="services.html" class="sp-link-ul">Explore Services \u2192</a>
     </div>
 
-    <div class="sp-grid-3">
-      <a href="content-production.html" class="sp-pillar-card">
-        <div class="sp-pillar-media">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Content Marketing 9:16 reel preview">
-            <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="t-mono-sm" style="color:var(--sp-muted-light)">01 / SERVICE</span>
+    <div class="sp-sys-bento" data-system-bento>
+      <!-- CORE ANCHOR: CONTENT MARKETING -->
+      <article class="sp-sys-core" data-pillar-card="content">
+        <div class="sp-sys-core-top">
+          <div class="sp-sys-badge-row">
+            <span class="sp-pill sp-pill-yellow">01 / CORE FOUNDATION</span>
+            <span class="t-mono-sm" style="color:var(--sp-muted-light)">STARTS HERE</span>
+          </div>
           <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Content Marketing</h3>
-          <p class="t-body-sm" style="color:var(--sp-muted-light)">9:16 reels &amp; hooks built for organic reach.</p>
+          <p class="t-body-sm" style="color:var(--sp-muted-light)">
+            Content is the voice of your brand. Real 9:16 reels build trust before a single ad rupee is spent \u2014 giving Paid Media and your Website something worth amplifying.
+          </p>
+          <div class="sp-sys-tags">
+            <span>Retention Hooks</span>
+            <span>On-Location Shoots</span>
+            <span>9:16 Edits</span>
+          </div>
         </div>
-      </a>
 
-      <a href="paid-advertising.html" class="sp-pillar-card featured">
-        <div class="sp-pillar-media">
-          {service_mockup_html("paid-media")}
+        <div class="sp-sys-core-media">
+          <div class="sp-reel-screen">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Content Marketing 9:16 reel preview">
+              <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
+            </video>
+            <span class="sp-pill sp-pill-dark">CONTENT FUEL</span>
+          </div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="t-mono-sm" style="color:var(--sp-yellow)">02 / SERVICE</span>
-          <h3 class="t-headline-md" style="color:var(--sp-white)">Paid Media</h3>
-          <p class="t-body-sm" style="color:var(--sp-muted-dark)">Meta &amp; Google ads scaling winning creatives.</p>
-        </div>
-      </a>
 
-      <a href="website-development.html" class="sp-pillar-card blue-edge">
-        <div class="sp-pillar-media">
-          {service_mockup_html("website")}
+        <div class="sp-sys-core-foot">
+          <a href="content-production.html" class="sp-link-ul">Explore Content Marketing \u2192</a>
         </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="t-mono-sm" style="color:var(--sp-muted-light)">03 / SERVICE</span>
-          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Website</h3>
-          <p class="t-body-sm" style="color:var(--sp-muted-light)">Fast conversion pages built for booked calls.</p>
-        </div>
-      </a>
+      </article>
+
+      <!-- TWO SUPPORTING PILLARS STACKED HORIZONTALLY -->
+      <div class="sp-sys-pillars">
+        <article class="sp-sys-sub dark" data-pillar-card="paid">
+          <div class="sp-sys-sub-media">
+            {service_mockup_html("paid-media")}
+          </div>
+          <div class="sp-sys-sub-body">
+            <span class="t-mono-sm" style="color:var(--sp-yellow)">02 / PILLAR FOR REACH</span>
+            <h3 class="t-headline-md" style="color:var(--sp-white)">Paid Media</h3>
+            <p class="t-body-sm" style="color:var(--sp-muted-dark)">
+              Amplifies your winning content into targeted Meta &amp; Google campaigns so ready buyers actually see it.
+            </p>
+            <div class="sp-sys-tags dark">
+              <span>Creative Testing</span>
+              <span>WhatsApp Lead Ads</span>
+            </div>
+            <a href="paid-advertising.html" class="sp-link-ul" style="align-self:flex-start;">Explore Paid Media \u2192</a>
+          </div>
+        </article>
+
+        <article class="sp-sys-sub web" data-pillar-card="web">
+          <div class="sp-sys-sub-media web">
+            {service_mockup_html("website")}
+          </div>
+          <div class="sp-sys-sub-body">
+            <span class="t-mono-sm" style="color:var(--sp-blue)">03 / PILLAR FOR CONVERSION</span>
+            <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Website</h3>
+            <p class="t-body-sm" style="color:var(--sp-muted-light)">
+              Turns attention from reels and ads into action with fast mobile pages wired straight to WhatsApp &amp; calls.
+            </p>
+            <div class="sp-sys-tags">
+              <span>Conversion Funnels</span>
+              <span>100% Ownership</span>
+            </div>
+            <a href="website-development.html" class="sp-link-ul" style="align-self:flex-start;">Explore Website \u2192</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="sp-sys-flow" aria-label="How Content, Paid Media and Website work together">
+      <div class="sp-flow-step" data-flow-target="content">
+        <span class="n yellow">01</span>
+        <div><strong>Content Builds Trust</strong><span>Stops the scroll organically</span></div>
+      </div>
+      <span class="sp-flow-sep" aria-hidden="true">\u2192</span>
+      <div class="sp-flow-step" data-flow-target="paid">
+        <span class="n blue">02</span>
+        <div><strong>Paid Media Scales It</strong><span>Puts winning reels in front of buyers</span></div>
+      </div>
+      <span class="sp-flow-sep" aria-hidden="true">\u2192</span>
+      <div class="sp-flow-step" data-flow-target="web">
+        <span class="n green">03</span>
+        <div><strong>Website Converts</strong><span>Captures enquiries &amp; booked calls</span></div>
+      </div>
     </div>
   </div>
 </section>
