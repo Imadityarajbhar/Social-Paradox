@@ -6,7 +6,7 @@ Pages:
 - content-production.html  (9:16 Content Marketing & Production)
 - website-development.html (Conversion Websites & Landing Funnels)
 """
-from sp_partials import ARROW_SVG, CHAT_SVG, whatsapp_href, marquee, reels_carousel
+from sp_partials import ARROW_SVG, CHAT_SVG, whatsapp_href, marquee, reels_carousel, service_mockup_html
 
 SHARED = dict()
 
@@ -52,7 +52,7 @@ def _service_hero(badge, title_html, sub, cta_label="Book a Discovery Call", cta
 """
 
 
-def _pillar_band(section_id, theme_cls, badge_cls, badge, heading, lead, rows, media_slug, media_tag, cta_text, dark=False, cta_href=None):
+def _pillar_band(section_id, theme_cls, badge_cls, badge, heading, lead, rows, media_slug, media_tag, cta_text, dark=False, cta_href=None, mockup_kind=None):
     wa = whatsapp_href()
     href = wa if cta_href is None else cta_href
     target_attrs = ' target="_blank" rel="noopener noreferrer"' if cta_href is None else ""
@@ -65,11 +65,14 @@ def _pillar_band(section_id, theme_cls, badge_cls, badge, heading, lead, rows, m
         f'<span class="t-body-sm" style="color:{val_color}">{v}</span></div>'
         for k, v in rows
     )
+    if mockup_kind:
+        inner_media = service_mockup_html(mockup_kind)
+    else:
+        inner_media = f'<img src="assets/media/{media_slug}.jpg" alt="{heading} 9:16 preview"><span class="sp-pill sp-pill-dark">{media_tag}</span>'
     media_block = f"""
     <div class="sp-svc-media">
       <div class="sp-reel-screen">
-        <img src="assets/media/{media_slug}.jpg" alt="{heading} 9:16 preview">
-        <span class="sp-pill sp-pill-dark">{media_tag}</span>
+        {inner_media}
       </div>
     </div>"""
     copy_block = f"""
@@ -142,21 +145,26 @@ def _faq_section(items, intro="Clear answers before we begin. Anything else? Ask
 
 def _other_services(current):
     all_s = [
-        ("content", "01 / PILLAR", "Content Marketing", "Hook-led 9:16 reels and shoots.", "content-production.html", "fashion-editorial"),
-        ("paid", "02 / PILLAR", "Paid Media", "Meta & Google funnels built for enquiries.", "paid-advertising.html", "showreel"),
-        ("web", "03 / PILLAR", "Website", "Fast mobile-first conversion pages.", "website-development.html", "hotel-rajwada"),
+        ("content", "01 / PILLAR", "Content Marketing", "Hook-led 9:16 reels and shoots.", "content-production.html", "fashion-editorial", None),
+        ("paid", "02 / PILLAR", "Paid Media", "Meta & Google funnels built for enquiries.", "paid-advertising.html", "showreel", "paid-media"),
+        ("web", "03 / PILLAR", "Website", "Fast mobile-first conversion pages.", "website-development.html", "hotel-rajwada", "website"),
     ]
+    def _media_for(key, title, img, mock):
+        if mock:
+            return service_mockup_html(mock)
+        return f'<img src="assets/media/{img}.jpg" alt="{title}">'
+
     cards = "".join(
         f"""
 <a class="sp-pillar-card{' featured' if key == 'paid' else ''}" href="{href}">
-  <div class="sp-pillar-media"><img src="assets/media/{img}.jpg" alt="{title}"></div>
+  <div class="sp-pillar-media">{_media_for(key, title, img, mock)}</div>
   <div class="sp-sec-head-col" style="gap:6px;">
     <span class="t-mono-sm {'c-yellow' if key == 'paid' else 'c-muted'}">{num}</span>
     <h3 class="t-headline-md" style="color:{'var(--sp-white)' if key == 'paid' else 'var(--sp-charcoal)'}">{title}</h3>
     <p class="t-body-sm {'c-muted-dark' if key == 'paid' else 'c-muted'}">{desc}</p>
   </div>
 </a>"""
-        for key, num, title, desc, href, img in all_s if key != current
+        for key, num, title, desc, href, img, mock in all_s if key != current
     )
     return f"""
 <section class="sp-sec-ivory sp-py-lg">
@@ -185,7 +193,7 @@ def services_overview_body():
         "Content marketing, paid media and conversion websites planned under one roof so attention turns directly into WhatsApp enquiries and booked calls.",
         cta_label="Book a Discovery Call",
     )
-    overview_cards = """
+    overview_cards = f"""
 <section id="all-services" class="sp-sec-white sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -199,7 +207,9 @@ def services_overview_body():
     <div class="sp-grid-3">
       <a href="#content-marketing" class="sp-pillar-card">
         <div class="sp-pillar-media">
-          <img src="assets/media/fashion-editorial.jpg" alt="Content Marketing">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Content Marketing 9:16 reel preview">
+            <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
+          </video>
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <span class="t-mono-sm c-muted">01 / SERVICE</span>
@@ -210,7 +220,7 @@ def services_overview_body():
 
       <a href="#paid-media" class="sp-pillar-card featured">
         <div class="sp-pillar-media">
-          <img src="assets/media/mango-tree.jpg" alt="Paid Media">
+          {service_mockup_html("paid-media")}
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <span class="t-mono-sm c-yellow">02 / SERVICE</span>
@@ -221,7 +231,7 @@ def services_overview_body():
 
       <a href="#website" class="sp-pillar-card blue-edge">
         <div class="sp-pillar-media">
-          <img src="assets/media/chandrapur-1am.jpg" alt="Website Development">
+          {service_mockup_html("website")}
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <span class="t-mono-sm c-muted">03 / SERVICE</span>
@@ -251,7 +261,7 @@ def services_overview_body():
             ("02 / GOOGLE ADS", "High-intent search capture for buyers actively searching your category."),
             ("03 / REPORTING", "Plain-language weekly creative audits and transparent management vs ad spend."),
         ],
-        "showreel", "META & GOOGLE", "Explore Paid Media", dark=True, cta_href="paid-advertising.html",
+        "showreel", "META & GOOGLE", "Explore Paid Media", dark=True, cta_href="paid-advertising.html", mockup_kind="paid-media",
     )
     web_band = _pillar_band(
         "website", "sp-sec-white", "sp-pill-green", "03 / WEBSITE", "WEBSITE DEVELOPMENT",
@@ -261,7 +271,7 @@ def services_overview_body():
             ("02 / MOBILE SPEED", "Fast responsive layouts designed for 9:16 mobile visitors first."),
             ("03 / OWNERSHIP", "Direct WhatsApp routing, forms, clean SEO and 100% domain & code ownership."),
         ],
-        "hotel-rajwada", "CONVERSION UI", "Explore Website Builds", dark=False, cta_href="website-development.html",
+        "hotel-rajwada", "CONVERSION UI", "Explore Website Builds", dark=False, cta_href="website-development.html", mockup_kind="website",
     )
     steps = _steps_section("HOW THEY CONNECT", "ONE ENGINE. ZERO SILOS.", [
         ("STEP 01", "Content Captures Attention", "Authentic 9:16 reels show your real work and stop local & buyer scroll."),
@@ -290,7 +300,7 @@ def paid_ads_body():
             ("02 / GOOGLE ADS", "High-intent search capture with clear attribution."),
             ("03 / OPTIMISE", "Weekly performance reviews reported in plain language."),
         ],
-        "showreel", "9:16 AD", "Discuss Paid Media", dark=True,
+        "showreel", "9:16 AD", "Discuss Paid Media", dark=True, mockup_kind="paid-media",
     )
     honest = _pillar_band(
         "standards", "sp-sec-white", "sp-pill-yellow", "HONEST REPORTING", "WHAT WE DON'T PROMISE",
@@ -386,7 +396,7 @@ def website_dev_body():
             ("02 / MOBILE-FIRST", "Designed around 9:16 social traffic, legible typography and fast load."),
             ("03 / CAPTURE", "Direct WhatsApp, email, call and form routing under your ownership."),
         ],
-        "hotel-rajwada", "FUNNEL UI", "Discuss Website", dark=False,
+        "hotel-rajwada", "FUNNEL UI", "Discuss Website", dark=False, mockup_kind="website",
     )
     steps = _steps_section("BUILD PROCESS", "SCOPED FIRST. BUILT CLEANLY.", [
         ("STEP 01", "Sitemap & Scope", "We define pages, conversion paths and exact written cost before writing code."),

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Home page body for Social Paradox — Exact Stitch Visual Acquisition Funnel."""
 
-from sp_partials import ARROW_SVG, CHAT_SVG, reels_carousel, whatsapp_href
+from sp_partials import ARROW_SVG, CHAT_SVG, reels_carousel, service_mockup_html, whatsapp_href
 
 
 def render(partials):
@@ -159,8 +159,8 @@ def render(partials):
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm" style="color:var(--sp-muted-light)">3 PILLARS \u00b7 1 ENGINE</span>
-        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">HOW WE ACQUIRE CLIENTS.</h2>
+        <span class="t-mono-sm" style="color:var(--sp-muted-light)">CORE SERVICES \u00b7 3 PILLARS</span>
+        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">THREE WAYS WE GROW BRANDS.</h2>
       </div>
       <a href="services.html" class="sp-link-ul">Explore Services \u2192</a>
     </div>
@@ -168,7 +168,9 @@ def render(partials):
     <div class="sp-grid-3">
       <a href="content-production.html" class="sp-pillar-card">
         <div class="sp-pillar-media">
-          <img src="assets/media/fashion-editorial.jpg" alt="Content Marketing">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Content Marketing 9:16 reel preview">
+            <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
+          </video>
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <span class="t-mono-sm" style="color:var(--sp-muted-light)">01 / SERVICE</span>
@@ -179,18 +181,18 @@ def render(partials):
 
       <a href="paid-advertising.html" class="sp-pillar-card featured">
         <div class="sp-pillar-media">
-          <img src="assets/media/mango-tree.jpg" alt="Paid Media">
+          {service_mockup_html("paid-media")}
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <span class="t-mono-sm" style="color:var(--sp-yellow)">02 / SERVICE</span>
           <h3 class="t-headline-md" style="color:var(--sp-white)">Paid Media</h3>
-          <p class="t-body-sm" style="color:var(--sp-muted-dark)">Meta campaigns that scale winning creatives.</p>
+          <p class="t-body-sm" style="color:var(--sp-muted-dark)">Meta &amp; Google ads scaling winning creatives.</p>
         </div>
       </a>
 
       <a href="website-development.html" class="sp-pillar-card blue-edge">
         <div class="sp-pillar-media">
-          <img src="assets/media/chandrapur-1am.jpg" alt="Website Development">
+          {service_mockup_html("website")}
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <span class="t-mono-sm" style="color:var(--sp-muted-light)">03 / SERVICE</span>
