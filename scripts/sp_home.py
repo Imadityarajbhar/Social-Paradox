@@ -14,13 +14,14 @@ def render(partials):
     <div class="sp-hero-copy">
       <span class="sp-pill sp-pill-yellow">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING</span>
 
-      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">
-        MAKE YOUR <span class="sp-hl">BRAND</span> IMPOSSIBLE TO IGNORE.
-      </h1>
-
-      <p class="t-body-lg" style="color:var(--sp-muted-light); max-width:28rem;">
-        9:16 reels, paid media &amp; conversion websites built to bring you clients.
-      </p>
+      <div class="sp-hero-head">
+        <h1 class="t-display-xl" style="color:var(--sp-charcoal)">
+          MAKE YOUR <span class="sp-hl">BRAND</span> IMPOSSIBLE TO IGNORE.
+        </h1>
+        <p class="sp-hero-help">
+          9:16 reels, paid media &amp; conversion websites built to bring you clients.
+        </p>
+      </div>
 
       <div class="sp-hero-ctas">
         <a href="contact.html" class="sp-btn sp-btn-blue">

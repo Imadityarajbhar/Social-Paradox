@@ -418,14 +418,28 @@ body.menu-open .sp-mobile-menu { display: flex; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 20px;
+}
+.sp-hero-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.sp-hero-help {
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.48;
+  font-weight: 500;
+  color: var(--sp-muted-light);
+  max-width: 34rem;
+  text-wrap: pretty;
 }
 .sp-hero-ctas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  padding-top: 4px;
+  padding-top: 2px;
 }
 .sp-metrics-row {
   display: grid;
@@ -440,26 +454,38 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-hero-reels {
   grid-column: span 6;
   width: 100%;
-  max-width: 32rem;
+  max-width: 40rem;
   margin-left: auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
   align-items: center;
+  padding-block: 10px;
 }
 .sp-hcard {
   position: relative;
-  aspect-ratio: 9 / 15;
+  aspect-ratio: 9 / 16;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 2px solid var(--sp-charcoal);
   background: var(--sp-charcoal);
-  transition: transform 180ms var(--ease-state);
+  box-shadow: 0 12px 24px rgba(26, 22, 19, 0.12);
+  transition: transform 220ms var(--ease-state), box-shadow 220ms var(--ease-state);
+  will-change: transform, translate;
 }
-.sp-hcard-1 { transform: rotate(-2deg); }
-.sp-hcard-2 { border-color: var(--sp-blue); transform: translateY(16px); }
-.sp-hcard-3 { transform: rotate(2deg); }
-.sp-hcard:hover { transform: translateY(0) rotate(0deg); }
+@keyframes sp-card-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+.sp-hcard-1 { transform: rotate(-2.5deg); animation: sp-card-float 4.8s ease-in-out 0s infinite; }
+.sp-hcard-2 { border-color: var(--sp-blue); transform: translateY(14px); animation: sp-card-float 5.4s ease-in-out -1.8s infinite; z-index: 2; }
+.sp-hcard-3 { transform: rotate(2.5deg); animation: sp-card-float 5s ease-in-out -3.2s infinite; }
+.sp-hcard:hover {
+  animation-play-state: paused;
+  transform: translateY(-4px) rotate(0deg) scale(1.02);
+  box-shadow: 0 18px 34px rgba(26, 22, 19, 0.18);
+  z-index: 4;
+}
 .sp-hcard img, .sp-hcard video { width: 100%; height: 100%; object-fit: cover; }
 .sp-hcard-tag {
   position: absolute;
@@ -885,6 +911,6 @@ body.menu-open .sp-mobile-menu { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sp-marquee-track { animation: none !important; }
+  .sp-marquee-track, .sp-hcard { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
