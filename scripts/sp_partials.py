@@ -44,6 +44,10 @@ ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
 PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+VOL_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>'
+VOL_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+CHEV_LEFT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'
+CHEV_RIGHT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>'
 CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 CHECK_SVG = '<span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
 
@@ -124,6 +128,20 @@ REEL_GALLERY = [
      "On-campus student placement interview and office walkthrough."),
 ]
 
+FEED_REELS = [
+    ("hotel-rajwada", "Hotel Rajwada", "9:16 REEL", "Hospitality 9:16 reel for Hotel Rajwada"),
+    ("acciojob-campus", "AccioJob", "9:16 REEL", "Education 9:16 reel for AccioJob"),
+    ("sukoon-biryani", "Sukoon Biryani", "9:16 REEL", "Hospitality 9:16 reel for Sukoon Biryani"),
+    ("mango-tree", "The Mango Tree", "9:16 REEL", "Concept cafe 9:16 launch reel for The Mango Tree"),
+    ("santkrupa-foods", "Santkrupa Foods", "9:16 REEL", "Food and dining 9:16 reel for Santkrupa Foods"),
+    ("showreel", "Showreel", "9:16 AD", "Paid creative 9:16 agency showreel"),
+    ("fashion-editorial", "Floral Editorial", "9:16 FILM", "Fashion outdoor editorial 9:16 film"),
+    ("roka-glow", "Glow of Roka", "9:16 REEL", "Wedding highlight 9:16 reel"),
+    ("roka-story", "Uniform to Roka", "9:16 REEL", "Storytelling celebration 9:16 reel"),
+    ("konkan-creator", "Konkan Road Trip", "9:16 CREATOR", "Creator travel campaign 9:16 reel"),
+    ("chandrapur-1am", "1 AM, Chandrapur", "9:16 FILM", "Narrative short film 9:16 cut"),
+]
+
 
 def local_business_jsonld():
     data = {
@@ -190,7 +208,7 @@ def header(active=""):
     </a>
 
     <nav aria-label="Primary Navigation" class="sp-nav">
-      <div class="sp-nav-item"><a class="sp-nav-link" href="index.html#reels">Reels</a></div>
+      <div class="sp-nav-item"><a class="sp-nav-link" href="index.html#reels">Showcase</a></div>
       <div class="sp-nav-item">
         <a class="sp-nav-link{cls('services')}" href="paid-advertising.html" aria-haspopup="true" aria-expanded="false">Services {CHEV_SVG}</a>
         <div class="sp-dd">
@@ -218,7 +236,7 @@ def header(active=""):
 
 <div class="sp-mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
   <a class="mm-link" href="index.html"><span class="idx">01</span> Home</a>
-  <a class="mm-link" href="index.html#reels"><span class="idx">02</span> 9:16 Reels</a>
+  <a class="mm-link" href="index.html#reels"><span class="idx">02</span> Showcase</a>
   <a class="mm-link" href="content-production.html"><span class="idx">03</span> Content Marketing</a>
   <a class="mm-link" href="paid-advertising.html"><span class="idx">04</span> Paid Media</a>
   <a class="mm-link" href="website-development.html"><span class="idx">05</span> Conversion Websites</a>
@@ -237,7 +255,7 @@ def marquee(label="Brands we've worked with", items=None):
     items = CLIENT_LOGOS if items is None else items
     boxes = "".join(
         f'<div class="sp-marquee-item">'
-        f'<div class="sp-marquee-logo"><img src="assets/media/logos/{fname}" alt="{alt}" width="64" height="64"></div>'
+        f'<div class="sp-marquee-logo"><img src="assets/media/logos/{fname}" alt="{alt}" width="84" height="84"></div>'
         f'</div>'
         for fname, alt in items
     )
@@ -304,14 +322,49 @@ def cta_box(kicker="START A PROJECT", headline="LET'S SCALE YOUR BRAND.",
 """
 
 
-def reel_player(slug, title, preload="none"):
+def reel_player(slug, title, preload="metadata"):
     return (
         f'<div class="sp-reel-screen">'
-        f'<video class="sp-video-el" controls playsinline preload="{preload}" '
+        f'<video class="sp-video-el" autoplay muted loop controls playsinline preload="{preload}" '
         f'poster="assets/media/{slug}.jpg" aria-label="{title} video">'
         f'<source src="assets/media/{slug}.mp4" type="video/mp4">'
         f'</video></div>'
     )
+
+
+def reels_carousel(items=None, aria_label="9:16 Reels Showcase Carousel"):
+    items = FEED_REELS if items is None else items
+    cards_html = "".join(
+        f"""
+      <article class="sp-reel-card">
+        <div class="sp-reel-screen">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/{slug}.jpg" aria-label="{aria}">
+            <source src="assets/media/{slug}.mp4" type="video/mp4">
+          </video>
+          <span class="sp-pill sp-pill-dark">{tag}</span>
+        </div>
+        <div class="sp-reel-foot">
+          <span class="t-title-md" style="color:var(--sp-white)">{title}</span>
+          <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Unmute {title} reel" aria-pressed="false">
+            {VOL_OFF_SVG}
+          </button>
+        </div>
+      </article>"""
+        for slug, title, tag, aria in items
+    )
+    return f"""
+    <div class="sp-carousel-shell" data-feed-carousel>
+      <button type="button" class="sp-carousel-arrow prev" data-carousel-prev aria-label="Previous reel">
+        {CHEV_LEFT_SVG}
+      </button>
+      <div class="sp-carousel-viewport" data-carousel-viewport role="region" aria-roledescription="carousel" aria-label="{aria_label}" tabindex="0">
+        <div class="sp-carousel-track">{cards_html}
+        </div>
+      </div>
+      <button type="button" class="sp-carousel-arrow next" data-carousel-next aria-label="Next reel">
+        {CHEV_RIGHT_SVG}
+      </button>
+    </div>"""
 
 
 def reel_card(slug, title, category, caption, delay=0):

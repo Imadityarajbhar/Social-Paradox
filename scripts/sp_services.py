@@ -6,7 +6,7 @@ Pages:
 - content-production.html  (9:16 Content Marketing & Production)
 - website-development.html (Conversion Websites & Landing Funnels)
 """
-from sp_partials import ARROW_SVG, CHAT_SVG, PLAY_SVG, whatsapp_href, marquee, REEL_GALLERY
+from sp_partials import ARROW_SVG, CHAT_SVG, whatsapp_href, marquee, reels_carousel
 
 SHARED = dict()
 
@@ -238,24 +238,6 @@ def content_production_body():
         ],
         "fashion-editorial", "9:16 REEL", "Discuss Content Marketing", dark=False,
     )
-    reel_samples = "".join(
-        f"""
-<article class="sp-reel-card">
-  <div class="sp-reel-screen">
-    <video playsinline preload="none" poster="assets/media/{slug}.jpg" aria-label="{title} reel">
-      <source src="assets/media/{slug}.mp4" type="video/mp4">
-    </video>
-    <span class="sp-pill sp-pill-dark">9:16 REEL</span>
-  </div>
-  <div class="sp-reel-foot">
-    <span class="t-title-md" style="color:var(--sp-white)">{title}</span>
-    <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Play {title} reel">
-      {PLAY_SVG}
-    </button>
-  </div>
-</article>"""
-        for slug, title, cat, cap in REEL_GALLERY[:4]
-    )
     reels_band = f"""
 <section id="reels" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
@@ -264,9 +246,9 @@ def content_production_body():
         <span class="t-mono-sm c-yellow">SHIPPED PRODUCTIONS</span>
         <h2 class="t-display-lg" style="color:var(--sp-white)">BUILT FOR THE FEED.</h2>
       </div>
-      <a class="sp-link-ul" href="work.html#reels">Watch all 9 reels \u2192</a>
+      <a class="sp-link-ul" href="work.html#reels">Watch all videos \u2192</a>
     </div>
-    <div class="sp-reels-grid">{reel_samples}</div>
+    {reels_carousel()}
   </div>
 </section>
 """

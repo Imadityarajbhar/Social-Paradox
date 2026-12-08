@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Home page body for Social Paradox — Exact Stitch Visual Acquisition Funnel."""
 
-from sp_partials import ARROW_SVG, CHAT_SVG, PLAY_SVG, whatsapp_href
+from sp_partials import ARROW_SVG, CHAT_SVG, reels_carousel, whatsapp_href
 
 
 def render(partials):
@@ -53,7 +53,7 @@ def render(partials):
     <div class="sp-hero-reels" data-hero-reels>
       <div class="sp-hcard sp-hcard-1" data-depth="0.45">
         <div class="sp-hcard-inner">
-          <video muted loop playsinline preload="metadata" poster="assets/media/sukoon-biryani.jpg" aria-label="Hospitality 9:16 reel for Sukoon Biryani">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/sukoon-biryani.jpg" aria-label="Hospitality 9:16 reel for Sukoon Biryani">
             <source src="assets/media/sukoon-biryani.mp4" type="video/mp4">
           </video>
           <span class="sp-hcard-tag">HOSPITALITY</span>
@@ -61,7 +61,7 @@ def render(partials):
       </div>
       <div class="sp-hcard sp-hcard-2" data-depth="0.85">
         <div class="sp-hcard-inner">
-          <video muted loop playsinline preload="metadata" poster="assets/media/acciojob-campus.jpg" aria-label="Education 9:16 reel for AccioJob">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/acciojob-campus.jpg" aria-label="Education 9:16 reel for AccioJob">
             <source src="assets/media/acciojob-campus.mp4" type="video/mp4">
           </video>
           <span class="sp-hcard-tag">EDUCATION</span>
@@ -69,7 +69,7 @@ def render(partials):
       </div>
       <div class="sp-hcard sp-hcard-3" data-depth="0.55">
         <div class="sp-hcard-inner">
-          <video muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Brand film 9:16 shoot">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Brand film 9:16 shoot">
             <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
           </video>
           <span class="sp-hcard-tag">B2B</span>
@@ -135,7 +135,7 @@ def render(partials):
   </div>
 </section>
 
-<!-- 04 — VERTICAL 9:16 REEL MOCKUPS -->
+<!-- 04 — VERTICAL 9:16 REEL MOCKUPS CAROUSEL -->
 <section id="reels" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -146,67 +146,7 @@ def render(partials):
       <span class="t-mono-sm" style="color:var(--sp-green)">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING</span>
     </div>
 
-    <div class="sp-reels-grid">
-      <article class="sp-reel-card">
-        <div class="sp-reel-screen">
-          <video playsinline preload="none" poster="assets/media/hotel-rajwada.jpg" aria-label="Hospitality 9:16 reel for Hotel Rajwada">
-            <source src="assets/media/hotel-rajwada.mp4" type="video/mp4">
-          </video>
-          <span class="sp-pill sp-pill-dark">9:16 REEL</span>
-        </div>
-        <div class="sp-reel-foot">
-          <span class="t-title-md" style="color:var(--sp-white)">Hospitality</span>
-          <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Play Hospitality reel">
-            {PLAY_SVG}
-          </button>
-        </div>
-      </article>
-
-      <article class="sp-reel-card">
-        <div class="sp-reel-screen">
-          <video playsinline preload="none" poster="assets/media/acciojob-campus.jpg" aria-label="Education 9:16 reel for AccioJob">
-            <source src="assets/media/acciojob-campus.mp4" type="video/mp4">
-          </video>
-          <span class="sp-pill sp-pill-dark">9:16 REEL</span>
-        </div>
-        <div class="sp-reel-foot">
-          <span class="t-title-md" style="color:var(--sp-white)">Education</span>
-          <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Play Education reel">
-            {PLAY_SVG}
-          </button>
-        </div>
-      </article>
-
-      <article class="sp-reel-card">
-        <div class="sp-reel-screen">
-          <video playsinline preload="none" poster="assets/media/santkrupa-foods.jpg" aria-label="Food and Dining 9:16 reel for Santkrupa Foods">
-            <source src="assets/media/santkrupa-foods.mp4" type="video/mp4">
-          </video>
-          <span class="sp-pill sp-pill-dark">9:16 REEL</span>
-        </div>
-        <div class="sp-reel-foot">
-          <span class="t-title-md" style="color:var(--sp-white)">Santkrupa</span>
-          <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Play Santkrupa Foods reel">
-            {PLAY_SVG}
-          </button>
-        </div>
-      </article>
-
-      <article class="sp-reel-card">
-        <div class="sp-reel-screen">
-          <video playsinline preload="none" poster="assets/media/showreel.jpg" aria-label="Paid creative 9:16 showreel">
-            <source src="assets/media/showreel.mp4" type="video/mp4">
-          </video>
-          <span class="sp-pill sp-pill-dark">9:16 AD</span>
-        </div>
-        <div class="sp-reel-foot">
-          <span class="t-title-md" style="color:var(--sp-white)">Showreel</span>
-          <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Play Agency Showreel">
-            {PLAY_SVG}
-          </button>
-        </div>
-      </article>
-    </div>
+    {reels_carousel()}
   </div>
 </section>
 
