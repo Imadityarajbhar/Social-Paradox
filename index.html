@@ -491,7 +491,7 @@
   </div>
 </section>
 
-<!-- 06 — CASE STUDIES -->
+<!-- 06 — CASE STUDIES (MINIMAL BENTO + EDITORIAL SWITCHER + METRIC SPOTLIGHT) -->
 <section id="cases" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
@@ -502,36 +502,115 @@
       <a href="work.html" class="sp-link-ul">View All Case Studies →</a>
     </div>
 
-    <div class="sp-grid-3">
-      <article class="sp-case-mini">
-        <div class="sp-reel-screen">
-          <img src="assets/media/sukoon-biryani.jpg" alt="Sukoon Biryani case study">
-          <span class="sp-pill sp-pill-dark">HOSPITALITY</span>
-        </div>
-        <h3 class="t-headline-md" style="color:var(--sp-white)">Sukoon Biryani</h3>
-        <p class="t-body-sm" style="color:var(--sp-muted-dark)">2.4x local search &amp; DMs and +62% repeat dine-in orders in ~4 months.</p>
-        <a href="work.html#sukoon-biryani" class="sp-link-ul" style="align-self:flex-start;">See Case Study →</a>
-      </article>
+    <div class="sp-cases-bento" data-cases-switcher>
+      <div class="sp-case-tabs" role="tablist" aria-label="Featured client case studies">
+        <button type="button" class="sp-case-tab is-active" role="tab" aria-selected="true" aria-controls="case-panel-0" id="case-tab-0" data-case-tab="0">
+          <div class="sp-case-tab-meta">
+            <span class="t-mono-sm">01 / HOSPITALITY</span>
+            <span class="sp-case-chip yellow">2.4x Search &amp; DMs</span>
+          </div>
+          <div class="sp-case-tab-row">
+            <strong>Sukoon Biryani</strong>
+            <span class="sp-case-arrow" aria-hidden="true">→</span>
+          </div>
+        </button>
 
-      <article class="sp-case-mini blue">
-        <div class="sp-reel-screen">
-          <img src="assets/media/mango-tree.jpg" alt="The Mango Tree case study">
-          <span class="sp-pill sp-pill-dark">CONCEPT CAFÉ</span>
-        </div>
-        <h3 class="t-headline-md" style="color:var(--sp-white)">The Mango Tree</h3>
-        <p class="t-body-sm" style="color:var(--sp-muted-dark)">600K+ organic views &amp; 250+ opening-night guests with zero paid ads.</p>
-        <a href="work.html#the-mango-tree" class="sp-link-ul" style="align-self:flex-start;">See Case Study →</a>
-      </article>
+        <button type="button" class="sp-case-tab" role="tab" aria-selected="false" aria-controls="case-panel-1" id="case-tab-1" data-case-tab="1">
+          <div class="sp-case-tab-meta">
+            <span class="t-mono-sm">02 / CONCEPT CAFÉ</span>
+            <span class="sp-case-chip blue">600K+ Views</span>
+          </div>
+          <div class="sp-case-tab-row">
+            <strong>The Mango Tree</strong>
+            <span class="sp-case-arrow" aria-hidden="true">→</span>
+          </div>
+        </button>
 
-      <article class="sp-case-mini green">
-        <div class="sp-reel-screen">
-          <img src="assets/media/santkrupa-foods.jpg" alt="CCADD Centre and regional production work">
-          <span class="sp-pill sp-pill-dark">HEALTHCARE</span>
-        </div>
-        <h3 class="t-headline-md" style="color:var(--sp-white)">CCADD Centre</h3>
-        <p class="t-body-sm" style="color:var(--sp-muted-dark)">Full on-location shoot from concept to final edit, 100% client-approved.</p>
-        <a href="work.html#ccadd-centre" class="sp-link-ul" style="align-self:flex-start;">See Case Study →</a>
-      </article>
+        <button type="button" class="sp-case-tab" role="tab" aria-selected="false" aria-controls="case-panel-2" id="case-tab-2" data-case-tab="2">
+          <div class="sp-case-tab-meta">
+            <span class="t-mono-sm">03 / HEALTHCARE</span>
+            <span class="sp-case-chip green">100% Approved</span>
+          </div>
+          <div class="sp-case-tab-row">
+            <strong>CCADD Centre</strong>
+            <span class="sp-case-arrow" aria-hidden="true">→</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="sp-case-stage">
+        <article class="sp-case-panel is-active" role="tabpanel" id="case-panel-0" aria-labelledby="case-tab-0" data-case-panel="0">
+          <div class="sp-case-panel-media">
+            <div class="sp-reel-screen">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/media/sukoon-biryani.jpg" aria-label="Sukoon Biryani 9:16 case study reel">
+                <source src="assets/media/sukoon-biryani.mp4" type="video/mp4">
+              </video>
+              <span class="sp-pill sp-pill-dark">HOSPITALITY</span>
+            </div>
+          </div>
+          <div class="sp-case-panel-body">
+            <div class="sp-case-stat">
+              <span class="sp-case-num" style="color:var(--sp-yellow)">2.4x</span>
+              <span class="t-mono-sm" style="color:var(--sp-muted-dark)">LOCAL SEARCH &amp; DMS · ~4 MONTHS</span>
+            </div>
+            <div class="sp-case-copy">
+              <h3 class="t-headline-md" style="color:var(--sp-white)">Sukoon Biryani</h3>
+              <p class="t-body-sm" style="color:var(--sp-muted-dark)">Founder-led production that brought +62% repeat dine-in orders and +18K local followers.</p>
+            </div>
+            <div class="sp-case-foot">
+              <a href="work.html#sukoon-biryani" class="sp-link-ul">See Case Study →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sp-case-panel blue" role="tabpanel" id="case-panel-1" aria-labelledby="case-tab-1" data-case-panel="1" hidden>
+          <div class="sp-case-panel-media">
+            <div class="sp-reel-screen">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/media/mango-tree.jpg" aria-label="The Mango Tree 9:16 case study reel">
+                <source src="assets/media/mango-tree.mp4" type="video/mp4">
+              </video>
+              <span class="sp-pill sp-pill-dark">CONCEPT CAFÉ</span>
+            </div>
+          </div>
+          <div class="sp-case-panel-body">
+            <div class="sp-case-stat">
+              <span class="sp-case-num" style="color:var(--sp-soft-blue)">600K+</span>
+              <span class="t-mono-sm" style="color:var(--sp-muted-dark)">ORGANIC VIEWS · ZERO PAID ADS</span>
+            </div>
+            <div class="sp-case-copy">
+              <h3 class="t-headline-md" style="color:var(--sp-white)">The Mango Tree</h3>
+              <p class="t-body-sm" style="color:var(--sp-muted-dark)">One-month pre-launch reel campaign driving 35–40K engagements and 250+ opening-night guests.</p>
+            </div>
+            <div class="sp-case-foot">
+              <a href="work.html#the-mango-tree" class="sp-link-ul">See Case Study →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sp-case-panel green" role="tabpanel" id="case-panel-2" aria-labelledby="case-tab-2" data-case-panel="2" hidden>
+          <div class="sp-case-panel-media">
+            <div class="sp-reel-screen">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/media/santkrupa-foods.jpg" aria-label="CCADD Centre &amp; regional content production preview">
+                <source src="assets/media/santkrupa-foods.mp4" type="video/mp4">
+              </video>
+              <span class="sp-pill sp-pill-dark">HEALTHCARE</span>
+            </div>
+          </div>
+          <div class="sp-case-panel-body">
+            <div class="sp-case-stat">
+              <span class="sp-case-num" style="color:var(--sp-green)">100%</span>
+              <span class="t-mono-sm" style="color:var(--sp-muted-dark)">CLIENT-APPROVED PRODUCTION</span>
+            </div>
+            <div class="sp-case-copy">
+              <h3 class="t-headline-md" style="color:var(--sp-white)">CCADD Centre</h3>
+              <p class="t-body-sm" style="color:var(--sp-muted-dark)">Full on-location shoot from concept to final edit crafted around compassion, care and institutional awareness.</p>
+            </div>
+            <div class="sp-case-foot">
+              <a href="work.html#ccadd-centre" class="sp-link-ul">See Case Study →</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>

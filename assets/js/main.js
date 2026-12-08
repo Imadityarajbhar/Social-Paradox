@@ -405,6 +405,45 @@
     window.addEventListener("pagehide", () => clearInterval(seqTimer));
   }
 
+  /* ---------- Case Studies Switcher (Minimal Bento + Editorial List) ---------- */
+  document.querySelectorAll("[data-cases-switcher]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll("[data-case-tab]"));
+    const panels = Array.from(root.querySelectorAll("[data-case-panel]"));
+    if (!tabs.length || !panels.length) return;
+
+    const selectCase = (idx) => {
+      tabs.forEach((tab, i) => {
+        const on = i === idx;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      panels.forEach((panel, i) => {
+        const on = i === idx;
+        panel.classList.toggle("is-active", on);
+        panel.hidden = !on;
+        const vid = panel.querySelector("video");
+        if (vid && on) ensureMutedAutoplay(vid);
+      });
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectCase(idx));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = (idx + 1) % tabs.length;
+          selectCase(next);
+          tabs[next].focus();
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = (idx - 1 + tabs.length) % tabs.length;
+          selectCase(prev);
+          tabs[prev].focus();
+        }
+      });
+    });
+  });
+
   /* ---------- Contact form validation & mailto fallback ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
