@@ -1562,16 +1562,16 @@ body.menu-open .sp-mobile-menu { display: flex; }
 }
 .sp-footer-top {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
-  gap: 48px;
+  gap: clamp(48px, 8.5vw, 128px);
 }
 .sp-footer-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  max-width: 24rem;
+  gap: 18px;
+  max-width: 18.5rem;
 }
 .sp-footer-meta-blk {
   display: flex;
@@ -1597,10 +1597,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
 }
 .sp-footer-meta-blk a:hover { color: var(--sp-yellow); opacity: 1; }
 .sp-footer-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(170px, 1fr));
-  gap: 32px 56px;
-  align-items: start;
+  display: contents;
 }
 .sp-footer-col {
   display: flex;
@@ -1812,8 +1809,11 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-carousel-track { height: 440px; }
   .sp-carousel-track .sp-reel-card { width: 196px; }
   .sp-footer { padding-block: 48px 32px; }
-  .sp-footer-top { flex-direction: column; gap: 36px; }
-  .sp-footer-cols { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .sp-footer-top { flex-direction: column; align-items: center; gap: 36px; }
+  .sp-footer-info { align-items: center; text-align: center; max-width: 22rem; }
+  .sp-footer-meta-blk { align-items: center; }
+  .sp-footer-cols { width: 100%; max-width: 26rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; justify-items: center; }
+  .sp-footer-col { align-items: center; text-align: center; }
   .sp-footer-wordmark-row { margin-top: 38px; }
   .sp-footer-bottom { margin-top: 28px; }
 }
@@ -1848,10 +1848,10 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-sys-lead-media .sp-reel-screen { max-width: 190px; margin-inline: auto; }
   .sp-sys-pillar { padding: 18px; }
   .sp-sys-mockup-wide .sp-ui-site { height: 220px; }
-  .sp-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .sp-footer-cols { gap: 24px 16px; }
   .sp-footer-wordmark-row { margin-top: 32px; }
   .sp-footer-wordmark { font-size: clamp(25px, 8.6vw, 40px); }
-  .sp-footer-bottom { flex-direction: column; align-items: flex-start; text-align: left; gap: 6px; margin-top: 24px; }
+  .sp-footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-top: 24px; }
   .sp-form { padding: 20px; }
 }
 
