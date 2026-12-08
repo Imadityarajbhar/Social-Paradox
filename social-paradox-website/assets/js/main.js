@@ -542,30 +542,4 @@
       window.location.href = mailto;
     });
   }
-
-  /* ---------- Footer Email Subscribe ---------- */
-  document.querySelectorAll("[data-footer-sub]").forEach((subForm) => {
-    const emailInput = subForm.querySelector('input[type="email"]');
-    const msgEl = subForm.parentElement?.querySelector("[data-sub-msg]");
-    subForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = (emailInput?.value || "").trim();
-      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!valid) {
-        if (msgEl) {
-          msgEl.textContent = "Please enter a valid email address.";
-          msgEl.hidden = false;
-        }
-        emailInput?.focus();
-        return;
-      }
-      if (msgEl) {
-        msgEl.textContent = "Opening your email app to confirm subscription...";
-        msgEl.hidden = false;
-      }
-      const subject = `Newsletter Subscribe: ${email}`;
-      const body = `Please add ${email} to Social Paradox updates.`;
-      window.location.href = `mailto:contact@socialparadox.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  });
 })();
