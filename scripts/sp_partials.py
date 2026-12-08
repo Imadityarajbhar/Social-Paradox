@@ -488,46 +488,50 @@ def footer():
     wa = whatsapp_href()
     return f"""
 {manifesto_band()}
-<!-- ================= BALANCED 3-COLUMN + SERVICES STUDIO FOOTER ================= -->
+<!-- ================= EDITORIAL WORDMARK + SUBSCRIBE STUDIO FOOTER ================= -->
 <footer id="book" class="sp-footer">
   <div class="sp-wrap">
-    <div class="sp-footer-grid">
-      <nav aria-label="Studio Links" class="sp-footer-col sp-footer-studio-col">
-        <span class="sp-footer-heading t-mono-sm c-yellow">STUDIO</span>
-        <a href="index.html#reels">Showcase</a>
-        <a href="work.html">Case Studies</a>
-        <a href="about.html">How We Work</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-
-      <div class="sp-footer-brand-col">
+    <div class="sp-footer-top">
+      <div class="sp-footer-left">
         <a href="index.html" class="sp-footer-logo" aria-label="Social Paradox home">
           {LOGO_HTML}
         </a>
+        <nav aria-label="Footer Navigation" class="sp-footer-nav">
+          <a href="index.html#reels">Showcase</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Case Studies</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
       </div>
 
-      <div class="sp-footer-col sp-footer-contact-col">
-        <span class="sp-footer-heading t-mono-sm c-yellow">SAY HELLO</span>
-        <a href="mailto:{EMAIL}">{EMAIL}</a>
-        <a href="{MAPS_URL}" target="_blank" rel="noopener noreferrer">{ADDRESS_SHORT}</a>
-        <a href="{wa}" target="_blank" rel="noopener noreferrer">WhatsApp Directly \u2192</a>
-        <div class="sp-socials">{SOCIALS_HTML}</div>
+      <div class="sp-footer-sub">
+        <span class="sp-footer-sub-title">Subscribe</span>
+        <form class="sp-footer-form" data-footer-sub novalidate>
+          <input type="email" name="email" placeholder="Enter your email" required aria-label="Email address for updates">
+          <button type="submit" class="sp-footer-sub-btn">Subscribe</button>
+        </form>
+        <p class="sp-footer-sub-note">
+          Updates on 9:16 content, paid media &amp; conversion websites. Reach us on
+          <a href="{wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a> or
+          <a href="mailto:{EMAIL}">{EMAIL}</a>.
+        </p>
+        <p class="sp-footer-sub-msg" data-sub-msg hidden></p>
       </div>
     </div>
 
-    <nav aria-label="Services Links" class="sp-footer-services-bar">
-      <span class="sp-footer-heading t-mono-sm c-yellow">SERVICES</span>
-      <div class="sp-footer-services-links">
-        <a href="services.html">All Services</a>
+    <div class="sp-footer-wordmark" aria-hidden="true">Social Paradox</div>
+
+    <div class="sp-footer-bottom">
+      <div class="sp-footer-legal">
         <a href="content-production.html">Content Marketing</a>
         <a href="paid-advertising.html">Paid Media</a>
         <a href="website-development.html">Conversion Websites</a>
       </div>
-    </nav>
-
-    <div class="sp-footer-bottom">
-      <span class="t-body-sm c-muted-dark">\u00a9 2026 Social Paradox. All rights reserved.</span>
-      <span class="t-body-sm c-muted-dark">Made with caffeine and good edits.</span>
+      <div class="sp-footer-copy-group">
+        <span>\u00a9 2026 Social Paradox. All rights reserved.</span>
+        <span>Made with caffeine and good edits.</span>
+      </div>
     </div>
   </div>
 </footer>
