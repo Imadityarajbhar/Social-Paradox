@@ -139,8 +139,8 @@ def render(partials):
 </section>
 
 <!-- 04 — VERTICAL 9:16 REEL MOCKUPS CAROUSEL -->
-<section id="reels" class="sp-sec-dark sp-py-lg">
-  <div class="sp-wrap sp-stack-xl">
+<section id="reels" class="sp-sec-dark sp-py-lg sp-stack-xl">
+  <div class="sp-wrap">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
         <span class="t-mono-sm" style="color:var(--sp-yellow)">9:16 VERTICAL CONTENT</span>
@@ -148,7 +148,8 @@ def render(partials):
       </div>
       <span class="t-mono-sm" style="color:var(--sp-green)">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING</span>
     </div>
-
+  </div>
+  <div class="sp-carousel-band">
     {reels_carousel()}
   </div>
 </section>

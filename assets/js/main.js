@@ -201,10 +201,10 @@
     };
 
     const getStageMetrics = () => {
-      const stageW = viewport.clientWidth || 1200;
-      const cardW = cards[0].offsetWidth || 232;
+      const stageW = viewport.clientWidth || 1260;
+      const cardW = cards[0].offsetWidth || 244;
       if (stageW >= 1024) {
-        return { spacing: Math.min(238, Math.max(198, stageW * 0.194)), maxVis: 2.6, centerScale: 1.08, stepScale: 0.18, minScale: 0.68, rotStep: 13 };
+        return { spacing: Math.min(256, Math.max(206, stageW * 0.202)), maxVis: 2.6, centerScale: 1.08, stepScale: 0.18, minScale: 0.68, rotStep: 13 };
       }
       if (stageW >= 640) {
         return { spacing: Math.min(180, stageW * 0.21), maxVis: 2.5, centerScale: 1.07, stepScale: 0.17, minScale: 0.68, rotStep: 14 };

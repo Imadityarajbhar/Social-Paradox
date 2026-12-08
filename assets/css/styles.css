@@ -694,8 +694,15 @@ body.menu-open .sp-mobile-menu { display: flex; }
 
 /* ---------- 04 9:16 Reel Mockups 3D Coverflow Carousel ---------- */
 .sp-reels-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.sp-carousel-band {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
 .sp-carousel-shell {
   position: relative;
+  padding-inline: 68px;
 }
 .sp-carousel-viewport {
   position: relative;
@@ -709,14 +716,14 @@ body.menu-open .sp-mobile-menu { display: flex; }
 .sp-carousel-track {
   position: relative;
   width: 100%;
-  height: clamp(430px, 40vw, 520px);
+  height: clamp(450px, 41vw, 540px);
   transform-style: preserve-3d;
 }
 .sp-carousel-track .sp-reel-card {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 232px;
+  width: 244px;
   transform-origin: center center;
   will-change: transform, opacity;
   transition: border-color 240ms var(--ease-state), box-shadow 240ms var(--ease-state);
@@ -730,10 +737,10 @@ body.menu-open .sp-mobile-menu { display: flex; }
   top: 50%;
   transform: translateY(-50%);
   z-index: 20;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-full);
-  background: rgba(26, 22, 19, 0.9);
+  background: rgba(26, 22, 19, 0.92);
   color: var(--sp-white);
   border: 1.5px solid rgba(255, 255, 255, 0.28);
   display: inline-flex;
@@ -743,8 +750,8 @@ body.menu-open .sp-mobile-menu { display: flex; }
   backdrop-filter: blur(8px);
   transition: background 150ms var(--ease-state), color 150ms var(--ease-state), border-color 150ms var(--ease-state), transform 150ms var(--ease-state);
 }
-.sp-carousel-arrow.prev { left: 10px; }
-.sp-carousel-arrow.next { right: 10px; }
+.sp-carousel-arrow.prev { left: 0; }
+.sp-carousel-arrow.next { right: 0; }
 .sp-carousel-arrow:hover,
 .sp-carousel-arrow:focus-visible {
   background: var(--sp-yellow);
@@ -1073,7 +1080,10 @@ body.menu-open .sp-mobile-menu { display: flex; }
   }
   .sp-reels-grid::-webkit-scrollbar { display: none; }
   .sp-reels-grid .sp-reel-card { width: 14rem; flex: 0 0 auto; scroll-snap-align: start; }
-  .sp-carousel-track { height: 435px; }
+  .sp-carousel-band { padding-inline: 16px; }
+  .sp-carousel-shell { padding-inline: 54px; }
+  .sp-carousel-arrow { width: 42px; height: 42px; }
+  .sp-carousel-track { height: 440px; }
   .sp-carousel-track .sp-reel-card { width: 196px; }
 
   .sp-footer { padding-top: 56px; }
@@ -1084,11 +1094,13 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-hero-ctas { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .sp-hero-ctas .sp-btn { width: 100%; padding: 11px 8px; font-size: 12.5px; gap: 5px; }
   .sp-marquee-logo { width: 64px; height: 64px; }
-  .sp-carousel-track { height: 415px; }
-  .sp-carousel-track .sp-reel-card { width: 186px; }
-  .sp-carousel-arrow { width: 40px; height: 40px; top: 50%; }
-  .sp-carousel-arrow.prev { left: 6px; }
-  .sp-carousel-arrow.next { right: 6px; }
+  .sp-carousel-band { padding-inline: 10px; }
+  .sp-carousel-shell { padding-inline: 44px; }
+  .sp-carousel-track { height: 410px; }
+  .sp-carousel-track .sp-reel-card { width: 178px; }
+  .sp-carousel-arrow { width: 38px; height: 38px; top: 50%; }
+  .sp-carousel-arrow.prev { left: 0; }
+  .sp-carousel-arrow.next { right: 0; }
   .sp-form-two { grid-template-columns: 1fr; }
   .sp-ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .sp-ba-card { padding: 8px; gap: 8px; }

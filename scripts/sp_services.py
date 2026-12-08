@@ -239,8 +239,8 @@ def content_production_body():
         "fashion-editorial", "9:16 REEL", "Discuss Content Marketing", dark=False,
     )
     reels_band = f"""
-<section id="reels" class="sp-sec-dark sp-py-lg">
-  <div class="sp-wrap sp-stack-xl">
+<section id="reels" class="sp-sec-dark sp-py-lg sp-stack-xl">
+  <div class="sp-wrap">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
         <span class="t-mono-sm c-yellow">SHIPPED PRODUCTIONS</span>
@@ -248,6 +248,8 @@ def content_production_body():
       </div>
       <a class="sp-link-ul" href="work.html#reels">Watch all videos \u2192</a>
     </div>
+  </div>
+  <div class="sp-carousel-band">
     {reels_carousel()}
   </div>
 </section>
