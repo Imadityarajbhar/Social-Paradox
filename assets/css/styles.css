@@ -944,18 +944,6 @@ body.menu-open .sp-mobile-menu { display: flex; }
   background: var(--sp-ivory);
 }
 /* Adapt Paid Media & Website UI mockups cleanly to wide landscape cards */
-.sp-sys-mockup-wide .sp-ui-mock.sp-ui-ads {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto 1fr auto;
-  gap: 10px;
-  padding: 14px;
-  height: 234px;
-  align-items: stretch;
-}
-.sp-sys-mockup-wide .sp-ui-top { grid-column: 1 / -1; }
-.sp-sys-mockup-wide .sp-ui-foot { grid-column: 1 / -1; }
-.sp-sys-mockup-wide .sp-ui-rows { justify-content: space-between; }
 .sp-sys-mockup-wide .sp-ui-site {
   height: 234px;
   padding: 10px;
@@ -1198,9 +1186,39 @@ body.menu-open .sp-mobile-menu { display: flex; }
 }
 .sp-pillar-media .sp-ui-site { --site-view-h: 280px; }
 .sp-svc-media .sp-ui-site { --site-view-h: 385px; }
+.sp-ui-site.dark {
+  background: linear-gradient(165deg, #241F1B 0%, #161310 100%);
+}
 .sp-ui-site .sp-ui-browser {
   justify-content: space-between;
   padding: 5px 10px;
+}
+.sp-ui-site .sp-ui-browser.dark {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--sp-white);
+}
+.sp-ui-ads-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--sp-white);
+}
+.sp-ui-ads-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+}
+.sp-pillar-media .sp-ui-ads-stage img,
+.sp-svc-media .sp-ui-ads-stage img {
+  object-fit: contain;
 }
 .sp-ui-dots {
   display: inline-flex;
@@ -1655,7 +1673,6 @@ body.menu-open .sp-mobile-menu { display: flex; }
   .sp-sys-lead { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
   .sp-sys-lead-media .sp-reel-screen { max-width: 190px; margin-inline: auto; }
   .sp-sys-pillar { padding: 18px; }
-  .sp-sys-mockup-wide .sp-ui-mock.sp-ui-ads { grid-template-columns: 1fr; height: auto; padding: 12px; }
   .sp-sys-mockup-wide .sp-ui-site { height: 220px; }
   .sp-form { padding: 20px; }
 }

@@ -327,25 +327,15 @@ def cta_box(kicker="START A PROJECT", headline="LET'S SCALE YOUR BRAND.",
 
 def service_mockup_html(kind):
     if kind == "paid-media":
-        return """<div class="sp-ui-mock sp-ui-ads" aria-label="Meta and Google Paid Media campaign interface preview">
-  <div class="sp-ui-top">
-    <span class="sp-ui-brand">ADS MANAGER</span>
-    <span class="sp-ui-status"><span class="live-dot"></span>LIVE</span>
+        return """<div class="sp-ui-mock sp-ui-ads sp-ui-site dark" aria-label="Meta Ads Manager paid media campaign dashboard preview">
+  <div class="sp-ui-browser dark">
+    <span class="sp-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sp-ui-url"><span class="lock" aria-hidden="true"></span>Meta Ads Manager</span>
   </div>
-  <div class="sp-ui-ad-card">
-    <div class="sp-ui-ad-hd"><span>Sponsored Reel</span><span>9:16</span></div>
-    <div class="sp-ui-ad-stage">
-      <span class="sp-ui-tag yellow">3S HOOK</span>
-      <strong>Video Ad Creative</strong>
-    </div>
-    <div class="sp-ui-ad-cta">Send WhatsApp Message \u2192</div>
+  <div class="sp-ui-ads-stage">
+    <img src="assets/media/paid-media-showcase.jpg" alt="Meta Ads Manager multi-campaign dashboard overview managed by Social Paradox" width="1024" height="494">
   </div>
-  <div class="sp-ui-rows">
-    <div class="sp-ui-row"><span>Hook Test A</span><em class="win">WINNER</em></div>
-    <div class="sp-ui-row"><span>Hook Test B</span><em class="test">TESTING</em></div>
-    <div class="sp-ui-row"><span>Retargeting</span><em class="warm">ACTIVE</em></div>
-  </div>
-  <div class="sp-ui-foot">META \u00b7 GOOGLE \u00b7 LEADS</div>
+  <div class="sp-ui-foot">CAMPAIGNS \u00b7 AD SETS \u00b7 BREAKDOWNS</div>
 </div>"""
     if kind == "website":
         return """<div class="sp-ui-mock sp-ui-web sp-ui-site" aria-label="Full-page client website preview built by Social Paradox">
