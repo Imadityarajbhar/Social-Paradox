@@ -80,9 +80,9 @@ LOGO_HTML = """<span class="sp-brand">
 </span>"""
 
 CLIENT_LOGOS = [
-    ("logo-09.png", "Sukoon Biryani"),
-    ("logo-24.png", "The Mango Tree"),
-    ("logo-10.png", "CADD Centre Chandrapur"),
+    ("logo-20.png", "Moccino Cafe"),
+    ("logo-21.png", "Radiant Coaching Classes"),
+    ("logo-05.png", "Deepak News"),
     ("logo-16.png", "Hotel Rajwada"),
     ("logo-13.png", "Santkrupa Foods"),
     ("logo-06.png", "Gravity Cafe"),
@@ -92,42 +92,33 @@ CLIENT_LOGOS = [
     ("logo-14.png", "Foodicted"),
     ("logo-15.png", "Kancha's Cafeteria"),
     ("logo-17.png", "BRTC"),
-    ("logo-20.png", "Moccino Cafe"),
-    ("logo-21.png", "Radiant Coaching Classes"),
     ("logo-22.png", "DGCT Academy"),
     ("logo-23.png", "Mogra Memoirs Flower Shop"),
     ("logo-25.png", "Thrivedu Career Solutions"),
     ("logo-26.png", "Hero Amit Motors"),
-    ("logo-04.png", "Partner Brand"),
-    ("logo-05.png", "Deepak News"),
-    ("logo-12.png", "Cultural Brand"),
-    ("logo-18.png", "Public Campaign Partner"),
-    ("logo-19.png", "Leadership Campaign Partner"),
 ]
 
 CLIENT_ITEMS = CLIENT_LOGOS
 
 REEL_GALLERY = [
-    ("showreel", "Agency Showreel", "Showreel \u00b7 Multi-Brand",
-     "29-second cut across hospitality, food, festive and narrative shoots."),
-    ("santkrupa-foods", "Santkrupa Foods", "Food &amp; Dining \u00b7 Testimonial",
-     "Customer voices and thali craft showcasing homestyle dining."),
-    ("hotel-rajwada", "Hotel Rajwada", "Hospitality \u00b7 Wedding Palace",
-     "Suite walkthrough crafted for family and wedding stays."),
-    ("fashion-editorial", "Floral Market Editorial", "Fashion \u00b7 Brand Film",
-     "Atmospheric outdoor ethnic-wear shoot on location."),
-    ("chandrapur-1am", "1 AM, Chandrapur", "Narrative \u00b7 Short Film",
-     "Night-time visual storytelling filmed at Chandrapur station."),
-    ("roka-glow", "The Glow of Roka", "Events \u00b7 Wedding Highlight",
+    ("showreel", "Creative Showreel", "Showreel · Multi-Category",
+     "Short-form 9:16 montage showcasing hospitality, food, festive and narrative filming."),
+    ("santkrupa-foods", "Santkrupa Foods", "Food & Dining · 9:16 Video",
+     "On-location dining film highlighting kitchen craft and tabletop storytelling."),
+    ("hotel-rajwada", "Hotel Rajwada", "Hospitality · Property Tour",
+     "Vertical property walkthrough filmed for stay and wedding venue discovery."),
+    ("fashion-editorial", "Floral Market Editorial", "Fashion · Brand Film",
+     "Outdoor ethnic-wear film shot on location for brand storytelling."),
+    ("chandrapur-1am", "1 AM, Chandrapur", "Narrative · Short Film",
+     "Night-time visual storytelling filmed on location at Chandrapur station."),
+    ("roka-glow", "The Glow of Roka", "Wedding Reels · Highlights",
      "Candid celebration reel capturing styling and ceremony moments."),
-    ("roka-story", "Uniform to Roka", "Events \u00b7 Storytelling Reel",
-     "Sister-to-bride transition reel built around personal emotion."),
-    ("konkan-creator", "Konkan Road Trip", "Creator \u00b7 Travel Campaign",
-     "2,500 km Marathi creator travelogue from Chandrapur to Konkan."),
-    ("acciojob-campus", "AccioJob Campus Story", "EdTech \u00b7 Student Outcome",
-     "On-campus student placement interview and office walkthrough."),
-    ("cadd-centre", "CADD Centre Chandrapur", "Institute \u00b7 Student Story",
-     "On-campus CAD coaching and student storytelling reel filmed in Chandrapur."),
+    ("roka-story", "Uniform to Roka", "Wedding Reels · Narrative",
+     "Personal transition story reel filmed around family celebration moments."),
+    ("konkan-creator", "Konkan Road Trip", "Creator · Travelogue",
+     "Marathi creator travel film capturing route visuals and pacing."),
+    ("acciojob-campus", "Campus Story Format", "Education · Student Reel",
+     "On-campus interview and walkthrough video format for education brands."),
 ]
 
 WEBSITE_PORTFOLIO = [
@@ -136,46 +127,33 @@ WEBSITE_PORTFOLIO = [
         "title": "AG Elements",
         "url": "https://www.agelements.in/",
         "domain": "agelements.in",
-        "tag": "01 / D2C JEWELLERY STOREFRONT",
-        "desc": "925 sterling silver e-commerce storefront crafted around high-intent category navigation, verified buyer trust and friction-free checkout.",
-        "arch": "Playfair Display serif headers + Hanken Grotesk body on editorial white & soft lavender surfaces with jewel-violet offer strips.",
-        "features": ["Quick-Add Store Grid", "Gift Finder Funnel", "Founder Note & FAQ"],
+        "tag": "03 / ECOMMERCE · FOUNDER PORTFOLIO",
+        "desc": "Online 925 sterling silver jewellery storefront founded by Kuntal Kaustubh Kathane, combining product discovery, clear purchase info and full checkout.",
+        "arch": "Developed by Aditya Rajbhar during employment at My Digital Savvy (founder work, not a Social Paradox engagement). Includes category navigation, bestsellers, founder note, policy FAQs, first-order email signup, cart and Visa/Mastercard/UPI checkout.",
+        "features": ["Category & Bestsellers", "Cart + UPI Checkout", "Founder Portfolio"],
     },
     {
         "img": "website-showcase-aims.png",
-        "title": "AIM's Academy",
+        "title": "AIM Soft Skill Training",
         "url": "https://aimsoftskilltraining.in/",
         "domain": "aimsoftskilltraining.in",
-        "tag": "02 / TRAINING & CAREER ACADEMY",
-        "desc": "Soft-skills training and personality development site built for Chandrapur students, working professionals and institutional batches.",
-        "arch": "Poppins display + DM Sans copy, full-bleed classroom hero, institution partner bar and clear 5-pillar course differentiation.",
-        "features": ["Course vs Consult CTAs", "Institutional Logos", "5-Field Enquiry Form"],
-    },
-    {
-        "img": "website-showcase-trading.png",
-        "title": "My Digital Savvy",
-        "url": "https://www.mydigitalsavvy.com/",
-        "domain": "mydigitalsavvy.com",
-        "tag": "03 / AGENCY AUDIT FUNNEL",
-        "desc": "High-contrast dark B2B performance marketing site designed to convert local search and paid ad traffic into booked audit calls.",
-        "arch": "#080808 dark surface, bold Inter uppercase display, verifiable metrics strip (185+ clients, 320+ reviews, 4.9 rating) and modular service cards.",
-        "features": ["Sector-Adaptive Hero", "Deliverables Matrix", "Free Audit Capture"],
+        "tag": "04 / EDUCATION · FOUNDER PORTFOLIO",
+        "desc": "Structured soft-skills and career coaching website organising 6 training areas and 8 named programs with clear consultation and enquiry paths.",
+        "arch": "Developed by Aditya Rajbhar during employment at My Digital Savvy (founder work, not a Social Paradox engagement). Features structured program discovery paired with a WhatsApp consultation option and contact form.",
+        "features": ["6 Areas · 8 Programs", "WhatsApp + Form", "Founder Portfolio"],
     },
 ]
 
 FEED_REELS = [
-    ("hotel-rajwada", "Hotel Rajwada", "9:16 REEL", "Hospitality 9:16 reel for Hotel Rajwada"),
-    ("acciojob-campus", "AccioJob", "9:16 REEL", "Education 9:16 reel for AccioJob"),
-    ("cadd-centre", "CADD Centre", "9:16 REEL", "Chandrapur institute 9:16 reel for CADD Centre"),
-    ("sukoon-biryani", "Sukoon Biryani", "9:16 REEL", "Hospitality 9:16 reel for Sukoon Biryani"),
-    ("mango-tree", "The Mango Tree", "9:16 REEL", "Concept cafe 9:16 launch reel for The Mango Tree"),
-    ("santkrupa-foods", "Santkrupa Foods", "9:16 REEL", "Food and dining 9:16 reel for Santkrupa Foods"),
-    ("showreel", "Showreel", "9:16 AD", "Paid creative 9:16 agency showreel"),
-    ("fashion-editorial", "Floral Editorial", "9:16 FILM", "Fashion outdoor editorial 9:16 film"),
-    ("roka-glow", "Glow of Roka", "9:16 REEL", "Wedding highlight 9:16 reel"),
-    ("roka-story", "Uniform to Roka", "9:16 REEL", "Storytelling celebration 9:16 reel"),
-    ("konkan-creator", "Konkan Road Trip", "9:16 CREATOR", "Creator travel campaign 9:16 reel"),
-    ("chandrapur-1am", "1 AM, Chandrapur", "9:16 FILM", "Narrative short film 9:16 cut"),
+    ("showreel", "Agency Showreel", "9:16 REEL", "Multi-brand 9:16 production showreel"),
+    ("hotel-rajwada", "Hotel Rajwada", "HOSPITALITY", "Hospitality 9:16 walkthrough reel"),
+    ("santkrupa-foods", "Santkrupa Foods", "FOOD & DINING", "Food and dining 9:16 story reel"),
+    ("fashion-editorial", "Floral Editorial", "BRAND FILM", "Fashion outdoor editorial 9:16 film"),
+    ("roka-glow", "Wedding Highlights", "WEDDING REEL", "Wedding celebration 9:16 reel format"),
+    ("roka-story", "Narrative Cut", "9:16 STORY", "Personal storytelling vertical reel"),
+    ("konkan-creator", "Creator Travelogue", "CREATOR", "Travel campaign 9:16 creator reel"),
+    ("acciojob-campus", "Campus Format", "EDUCATION", "Education campus storytelling reel"),
+    ("chandrapur-1am", "1 AM, Chandrapur", "SHORT FILM", "Night-time narrative 9:16 cut"),
 ]
 
 
@@ -184,11 +162,17 @@ def local_business_jsonld():
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "Social Paradox",
-        "description": ("9:16 reels, paid media and conversion websites built for hospitality, "
-                        "education and manufacturing businesses."),
+        "description": ("Social-first creative and digital growth agency in Nagpur connecting "
+                        "content production, social media, paid media and websites."),
         "url": SITE_URL,
         "email": EMAIL,
         "telephone": f"+{WHATSAPP_NUMBER}",
+        "founder": [
+            {"@type": "Person", "name": "Aditya Rajbhar"},
+            {"@type": "Person", "name": "Umakant Mishra"},
+            {"@type": "Person", "name": "Ameen Pathan"},
+        ],
+        "areaServed": "Nagpur and Vidarbha",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Akar Layout, Byramji Town",
@@ -250,9 +234,9 @@ def header(active=""):
         <a class="sp-nav-link{cls('services')}" href="services.html" aria-haspopup="true" aria-expanded="false">Services {CHEV_SVG}</a>
         <div class="sp-dd">
           <a href="services.html"><span class="dot">ALL</span> Services Overview</a>
-          <a href="content-production.html"><span class="dot">01</span> Content Marketing &amp; Reels</a>
-          <a href="paid-advertising.html"><span class="dot">02</span> Paid Media (Meta &amp; Google)</a>
-          <a href="website-development.html"><span class="dot">03</span> Conversion Websites</a>
+          <a href="content-production.html"><span class="dot">01</span> Content &amp; Social Media</a>
+          <a href="paid-advertising.html"><span class="dot">02</span> Paid Media &amp; Performance</a>
+          <a href="website-development.html"><span class="dot">03</span> Websites &amp; Ecommerce</a>
         </div>
       </div>
       <div class="sp-nav-item"><a class="sp-nav-link{cls('work')}" href="work.html">Case Studies</a></div>
@@ -283,14 +267,14 @@ def header(active=""):
   <a class="mm-link" href="about.html"><span class="idx">08</span> About</a>
   <a class="mm-link" href="contact.html"><span class="idx">09</span> Contact</a>
   <div class="mm-sub">
-    <a class="sp-btn sp-btn-green" href="{whatsapp_href()}" target="_blank" rel="noopener noreferrer">{CHAT_SVG} <span>WhatsApp Directly</span></a>
+    <a class="sp-btn sp-btn-green" href="{whatsapp_href()}" target="_blank" rel="noopener noreferrer">{CHAT_SVG} <span>Let's Talk</span></a>
     <a class="sp-btn sp-btn-blue" href="work.html"><span>See Our Work</span> {ARROW_SVG}</a>
   </div>
 </div>
 """
 
 
-def marquee(label="Brands we've worked with", items=None):
+def marquee(label="Selected founder portfolio associations", items=None):
     items = CLIENT_LOGOS if items is None else items
     boxes = "".join(
         f'<div class="sp-marquee-item">'
@@ -300,7 +284,7 @@ def marquee(label="Brands we've worked with", items=None):
     )
     return f"""
 <!-- ================= CLIENT LOGO MARQUEE ================= -->
-<section aria-label="Clients and Brands" class="sp-marquee-sec">
+<section aria-label="Founder portfolio and production associations" class="sp-marquee-sec">
   <div class="sp-wrap sp-marquee-inner">
     <div class="sp-marquee-lbl">
       <span class="sp-marquee-title">{label}</span>
@@ -372,7 +356,7 @@ def websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href=
             <a class="sp-web-live-link" href="{w["url"]}" target="_blank" rel="noopener noreferrer">Visit Site \u2197</a>
           </div>
           <p class="t-body-sm {'c-muted-dark' if is_dark else 'c-muted'}">{w["desc"]}</p>
-          <p class="sp-web-arch t-body-sm {'c-muted-dark' if is_dark else 'c-muted'}"><strong>UI System:</strong> {w["arch"]}</p>
+          <p class="sp-web-arch t-body-sm {'c-muted-dark' if is_dark else 'c-muted'}"><strong>Attribution &amp; Scope:</strong> {w["arch"]}</p>
           <div class="sp-web-chips">
             {''.join(f'<span class="sp-web-chip">{feat}</span>' for feat in w["features"])}
           </div>
@@ -385,12 +369,12 @@ def websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href=
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm {kicker_cls}">CONVERSION WEBSITES \u00b7 LIVE CLIENT BUILDS</span>
-        <h2 class="t-display-lg" style="color:{head_color}">WEBSITES WE'VE DESIGNED &amp; BUILT.</h2>
+        <span class="t-mono-sm {kicker_cls}">WEBSITE PORTFOLIO · EARLIER FOUNDER WORK</span>
+        <h2 class="t-display-lg" style="color:{head_color}">ECOMMERCE &amp; SERVICE WEBSITE BUILDS.</h2>
       </div>
-      <a class="sp-link-ul" href="{cta_href}">Start Your Website \u2192</a>
+      <a class="sp-link-ul" href="{cta_href}">Discuss Your Project \u2192</a>
     </div>
-    <div class="sp-grid-3">{cards}</div>
+    <div class="sp-grid-2">{cards}</div>
   </div>
 </section>
 """
@@ -398,29 +382,28 @@ def websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href=
 
 def service_mockup_html(kind):
     if kind == "paid-media":
-        return """<div class="sp-ui-mock sp-ui-ads sp-ui-site dark" aria-label="Meta Ads Manager paid media campaign dashboard preview">
+        return """<div class="sp-ui-mock sp-ui-ads sp-ui-site dark" aria-label="GrwthXpert Meta Ads Manager campaign results view">
   <div class="sp-ui-browser dark">
     <span class="sp-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="sp-ui-url"><span class="lock" aria-hidden="true"></span>Meta Ads Manager</span>
   </div>
   <div class="sp-ui-ads-stage">
-    <img src="assets/media/paid-media-showcase.png" alt="Meta Ads Manager multi-campaign dashboard overview managed by Social Paradox" width="1918" height="722">
+    <img src="assets/media/paid-media-showcase.png" alt="Live Meta Ads Manager view showing Shaadigraphy and Moccino Cafe campaigns" width="1918" height="722">
   </div>
-  <div class="sp-ui-foot">CAMPAIGNS \u00b7 AD SETS \u00b7 BREAKDOWNS</div>
+  <div class="sp-ui-foot">CAMPAIGNS · CONVERSATIONS · ATTRIBUTION</div>
 </div>"""
     if kind == "website":
-        return """<div class="sp-ui-mock sp-ui-web sp-ui-site" data-site-switcher aria-label="Full-page live client website portfolio switcher">
+        return """<div class="sp-ui-mock sp-ui-web sp-ui-site" data-site-switcher aria-label="Founder website development portfolio switcher">
   <div class="sp-ui-browser">
     <span class="sp-ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <div class="sp-site-tabs" role="tablist" aria-label="Live client website previews">
-      <button type="button" class="sp-site-tab is-active" role="tab" aria-selected="true" data-site-tab="0" data-site-src="assets/media/website-showcase.png" data-site-alt="AG Elements 925 silver jewellery e-commerce storefront">AG Elements</button>
-      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="1" data-site-src="assets/media/website-showcase-aims.png" data-site-alt="AIM's Training Academy soft skills website">AIM's</button>
-      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="2" data-site-src="assets/media/website-showcase-trading.png" data-site-alt="My Digital Savvy dark B2B agency website">DigitalSavvy</button>
+    <div class="sp-site-tabs" role="tablist" aria-label="Founder website portfolio builds">
+      <button type="button" class="sp-site-tab is-active" role="tab" aria-selected="true" data-site-tab="0" data-site-src="assets/media/website-showcase.png" data-site-alt="AG Elements online 925 sterling silver jewellery storefront built by Aditya Rajbhar">AG Elements</button>
+      <button type="button" class="sp-site-tab" role="tab" aria-selected="false" data-site-tab="1" data-site-src="assets/media/website-showcase-aims.png" data-site-alt="AIM Soft Skill Training 6-area 8-program website built by Aditya Rajbhar">AIM Soft Skills</button>
     </div>
   </div>
   <div class="sp-ui-site-stage">
     <div class="sp-ui-site-viewport">
-      <img src="assets/media/website-showcase.png" alt="AG Elements 925 silver jewellery e-commerce storefront" width="1280" height="7800" data-site-img>
+      <img src="assets/media/website-showcase.png" alt="AG Elements online 925 sterling silver jewellery storefront built by Aditya Rajbhar" width="1280" height="7800" data-site-img>
     </div>
   </div>
 </div>"""

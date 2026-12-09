@@ -18,16 +18,16 @@ SHARED = dict()
 
 def work_body():
     wa = whatsapp_href()
-    marq = SHARED["marquee"]("SELECTED WORK \u00b7 REAL PROJECTS, REAL NUMBERS", SHARED.get("CLIENT_ITEMS"))
+    marq = SHARED["marquee"]("SELECTED WORK \u00b7 VERIFIED FOUNDER CAMPAIGNS &amp; WEB BUILDS", SHARED.get("CLIENT_ITEMS"))
     reels_grid_html = "".join(reel_card(slug, title, cat, cap) for slug, title, cat, cap in REEL_GALLERY)
     return f"""
 <!-- 01 - CASE STUDIES HERO -->
 <section id="work" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-subhero-grid">
     <div class="sp-subhero-copy">
-      <span class="sp-pill sp-pill-yellow">HOSPITALITY \u00b7 EDUCATION \u00b7 MANUFACTURING</span>
-      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">PROOF IN EVERY <span class="sp-hl">FRAME.</span></h1>
-      <p class="t-body-lg c-muted" style="max-width:36rem">Real projects for businesses across Nagpur, Chandrapur and Vidarbha, with the outcomes those businesses reported.</p>
+      <span class="sp-pill sp-pill-yellow">FOUNDER PORTFOLIO \u00b7 VERIFIED CASE STUDIES</span>
+      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">WORK THAT SPEAKS FOR <span class="sp-hl">ITSELF.</span></h1>
+      <p class="t-body-lg c-muted" style="max-width:36rem">Selected paid media campaigns and website builds created by our founders, with verified Ads Manager data and explicit project attribution.</p>
       <div class="sp-hero-ctas">
         <a class="sp-btn sp-btn-blue" href="#featured-cases">
           <span>See Our Work</span>
@@ -35,23 +35,23 @@ def work_body():
         </a>
         <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
           {CHAT_SVG}
-          <span>WhatsApp Enquiry</span>
+          <span>Let's Talk</span>
         </a>
       </div>
     </div>
 
     <div class="sp-subhero-stats">
       <div class="sp-metric">
-        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">30+</span>
-        <span class="t-body-sm c-muted">Clients</span>
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">55 Chats</span>
+        <span class="t-body-sm c-muted">Moccino (\u20b98.65)</span>
       </div>
       <div class="sp-metric">
-        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">600+</span>
-        <span class="t-body-sm c-muted">Videos</span>
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">54 Chats</span>
+        <span class="t-body-sm c-muted">Shaadigraphy (\u20b916.30)</span>
       </div>
       <div class="sp-metric">
-        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">99%</span>
-        <span class="t-body-sm c-muted">Happy</span>
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">2 Sites</span>
+        <span class="t-body-sm c-muted">AG &amp; AIM's Builds</span>
       </div>
     </div>
   </div>
@@ -63,34 +63,34 @@ def work_body():
 <section id="featured-cases" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col">
-      <span class="t-mono-sm c-yellow">FEATURED WORK</span>
-      <h2 class="t-display-lg" style="color:var(--sp-white)">FLAGSHIP GROWTH LOOPS.</h2>
+      <span class="t-mono-sm c-yellow">VERIFIED ADS MANAGER CASE STUDIES</span>
+      <h2 class="t-display-lg" style="color:var(--sp-white)">PROOF BEHIND THE WORK.</h2>
     </div>
 
     <div class="sp-grid-2">
-      <article id="sukoon-biryani" class="sp-case-split">
+      <article id="moccino-cafe" class="sp-case-split">
         <div class="sp-case-split-media">
-          {reel_player("sukoon-biryani", "Sukoon Biryani Dastan'e Sukoon reel")}
+          {reel_player("showreel", "Paid media campaign creative format showcase")}
         </div>
         <div class="sp-case-split-body">
-          <span class="t-mono-sm c-yellow">01 / HOSPITALITY \u00b7 ~4 MONTHS</span>
-          <h3 class="t-headline-md" style="color:var(--sp-white)">Sukoon Biryani</h3>
-          <p class="t-body-sm c-muted-dark">Founder-led content production introducing the people behind the original Chandrapur outlet, reporting 2.4x local search &amp; DMs, +62% repeat dine-in orders, and +18K local followers.</p>
-          <span class="t-mono-sm c-green" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">2.4X SEARCH &amp; DMS \u00b7 +62% REPEAT DINERS</span>
-          <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Discuss Similar Project \u2192</a>
+          <span class="t-mono-sm c-yellow">01 / HOSPITALITY \u00b7 SADAR, NAGPUR \u00b7 FOUNDER WORK</span>
+          <h3 class="t-headline-md" style="color:var(--sp-white)">Moccino Cafe</h3>
+          <p class="t-body-sm c-muted-dark">Earlier client campaign work by the founder: a locally targeted Meta campaign connecting a Nagpur cafe with kitchen and floor staff prospects on WhatsApp, delivering 55 messaging conversations on \u20b9475.81 spent.</p>
+          <span class="t-mono-sm c-green" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">55 CONVERSATIONS \u00b7 \u20b98.65 / CHAT \u00b7 \u20b9475.81 SPEND</span>
+          <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Start a Conversation \u2192</a>
         </div>
       </article>
 
-      <article id="the-mango-tree" class="sp-case-split blue">
+      <article id="shaadigraphy" class="sp-case-split blue">
         <div class="sp-case-split-media">
-          {reel_player("mango-tree", "The Mango Tree signature menu reel")}
+          {reel_player("roka-glow", "Wedding reels visual creative format showcase")}
         </div>
         <div class="sp-case-split-body">
-          <span class="t-mono-sm c-soft-blue">02 / CONCEPT CAF\u00c9 \u00b7 1-MONTH LAUNCH</span>
-          <h3 class="t-headline-md" style="color:var(--sp-white)">The Mango Tree</h3>
-          <p class="t-body-sm c-muted-dark">One-month organic pre-launch reel campaign for a 150+ seat concept cafe with zero paid ads, delivering 600K+ organic views, 35-40K engagements and 250+ opening-night guests at 10 PM.</p>
-          <span class="t-mono-sm c-green" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">600K+ ORGANIC VIEWS \u00b7 ZERO PAID ADS</span>
-          <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Discuss Similar Project \u2192</a>
+          <span class="t-mono-sm c-soft-blue">02 / WEDDING PHOTOGRAPHY \u00b7 FREELANCE BY ADITYA</span>
+          <h3 class="t-headline-md" style="color:var(--sp-white)">Shaadigraphy</h3>
+          <p class="t-body-sm c-muted-dark">Freelance client work (not a Social Paradox client): two messaging campaigns starting 30 conversations (\u20b9456.63, \u20b915.22 each) and 24 conversations (\u20b9423.73, \u20b917.66 each), plus a separate 178 profile-visit campaign (\u20b9185.39, ~\u20b91.04 each).</p>
+          <span class="t-mono-sm c-green" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">54 CHATS (\u20b916.30 WEIGHTED) \u00b7 178 PROFILE VISITS</span>
+          <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Discuss Your Project \u2192</a>
         </div>
       </article>
     </div>
@@ -102,10 +102,10 @@ def work_body():
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm c-muted">PRODUCTIONS ACROSS SECTORS</span>
-        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">REELS &amp; FILMS WE'VE SHIPPED.</h2>
+        <span class="t-mono-sm c-muted">PRODUCTION REELS</span>
+        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">9:16 FILMS &amp; VISUALS.</h2>
       </div>
-      <a class="sp-link-ul" href="contact.html">Request More Examples \u2192</a>
+      <a class="sp-link-ul" href="contact.html">Discuss Your Project \u2192</a>
     </div>
     <div class="sp-grid-3">{reels_grid_html}</div>
   </div>
@@ -113,42 +113,29 @@ def work_body():
 
 {websites_showcase_section(theme_cls="sp-sec-dark", uid="websites", cta_href="website-development.html")}
 
-<!-- 04 - CLIENT PROOF & CASE REEL (CADD CENTRE CHANDRAPUR) -->
-<section id="cadd-centre" class="sp-sec-ivory sp-py-lg">
+<!-- 04 - VERIFIED ATTRIBUTION & EVIDENCE STANDARDS -->
+<section id="attribution" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col">
-      <span class="t-mono-sm c-muted">CHANDRAPUR INSTITUTE \u00b7 CLIENT PROOF</span>
-      <h2 class="t-display-lg" style="color:var(--sp-charcoal)">CADD CENTRE CHANDRAPUR &amp; PARTNER FEEDBACK.</h2>
-    </div>
-
-    <div class="sp-case-split" style="margin-bottom:8px;">
-      <div class="sp-case-split-media">
-        {reel_player("cadd-centre", "CADD Centre Chandrapur institute reel")}
-      </div>
-      <div class="sp-case-split-body">
-        <span class="t-mono-sm c-green">03 / CHANDRAPUR INSTITUTE \u00b7 ON-CAMPUS SHOOT</span>
-        <h3 class="t-headline-md" style="color:var(--sp-white)">CADD Centre Chandrapur</h3>
-        <p class="t-body-sm c-muted-dark">Student-led narrative reel highlighting 1-on-1 CAD training, lab sessions and certification guidance for engineering learners in Chandrapur.</p>
-        <span class="t-mono-sm c-yellow" style="padding-top:8px; border-top:1px solid var(--sp-border-dark);">CAMPUS REEL \u00b7 100% CLIENT-APPROVED</span>
-        <a href="{wa}" target="_blank" rel="noopener noreferrer" class="sp-link-ul" style="align-self:flex-start; margin-top:4px;">Discuss Similar Project \u2192</a>
-      </div>
+      <span class="t-mono-sm c-muted">ATTRIBUTION &amp; EVIDENCE POLICY</span>
+      <h2 class="t-display-lg" style="color:var(--sp-charcoal)">HOW WE REPORT EVERY RESULT.</h2>
     </div>
 
     <div class="sp-grid-2">
       <article class="sp-quote-card white">
-        <span class="sp-pill sp-pill-yellow" style="align-self:flex-start;">01 / VERIFIED CLIENT</span>
+        <span class="sp-pill sp-pill-yellow" style="align-self:flex-start;">01 / VERIFIED SCOPE BOUNDARIES</span>
         <p class="t-body-lg" style="color:var(--sp-charcoal)">
-          &#34;Working with Social Paradox has been a truly professional and creative experience. Their team conducted a complete content shoot for our centre, capturing the essence of what we stand for. From concept to execution, everything was handled smoothly and with great attention to detail. The team was punctual, cooperative, and highly skilled in showcasing our work through visually engaging and meaningful content.&#34;
+          Moccino Cafe (55 conversations) and Shaadigraphy (54 conversations plus 178 profile visits) record Meta messaging and visit actions read directly from GrwthXpert Ads Manager lifetime data. Bookings, hires and client revenue belong solely to client records and are never assumed.
         </p>
-        <span class="t-mono-sm c-muted sp-quote-foot">CADD CENTRE \u00b7 CHANDRAPUR INSTITUTE</span>
+        <span class="t-mono-sm c-muted sp-quote-foot">NO FABRICATED LEADS OR REVENUE CLAIMS</span>
       </article>
 
       <article class="sp-quote-card white">
-        <span class="sp-pill sp-pill-soft-blue" style="align-self:flex-start;">02 / HONEST SCOPE</span>
+        <span class="sp-pill sp-pill-soft-blue" style="align-self:flex-start;">02 / FOUNDER WORK ATTRIBUTION</span>
         <p class="t-body-lg" style="color:var(--sp-charcoal)">
-          Every figure on this page comes from projects we delivered directly. Paid campaign dashboards and custom client websites are shared privately on discovery calls so sensitive business metrics stay confidential.
+          AG Elements (ecommerce store) and AIM Soft Skill Training (website build) were developed by Aditya Rajbhar during prior employment at My Digital Savvy, and Shaadigraphy reflects freelance work. Each entry is labelled truthfully rather than claimed as Social Paradox client outcomes.
         </p>
-        <span class="t-mono-sm c-muted sp-quote-foot">ONLY REAL WORK SHOWN \u00b7 NAGPUR &amp; CHANDRAPUR</span>
+        <span class="t-mono-sm c-muted sp-quote-foot">SOCIAL PARADOX \u00b7 NAGPUR, MAHARASHTRA</span>
       </article>
     </div>
   </div>
@@ -167,9 +154,9 @@ def about_body():
 <section id="about" class="sp-sec-ivory sp-py-lg">
   <div class="sp-wrap sp-svc-grid">
     <div class="sp-svc-body">
-      <span class="sp-pill sp-pill-yellow">ABOUT SOCIAL PARADOX \u00b7 NAGPUR, INDIA</span>
-      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">BUILT TO MAKE BRANDS <span class="sp-hl">IMPOSSIBLE</span> TO IGNORE.</h1>
-      <p class="t-body-lg c-muted" style="max-width:36rem">One team uniting 9:16 reels, paid media and conversion websites for businesses across Nagpur, Chandrapur and India.</p>
+      <span class="sp-pill sp-pill-yellow">SOCIAL-FIRST CREATIVE &amp; GROWTH AGENCY \u00b7 NAGPUR</span>
+      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">FROM <span class="sp-hl">ATTENTION</span> TO ACTION.</h1>
+      <p class="t-body-lg c-muted" style="max-width:36rem">Founded in Nagpur by Aditya Rajbhar, Umakant Mishra and Ameen Pathan. We connect creative production, performance marketing and digital experiences for businesses across Hospitality, Education and Manufacturing.</p>
       <div class="sp-hero-ctas">
         <a class="sp-btn sp-btn-blue" href="work.html">
           <span>See Our Work</span>
@@ -177,22 +164,22 @@ def about_body():
         </a>
         <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
           {CHAT_SVG}
-          <span>WhatsApp Enquiry</span>
+          <span>Let's Talk</span>
         </a>
       </div>
 
       <div class="sp-metrics-row" style="max-width:32rem;">
         <div class="sp-metric">
-          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">30+</span>
-          <span class="t-body-sm c-muted">Clients</span>
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">3 Founders</span>
+          <span class="t-body-sm c-muted">Nagpur Studio</span>
         </div>
         <div class="sp-metric">
-          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">600+</span>
-          <span class="t-body-sm c-muted">Videos</span>
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">100%</span>
+          <span class="t-body-sm c-muted">Client Ad Control</span>
         </div>
         <div class="sp-metric">
-          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">99%</span>
-          <span class="t-body-sm c-muted">Happy</span>
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">1 System</span>
+          <span class="t-body-sm c-muted">Reels, Ads &amp; Web</span>
         </div>
       </div>
     </div>
@@ -210,27 +197,27 @@ def about_body():
 <section id="philosophy" class="sp-sec-dark sp-py-lg">
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head-col" style="max-width:48rem;">
-      <span class="t-mono-sm c-yellow">THE PARADOX</span>
-      <h2 class="t-display-lg" style="color:var(--sp-white)">ATTENTION WITHOUT CONVERSION IS JUST NOISE.</h2>
+      <span class="t-mono-sm c-yellow">CORE PRINCIPLE</span>
+      <h2 class="t-display-lg" style="color:var(--sp-white)">CREATIVE GETS ATTENTION. STRATEGY GIVES IT DIRECTION.</h2>
     </div>
 
     <div class="sp-grid-3">
       <article class="sp-step-card">
-        <span class="t-mono-sm c-yellow">01 / STORY FIRST</span>
-        <h3 class="t-headline-md" style="color:var(--sp-white)">Hooks That Earn Watch Time</h3>
-        <p class="t-body-sm c-muted-dark">Human-led 9:16 storytelling built to stop the scroll across hospitality, campus and B2B feeds.</p>
+        <span class="t-mono-sm c-yellow">01 / CREATIVE</span>
+        <h3 class="t-headline-md" style="color:var(--sp-white)">Ideas Worth Watching</h3>
+        <p class="t-body-sm c-muted-dark">Short-form videos, brand films and campaign creatives built through purposeful storytelling and consistent execution.</p>
       </article>
 
       <article class="sp-step-card">
-        <span class="t-mono-sm c-soft-blue">02 / DATA BACKED</span>
-        <h3 class="t-headline-md" style="color:var(--sp-white)">Creative Meets Paid Scale</h3>
-        <p class="t-body-sm c-muted-dark">We test creatives inside Meta &amp; search campaigns so ad spend amplifies what already works.</p>
+        <span class="t-mono-sm c-soft-blue">02 / PERFORMANCE</span>
+        <h3 class="t-headline-md" style="color:var(--sp-white)">Measured Campaigns</h3>
+        <p class="t-body-sm c-muted-dark">Meta ad campaigns built around meaningful reach, conversations and enquiries inside your own business ad account.</p>
       </article>
 
       <article class="sp-step-card">
-        <span class="t-mono-sm c-green">03 / BUILT TO CLOSE</span>
-        <h3 class="t-headline-md" style="color:var(--sp-white)">Zero-Friction Funnels</h3>
-        <p class="t-body-sm c-muted-dark">Clicks land on fast mobile pages wired cleanly to WhatsApp enquiries and discovery calls.</p>
+        <span class="t-mono-sm c-green">03 / DIGITAL EXPERIENCES</span>
+        <h3 class="t-headline-md" style="color:var(--sp-white)">Built For Enquiries</h3>
+        <p class="t-body-sm c-muted-dark">Websites and ecommerce storefronts engineered so visitors understand your offer clearly and enquire easily.</p>
       </article>
     </div>
   </div>
@@ -241,7 +228,7 @@ def about_body():
   <div class="sp-wrap sp-studio-grid">
     <div class="sp-studio-photos">
       <div class="sp-reel-screen" style="border:2px solid var(--sp-charcoal);">
-        <img src="assets/media/sukoon-biryani.jpg" alt="On-set vertical reel production">
+        <img src="assets/media/hotel-rajwada.jpg" alt="On-set vertical reel production">
       </div>
       <div class="sp-reel-screen" style="border:2px solid var(--sp-charcoal);">
         <img src="assets/media/showreel.jpg" alt="Paid media creative shoot">
@@ -268,8 +255,8 @@ def about_body():
         </div>
       </div>
 
-      <a class="sp-btn sp-btn-blue" href="paid-advertising.html">
-        <span>Explore Our Services</span>
+      <a class="sp-btn sp-btn-blue" href="services.html">
+        <span>Explore Services</span>
         {ARROW_SVG}
       </a>
     </div>
@@ -290,8 +277,8 @@ def contact_body():
   <div class="sp-wrap sp-subhero-grid">
     <div class="sp-subhero-copy">
       <span class="sp-pill sp-pill-yellow">CONTACT \u00b7 {ADDRESS_SHORT}</span>
-      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">LET'S TALK ABOUT YOUR <span class="sp-hl">BUSINESS.</span></h1>
-      <p class="t-body-lg c-muted" style="max-width:36rem">Tell us what you're building and what you want to achieve. Reach us directly on WhatsApp, email, or submit the enquiry form below.</p>
+      <h1 class="t-display-xl" style="color:var(--sp-charcoal)">YOUR NEXT STAGE OF GROWTH STARTS WITH A <span class="sp-hl">CONVERSATION.</span></h1>
+      <p class="t-body-lg c-muted" style="max-width:36rem">Tell us about your business, your goals and where you need support. Let's find the right way forward across content, ads and your website.</p>
     </div>
 
     <div class="sp-subhero-stats" style="grid-template-columns:1fr; gap:14px;">

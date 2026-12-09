@@ -28,23 +28,23 @@ def _service_hero(badge, title_html, sub, cta_label="See Our Work", cta_href="wo
         </a>
         <a class="sp-btn sp-btn-green" href="{wa}" target="_blank" rel="noopener noreferrer">
           {CHAT_SVG}
-          <span>WhatsApp Enquiry</span>
+          <span>Let's Talk</span>
         </a>
       </div>
     </div>
 
     <div class="sp-subhero-stats">
       <div class="sp-metric">
-        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">30+</span>
-        <span class="t-body-sm c-muted">Clients</span>
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">3</span>
+        <span class="t-body-sm c-muted">Nagpur Founders</span>
       </div>
       <div class="sp-metric">
-        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">600+</span>
-        <span class="t-body-sm c-muted">Videos</span>
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">100%</span>
+        <span class="t-body-sm c-muted">Client Ad Control</span>
       </div>
       <div class="sp-metric">
-        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">99%</span>
-        <span class="t-body-sm c-muted">Happy</span>
+        <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">1</span>
+        <span class="t-body-sm c-muted">Connected System</span>
       </div>
     </div>
   </div>
@@ -120,7 +120,7 @@ def _steps_section(kicker="HOW WE WORK", title="FROM AUDIT TO SCALE.", steps=Non
 """
 
 
-def _faq_section(items, intro="Clear answers before we begin. Anything else? Ask on the discovery call."):
+def _faq_section(items, intro="Direct answers about scope, ownership and how we work together."):
     rows = "".join(
         f'<details{" open" if k == 0 else ""}><summary>{q}<span class="sp-faq-x"></span></summary><div class="sp-faq-a">{a}</div></details>'
         for k, (q, a) in enumerate(items)
@@ -145,9 +145,9 @@ def _faq_section(items, intro="Clear answers before we begin. Anything else? Ask
 
 def _other_services(current):
     all_s = [
-        ("content", "01 / PILLAR", "Content Marketing", "Hook-led 9:16 reels and shoots.", "content-production.html", "fashion-editorial", None),
-        ("paid", "02 / PILLAR", "Paid Media", "Meta & Google funnels built for enquiries.", "paid-advertising.html", "showreel", "paid-media"),
-        ("web", "03 / PILLAR", "Website", "Fast mobile-first conversion pages.", "website-development.html", "hotel-rajwada", "website"),
+        ("content", "01 / CAPABILITY", "Content & Social", "Short-form videos, films and social management.", "content-production.html", "fashion-editorial", None),
+        ("paid", "02 / CAPABILITY", "Paid Media & Performance", "Targeted campaigns focused on enquiries.", "paid-advertising.html", "showreel", "paid-media"),
+        ("web", "03 / CAPABILITY", "Website & Ecommerce", "Digital experiences built to move visitors forward.", "website-development.html", "hotel-rajwada", "website"),
     ]
     def _media_for(key, title, img, mock):
         if mock:
@@ -188,9 +188,9 @@ def _other_services(current):
 
 def services_overview_body():
     hero = _service_hero(
-        "3 CORE SERVICES \u00b7 1 GROWTH SYSTEM",
-        'SERVICES BUILT TO <span class="sp-hl">BRING CLIENTS.</span>',
-        "Content marketing, paid media and conversion websites planned under one roof so attention turns directly into WhatsApp enquiries and booked calls.",
+        "CONNECTED SERVICES \u00b7 FROM ATTENTION TO ACTION",
+        'BUILT AROUND WHAT MOVES YOUR <span class="sp-hl">BUSINESS</span> FORWARD.',
+        "Creative production, strategic social media, paid media performance and conversion-focused websites designed as one connected system.",
         cta_label="See Our Work",
         cta_href="work.html",
     )
@@ -199,23 +199,23 @@ def services_overview_body():
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm c-muted">WHAT WE DO</span>
-        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">THREE CONNECTED SERVICES.</h2>
+        <span class="t-mono-sm c-muted">CORE CAPABILITIES</span>
+        <h2 class="t-display-lg" style="color:var(--sp-charcoal)">CREATIVE, PERFORMANCE &amp; DIGITAL EXPERIENCES.</h2>
       </div>
-      <a href="work.html" class="sp-link-ul">See Client Results \u2192</a>
+      <a href="work.html" class="sp-link-ul">See Our Work \u2192</a>
     </div>
 
     <div class="sp-grid-3">
       <a href="#content-marketing" class="sp-pillar-card">
         <div class="sp-pillar-media">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Content Marketing 9:16 reel preview">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/fashion-editorial.jpg" aria-label="Content production and short-form video sample">
             <source src="assets/media/fashion-editorial.mp4" type="video/mp4">
           </video>
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="t-mono-sm c-muted">01 / SERVICE</span>
-          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Content Marketing</h3>
-          <p class="t-body-sm c-muted">Hook-led 9:16 reels, shoots and brand films built for organic reach and trust.</p>
+          <span class="t-mono-sm c-muted">01 / CONTENT &amp; SOCIAL</span>
+          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Content Production</h3>
+          <p class="t-body-sm c-muted">Short-form videos, brand films and social calendars built through purposeful storytelling.</p>
         </div>
       </a>
 
@@ -224,9 +224,9 @@ def services_overview_body():
           {service_mockup_html("paid-media")}
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="t-mono-sm c-yellow">02 / SERVICE</span>
+          <span class="t-mono-sm c-yellow">02 / PERFORMANCE</span>
           <h3 class="t-headline-md" style="color:var(--sp-white)">Paid Media</h3>
-          <p class="t-body-sm c-muted-dark">Meta &amp; Google ad campaigns that test creatives weekly and scale enquiries.</p>
+          <p class="t-body-sm c-muted-dark">Targeted advertising campaigns focused on meaningful reach, messaging conversations and enquiries.</p>
         </div>
       </a>
 
@@ -235,9 +235,9 @@ def services_overview_body():
           {service_mockup_html("website")}
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
-          <span class="t-mono-sm c-muted">03 / SERVICE</span>
-          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Website</h3>
-          <p class="t-body-sm c-muted">Fast, mobile-first conversion sites engineered for booked calls and WhatsApp leads.</p>
+          <span class="t-mono-sm c-muted">03 / DIGITAL EXPERIENCES</span>
+          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Websites &amp; Ecommerce</h3>
+          <p class="t-body-sm c-muted">Digital experiences built to communicate value clearly and make it easy for visitors to enquire.</p>
         </div>
       </a>
     </div>
@@ -245,41 +245,41 @@ def services_overview_body():
 </section>
 """
     content_band = _pillar_band(
-        "content-marketing", "sp-sec-ivory", "sp-pill-yellow", "01 / CONTENT MARKETING", "CONTENT MARKETING",
-        "Attention starts with strong storytelling. We script monthly retention hooks, film on location at your venue, cafe, campus or factory, and edit 9:16 reels ready for both organic growth and paid ad scaling.",
+        "content-marketing", "sp-sec-ivory", "sp-pill-yellow", "01 / CONTENT & SOCIAL", "IDEAS WORTH WATCHING. STORIES WORTH REMEMBERING.",
+        "We create short-form videos, brand films and campaign creatives paired with consistent social planning and profile optimisation so your brand stands out clearly.",
         [
-            ("01 / STRATEGY", "Monthly content calendar built around audience hooks and real brand proof."),
-            ("02 / PRODUCTION", "On-location video shoots, founder interviews and clean product photography."),
-            ("03 / POST-EDIT", "9:16 vertical cuts, captions, color grading and crisp sound design."),
+            ("CREATIVE & STRATEGY", "Creative direction, content calendars, scriptwriting and profile optimisation."),
+            ("PRODUCTION & EDIT", "Video production, 9:16 reels and short-form editing tailored to your brand."),
+            ("SOCIAL MANAGEMENT", "Consistent creative design, captions, copywriting and channel publishing."),
         ],
-        "fashion-editorial", "9:16 REELS", "Explore Content Marketing", dark=False, cta_href="content-production.html",
+        "fashion-editorial", "9:16 VIDEO", "Explore Content & Social", dark=False, cta_href="content-production.html",
     )
     paid_band = _pillar_band(
-        "paid-media", "sp-sec-dark", "sp-pill-soft-blue", "02 / PAID MEDIA", "PAID MEDIA",
-        "Great reels deserve targeted distribution. We structure Meta (Instagram & Facebook) and high-intent Google campaigns around real enquiries, testing hooks every week inside ad accounts you own 100%.",
+        "paid-media", "sp-sec-dark", "sp-pill-soft-blue", "02 / PAID MEDIA & PERFORMANCE", "TURN ATTENTION INTO MEASURABLE ACTION.",
+        "We build and optimise targeted Meta advertising campaigns focused on meaningful reach, messaging conversations and qualified enquiries inside your own business ad account.",
         [
-            ("01 / META ADS", "Prospecting, local targeting, retargeting and direct WhatsApp lead flows."),
-            ("02 / GOOGLE ADS", "High-intent search capture for buyers actively searching your category."),
-            ("03 / REPORTING", "Plain-language weekly creative audits and transparent management vs ad spend."),
+            ("META CAMPAIGNS", "Campaign strategy, precise local/audience targeting and retargeting setups."),
+            ("LEAD & CHAT FLOWS", "Messaging conversation and lead generation structures tracked cleanly."),
+            ("OWNERSHIP & REPORT", "Full ad account ownership in your name paired with plain performance reporting."),
         ],
-        "showreel", "META & GOOGLE", "Explore Paid Media", dark=True, cta_href="paid-advertising.html", mockup_kind="paid-media",
+        "showreel", "META ADS", "Explore Paid Media", dark=True, cta_href="paid-advertising.html", mockup_kind="paid-media",
     )
     web_band = _pillar_band(
-        "website", "sp-sec-white", "sp-pill-green", "03 / WEBSITE", "WEBSITE DEVELOPMENT",
-        "Clicks from reels and ads leak away on slow, confusing templates. We architect fast, mobile-first D2C storefronts, training academy sites and B2B audit funnels designed directly around WhatsApp conversations and bookings.",
+        "website", "sp-sec-white", "sp-pill-green", "03 / WEBSITES & ECOMMERCE", "DIGITAL EXPERIENCES BUILT TO MOVE VISITORS FORWARD.",
+        "We build WordPress business sites, ecommerce storefronts and landing pages that present your offer clearly and turn social or ad traffic into direct enquiries.",
         [
-            ("01 / STOREFRONTS", "Editorial D2C catalogues (like AG Elements) with quick-add grids, trust strips and gift finders."),
-            ("02 / ACADEMIES", "Training & coaching hubs (like AIM's Academy) pairing program clarity with enquiry routing."),
-            ("03 / B2B FUNNELS", "High-contrast audit platforms (like My Digital Savvy) built for speed, SEO and direct lead intake."),
+            ("WORDPRESS & LANDING", "Conversion-focused websites and structured multi-program service portals."),
+            ("ECOMMERCE STORES", "Category browsing, product pages, cart workflows and card/UPI checkout."),
+            ("CONVERSION PATHS", "Clear WhatsApp consultation paths and enquiry forms under your domain ownership."),
         ],
-        "hotel-rajwada", "CONVERSION UI", "Explore Website Builds", dark=False, cta_href="website-development.html", mockup_kind="website",
+        "hotel-rajwada", "WEB BUILDS", "Explore Websites", dark=False, cta_href="website-development.html", mockup_kind="website",
     )
-    steps = _steps_section("HOW THEY CONNECT", "ONE ENGINE. ZERO SILOS.", [
-        ("STEP 01", "Content Captures Attention", "Authentic 9:16 reels show your real work and stop local & buyer scroll."),
-        ("STEP 02", "Paid Media Scales Reach", "Winning hooks become targeted Meta and Google ads reaching ready buyers."),
-        ("STEP 03", "Website Closes Enquiries", "Mobile-first pages convert traffic directly into WhatsApp chats & booked calls."),
+    steps = _steps_section("HOW THE SYSTEM WORKS", "FROM ATTENTION TO ACTION.", [
+        ("STEP 01", "Storytelling & Social Clarity", "Short-form video, social calendars and profile clarity communicate your offer first."),
+        ("STEP 02", "Targeted Paid Distribution", "Meta campaigns reach the right local and category audiences at transparent ad costs."),
+        ("STEP 03", "Frictionless Website Capture", "Clear landing and storefront journeys convert attention into conversations and orders."),
     ])
-    return hero + marquee("CONTENT MARKETING \u00b7 PAID MEDIA \u00b7 WEBSITES") + overview_cards + content_band + paid_band + web_band + steps
+    return hero + marquee("CONTENT PRODUCTION \u00b7 PAID MEDIA \u00b7 WEBSITES") + overview_cards + content_band + paid_band + web_band + steps
 
 
 # ----------------------------------------------------------------------------
@@ -288,43 +288,44 @@ def services_overview_body():
 
 def paid_ads_body():
     hero = _service_hero(
-        "02 / PAID MEDIA \u00b7 META & GOOGLE",
-        'PAID MEDIA THAT TURNS ATTENTION INTO <span class="sp-hl">ENQUIRIES.</span>',
-        "Targeted Meta (Facebook & Instagram) and high-intent search campaigns structured around enquiries, leads and booked WhatsApp conversations.",
-        cta_label="Let's Plan Your Campaign",
+        "02 / PAID MEDIA & PERFORMANCE",
+        'TURN ATTENTION INTO <span class="sp-hl">MEASURABLE</span> ACTION.',
+        "We build and optimise targeted Meta advertising campaigns focused on meaningful reach, messaging conversations and qualified enquiries.",
+        cta_label="See Our Work",
+        cta_href="work.html#featured-cases",
     )
     pillar = _pillar_band(
-        "paid-media", "sp-sec-dark", "sp-pill-soft-blue", "02 / PILLAR", "PAID MEDIA",
-        "Every campaign starts with one goal: reaching buyers who are ready to act, testing creative winners and cutting wasted spend.",
+        "paid-media", "sp-sec-dark", "sp-pill-soft-blue", "02 / PERFORMANCE", "PAID MEDIA & PERFORMANCE",
+        "Every campaign is structured around the real commercial step your business needs: messaging conversations, profile discovery or lead enquiries.",
         [
-            ("01 / META ADS", "Creative testing, retargeting and WhatsApp lead flows."),
-            ("02 / GOOGLE ADS", "High-intent search capture with clear attribution."),
-            ("03 / OPTIMISE", "Weekly performance reviews reported in plain language."),
+            ("META ADS & TARGETING", "Campaign strategy, local and category audience targeting and retargeting."),
+            ("CONVERSATION FUNNELS", "Direct WhatsApp and Instagram DM messaging setups and lead forms."),
+            ("OPTIMISATION", "Ongoing campaign tuning and plain-language performance reporting."),
         ],
-        "showreel", "9:16 AD", "Discuss Paid Media", dark=True, mockup_kind="paid-media",
+        "showreel", "META ADS", "Discuss Your Project", dark=True, mockup_kind="paid-media",
     )
     honest = _pillar_band(
-        "standards", "sp-sec-white", "sp-pill-yellow", "HONEST REPORTING", "WHAT WE DON'T PROMISE",
-        "Plenty of agencies guarantee fixed leads or instant ROAS. We don't guess: you keep full ownership of your ad account and see every number directly.",
+        "standards", "sp-sec-white", "sp-pill-yellow", "OWNERSHIP & TRANSPARENCY", "ACCOUNT ACCESS & HONESTY",
+        "Your ad account belongs to your business from day one. Media spend is paid directly by you to the platform so every rupee remains visible.",
         [
-            ("OWNERSHIP", "Your ad account, pixels and audiences stay in your business name."),
-            ("TRANSPARENCY", "Management fee and media budget are quoted separately in writing."),
-            ("NO GUESSWORK", "Real account metrics reported monthly instead of cherry-picked screenshots."),
+            ("CLIENT OWNERSHIP", "Ad account, pixels and audience data stay in your business name."),
+            ("SEPARATE MEDIA SPEND", "Agency management and platform ad spend are always kept separate."),
+            ("NO FALSE PROMISES", "No guaranteed sales or invented ROAS promises; performance is reported clearly."),
         ],
-        "sukoon-biryani", "META ADS", "Start a Conversation", dark=False,
+        "hotel-rajwada", "PAID MEDIA", "Start a Conversation", dark=False,
     )
-    steps = _steps_section("HOW CAMPAIGNS RUN", "FROM AUDIT TO SCALE.", [
-        ("STEP 01", "Audit & Funnel Strategy", "Map offer clarity, unit economics, target audiences and conversion leaks."),
-        ("STEP 02", "Creative & Launch", "Produce hook-first ad creatives, set tracking and launch approved budgets."),
-        ("STEP 03", "Test & Scale Winners", "Cut underperforming ad sets weekly and double down on profitable hooks."),
+    steps = _steps_section("CAMPAIGN WORKFLOW", "AUDIT. STRUCTURE. OPTIMISE.", [
+        ("STEP 01", "Offer & Path Review", "Align campaign goals with your creatives, WhatsApp path and website landing page."),
+        ("STEP 02", "Campaign Launch", "Set up audiences, tracking events and approved creative variants inside your ad account."),
+        ("STEP 03", "Review & Refine", "Monitor cost per conversation or enquiry and refine audiences and creative over time."),
     ])
     faq = _faq_section([
-        ("How much should I budget for ads?", "Media spend depends on your city, category and goal. Management fees and platform ad spend are explained separately so you know exactly where every rupee goes."),
-        ("Which platforms do you manage?", "Our core focus is Meta (Facebook & Instagram) plus targeted search campaigns when high-intent queries fit your business."),
-        ("How soon do campaigns stabilise?", "Campaigns typically exit their learning phase in the first two to three weeks. We review creative performance weekly and adjust based on real enquiries."),
-        ("Do I keep ownership of the ad account?", "Yes, always. Accounts run in your business's name with full admin ownership."),
+        ("Is media spend included in your service fee?", "No. Media budget is always separate and paid directly by you to Meta from your own ad account. Our fee covers campaign strategy, creative coordination, management and reporting so media spend stays completely transparent."),
+        ("Who owns the Meta ad account and pixel?", "You do. Your ad account is created in your business name with your payment method, and all audiences, pixels and historical data remain yours during and after any engagement."),
+        ("Do you guarantee leads, bookings or sales?", "No. We build connected campaign structures, creative and tracking, and report real metrics such as messaging conversations and clicks honestly. Final bookings and revenue depend on your offer, follow-up and market."),
+        ("Which businesses is paid media suited for?", "We prioritise hospitality, education and manufacturing businesses in Nagpur and Vidarbha, alongside select service and ecommerce brands ready to track real enquiries."),
     ])
-    return hero + marquee("PAID MEDIA \u00b7 META & SEARCH CAMPAIGNS") + pillar + honest + steps + faq + _other_services("paid")
+    return hero + marquee("PAID MEDIA \u00b7 TARGETED META CAMPAIGNS") + pillar + honest + steps + faq + _other_services("paid")
 
 
 # ----------------------------------------------------------------------------
@@ -333,30 +334,31 @@ def paid_ads_body():
 
 def content_production_body():
     hero = _service_hero(
-        "01 / CONTENT MARKETING \u00b7 600+ VIDEOS",
-        'CONTENT WORTH <span class="sp-hl">WATCHING.</span>',
-        "Scripted, shot and edited 9:16 reels, brand films and location photography built to stop the scroll across Hospitality, Education and Manufacturing.",
-        cta_label="Book a Shoot Call",
+        "01 / CONTENT PRODUCTION & SOCIAL MEDIA",
+        'IDEAS WORTH WATCHING. STORIES WORTH <span class="sp-hl">REMEMBERING.</span>',
+        "We create short-form videos, brand films and campaign creatives paired with consistent social planning so people recognise and trust your business.",
+        cta_label="See Our Work",
+        cta_href="work.html#reels",
     )
     pillar = _pillar_band(
-        "content-marketing", "sp-sec-white", "sp-pill-yellow", "01 / PILLAR", "CONTENT MARKETING",
-        "Hook-led 9:16 video and photography produced from concept to final edit, planned so every shoot delivers weeks of publish-ready content.",
+        "content-marketing", "sp-sec-white", "sp-pill-yellow", "01 / CREATIVE & SOCIAL", "CONTENT PRODUCTION & MANAGEMENT",
+        "Strong content combines purposeful storytelling with consistent channel execution, helping priority Hospitality, Education and Manufacturing brands stand out clearly.",
         [
-            ("01 / HOOKS", "Monthly scripting built around 3-second retention hooks."),
-            ("02 / SHOOTS", "On-location filming and product photography at your venue or plant."),
-            ("03 / EDITING", "9:16 cuts, sound design, colour grading and captions."),
+            ("STORY & SCRIPTING", "Creative direction, content strategy, content calendars and scripting."),
+            ("PRODUCTION & REELS", "On-location video shoots, brand films and crisp 9:16 short-form editing."),
+            ("SOCIAL MANAGEMENT", "Creative design, captions, copywriting, publishing and profile optimisation."),
         ],
-        "fashion-editorial", "9:16 REEL", "Discuss Content Marketing", dark=False,
+        "fashion-editorial", "9:16 REEL", "Discuss Your Project", dark=False,
     )
     reels_band = f"""
 <section id="reels" class="sp-sec-dark sp-py-lg sp-stack-xl">
   <div class="sp-wrap">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm c-yellow">SHIPPED PRODUCTIONS</span>
-        <h2 class="t-display-lg" style="color:var(--sp-white)">BUILT FOR THE FEED.</h2>
+        <span class="t-mono-sm c-yellow">PRODUCTION FORMATS</span>
+        <h2 class="t-display-lg" style="color:var(--sp-white)">BUILT FOR VERTICAL FEEDS.</h2>
       </div>
-      <a class="sp-link-ul" href="work.html#reels">Watch all videos \u2192</a>
+      <a class="sp-link-ul" href="work.html#reels">See All Reels \u2192</a>
     </div>
   </div>
   <div class="sp-carousel-band">
@@ -364,18 +366,18 @@ def content_production_body():
   </div>
 </section>
 """
-    steps = _steps_section("PRODUCTION WORKFLOW", "PLANNED BEFORE FILMING.", [
-        ("STEP 01", "Script & Shot List", "We align on audience hooks and approve every script before shoot day."),
-        ("STEP 02", "On-Location Shoot", "Clean lighting, crisp audio and guided direction at your venue or campus."),
-        ("STEP 03", "Edit & Client Sign-Off", "Sound-designed 9:16 reels delivered ready to post after your approval."),
+    steps = _steps_section("PRODUCTION PROCESS", "PLANNED BEFORE SHOOTING.", [
+        ("STEP 01", "Direction & Scripting", "We define concepts, messaging angles and scripts aligned to your business goals before filming."),
+        ("STEP 02", "Video Production", "Clean filming on location across hotels, campuses, retail spaces or manufacturing facilities."),
+        ("STEP 03", "Editing & Publishing", "Short-form edits, captions, creative design and scheduled management after your approval."),
     ])
     faq = _faq_section([
-        ("Where do you travel for shoots?", "Most shoots happen on location in Nagpur, Chandrapur and across Vidarbha, with wider travel scoped per project."),
-        ("Who approves concepts and edits?", "You do. Both scripts before filming and final edits before delivery require your approval."),
-        ("How many reels come from a shoot day?", "Shoot days are planned around a specific monthly content calendar, scoped upfront in writing based on your format mix."),
-        ("Can you manage posting too?", "Yes. Social media scheduling, replies and monthly reporting can be paired cleanly with production."),
+        ("What types of content do you produce?", "We produce short-form 9:16 reels, brand films, campaign creatives and ongoing social media assets, backed by scripts, content calendars and caption copywriting."),
+        ("Do you also manage posting and profiles?", "Yes. Social media management includes content calendars, creative design, captions, publishing management and profile optimisation so everything stays cohesive."),
+        ("Who approves scripts and finished edits?", "You review and approve concepts and final edits before anything is published or placed into paid advertising campaigns."),
+        ("Which industries do shoots serve?", "We focus on Hospitality, Education and Manufacturing businesses in Nagpur and across Vidarbha, while also taking select retail and lifestyle collaborations."),
     ])
-    return hero + marquee("CREATE \u00b7 600+ VIDEOS PRODUCED") + pillar + reels_band + steps + faq + _other_services("content")
+    return hero + marquee("CONTENT PRODUCTION \u00b7 SOCIAL MEDIA MANAGEMENT") + pillar + reels_band + steps + faq + _other_services("content")
 
 
 # ----------------------------------------------------------------------------
@@ -384,14 +386,14 @@ def content_production_body():
 
 def _web_architecture_section():
     specs = [
-        ("01 / TRAFFIC MATCH", "Message-Matched First Screens",
-         "Visitors arriving from 9:16 reels or Meta ads see the exact offer, visual mood and clear dual actions within 3 seconds, like our hero splits for AG Elements and AIM's Academy."),
-        ("02 / VISUAL SYSTEM", "Calibrated Brand Typography & Surface",
-         "No recycled single template: boutique jewellery calls for warm editorial serif hierarchy, training hubs need structured clarity, and B2B agencies convert on high-contrast proof."),
-        ("03 / CONVERSION FLOW", "Frictionless Action & Lead Routing",
-         "Built-in Gift Finders, Quick-Add product shelves, multi-field academy forms, free audit requests and direct WhatsApp triggers placed right where buyer questions peak."),
-        ("04 / TECHNICAL CORE", "Core Speed, SEO & 100% Ownership",
-         "Semantic heading trees, clean metadata, Google Analytics/Pixel readiness and fast mobile loading hosted cleanly in your business's own domain and name."),
+        ("01 / VALUE CLARITY", "Structured Information Hierarchy",
+         "Visitors quickly grasp what you offer through clear category structures, program breakdowns and trust statements without digging through cluttered pages."),
+        ("02 / ECOMMERCE & CHECKOUT", "Complete Online Storefronts",
+         "From product category browsing and bestseller shelves to shopping carts, card and UPI checkout and verified-purchase reviews, as built for AG Elements."),
+        ("03 / SERVICE PORTALS", "Organised Program & Offer Architecture",
+         "Clear structuring for multi-program businesses such as AIM Soft Skill Training, organising 6 training areas and 8 named programs cleanly."),
+        ("04 / CONVERSION PATHS", "Website & Enquiry Optimisation",
+         "WordPress development, dedicated landing pages, contact forms and WhatsApp consultation links designed so interested visitors can enquire immediately."),
     ]
     cards = "".join(
         f"""
@@ -407,10 +409,10 @@ def _web_architecture_section():
   <div class="sp-wrap sp-stack-xl">
     <div class="sp-sec-head">
       <div class="sp-sec-head-col">
-        <span class="t-mono-sm c-yellow">INSIDE EVERY BUILD</span>
-        <h2 class="t-display-lg" style="color:var(--sp-white)">HOW OUR WEBSITES TURN CLICKS INTO LEADS.</h2>
+        <span class="t-mono-sm c-yellow">CAPABILITIES &amp; EXECUTION</span>
+        <h2 class="t-display-lg" style="color:var(--sp-white)">DIGITAL EXPERIENCES BUILT TO MOVE VISITORS FORWARD.</h2>
       </div>
-      <a class="sp-link-ul" href="work.html#websites">Inspect Live Case Studies \u2192</a>
+      <a class="sp-link-ul" href="work.html#websites">See Founder Web Portfolio \u2192</a>
     </div>
     <div class="sp-grid-2">{cards}</div>
   </div>
@@ -420,32 +422,32 @@ def _web_architecture_section():
 
 def website_dev_body():
     hero = _service_hero(
-        "03 / CONVERSION WEBSITES \u00b7 MOBILE-FIRST",
-        'WEBSITES BUILT TO <span class="sp-hl">CONVERT.</span>',
-        "Fast, mobile-first storefronts, training academy portals and agency audit funnels designed so every reel view and ad click lands cleanly on a conversion path.",
+        "03 / WEBSITES & ECOMMERCE DEVELOPMENT",
+        'DIGITAL EXPERIENCES BUILT TO MOVE VISITORS <span class="sp-hl">FORWARD.</span>',
+        "We build WordPress websites, ecommerce stores and landing pages that communicate value clearly and make it easier for customers to explore, trust and enquire.",
         cta_label="See Our Work",
         cta_href="work.html#websites",
     )
     pillar = _pillar_band(
-        "website", "sp-sec-white", "sp-pill-green", "03 / PILLAR", "WEBSITE ENGINEERING",
-        "Attention from social content and paid media breaks down if your landing page feels slow or generic. We build bespoke web systems aligned directly to how your buyers decide.",
+        "website", "sp-sec-white", "sp-pill-green", "03 / WEB DEVELOPMENT", "WEBSITE & DIGITAL EXPERIENCES",
+        "Content and ads only deliver business enquiries when your destination page supports trust and clear action across mobile and desktop screens.",
         [
-            ("01 / E-COMMERCE", "925 silver stores like AG Elements with category circles, Trust Strips, Gift Finder & Quick Add."),
-            ("02 / ACADEMIES", "Training portals like AIM's Academy balancing syllabus proof, partner strips & consultation forms."),
-            ("03 / AGENCY & B2B", "Dark performance sites like My Digital Savvy combining proof stats with Free Audit workflows."),
+            ("WORDPRESS & LANDING", "Clean business sites and landing pages aligned to campaign messaging."),
+            ("ECOMMERCE STORES", "Category browsing, product info, shopping carts and card/UPI checkout."),
+            ("CONVERSION FOCUS", "Optimised contact forms and WhatsApp enquiry flows without friction."),
         ],
-        "hotel-rajwada", "FUNNEL UI", "Discuss Your Website", dark=False, mockup_kind="website",
+        "hotel-rajwada", "WEB PORTFOLIO", "Discuss Your Project", dark=False, mockup_kind="website",
     )
     arch = _web_architecture_section()
-    steps = _steps_section("BUILD PROCESS", "SCOPED FIRST. BUILT CLEANLY.", [
-        ("STEP 01", "Sitemap & Funnel Scope", "We map page hierarchy, proof sections, lead captures and exact written cost before writing code."),
-        ("STEP 02", "Custom UI System & Copy", "Tailored typography, palette, responsive mobile-first wireframes and crisp conversion copy."),
-        ("STEP 03", "Build, QA & Live Handover", "Tested across desktop and mobile viewports, wired to analytics and launched on your own domain."),
+    steps = _steps_section("DEVELOPMENT WORKFLOW", "STRUCTURED TO CONVERT.", [
+        ("STEP 01", "Architecture & Offer Mapping", "Organise product categories, services, proof elements and enquiry actions cleanly."),
+        ("STEP 02", "Build & Conversion Setup", "Develop WordPress, ecommerce or landing pages with responsive forms and WhatsApp links."),
+        ("STEP 03", "Testing & Domain Handover", "Verify checkout, forms and tracking across devices on your own domain and hosting."),
     ])
     faq = _faq_section([
-        ("Who owns the domain and codebase?", "You do. Domain registration, hosting and all files remain in your business's name."),
-        ("Can you build e-commerce stores as well as academy or service sites?", "Yes. We build D2C storefronts (like AG Elements), multi-program education portals (like AIM's Academy) and custom B2B funnel websites (like My Digital Savvy)."),
-        ("Can I see live examples you have built?", "Yes. Explore AG Elements, AIM's Academy and My Digital Savvy right on this page above; each preview links directly to the live site."),
-        ("How is pricing handled?", "Every build is quoted as a fixed upfront written scope after we align on page count and functional requirements."),
+        ("What web development capabilities do you offer?", "We build WordPress websites, online ecommerce storefronts, campaign landing pages and conversion-focused business websites tailored around clear product discovery and easy enquiry submission."),
+        ("Who developed AG Elements and AIM Soft Skill Training?", "Both websites were developed by Aditya Rajbhar during his prior employment at My Digital Savvy. They are shown here strictly as founder portfolio work, not Social Paradox client engagements."),
+        ("Do clients keep ownership of their website domain and files?", "Yes. Domain registration, hosting accounts and website assets stay under the client's ownership so you retain full control."),
+        ("Can social content and paid ads connect directly to the website?", "Yes. We connect landing pages, forms and WhatsApp paths directly with Meta campaigns and pixel tracking so every enquiry follows one clear journey."),
     ])
-    return hero + marquee("BUILD \u00b7 STOREFRONTS \u00b7 ACADEMIES \u00b7 AUDIT FUNNELS") + pillar + arch + websites_showcase_section(theme_cls="sp-sec-ivory", uid="website-work", cta_href="contact.html") + steps + faq + _other_services("web")
+    return hero + marquee("WORDPRESS \u00b7 ECOMMERCE \u00b7 LANDING PAGES") + pillar + arch + websites_showcase_section(theme_cls="sp-sec-ivory", uid="website-work", cta_href="contact.html") + steps + faq + _other_services("web")

@@ -50,51 +50,51 @@ SLUGS = {
 
 PAGES = [
     ("index.html", P.header("home"),
-     "Social Paradox | Digital Marketing & Creative Agency in Nagpur, India",
-     ("Social Paradox helps businesses grow through paid advertising, engaging content "
-      "and professional website development. Get noticed. Build trust. Grow your business."),
+     "Social Paradox | Creative & Growth Agency in Nagpur",
+     ("Social Paradox is a creative and digital growth agency in Nagpur, connecting "
+      "content production, social media and performance marketing to drive enquiries."),
      sp_home.render(SHARED)),
 
     ("services.html", P.header("services"),
-     "Services: Content Marketing, Paid Media & Conversion Websites | Social Paradox",
-     ("Explore Social Paradox services: 9:16 content marketing, Meta and Google paid media "
-      "campaigns, and conversion websites built together to bring your business clients."),
+     "Services: Content, Social Media, Paid Ads & Websites | Social Paradox",
+     ("Explore Social Paradox services in Nagpur: content production, social media management, "
+      "paid media performance campaigns and conversion-focused websites."),
      S.services_overview_body()),
 
     ("paid-advertising.html", P.header("services"),
-     "Paid Advertising Services | Meta Ads Management | Social Paradox",
-     ("Reach the right people and generate more enquiries. Social Paradox plans, creates and "
-      "manages targeted Meta advertising campaigns for businesses in India."),
+     "Paid Media & Performance Marketing | Social Paradox Nagpur",
+     ("Targeted Meta advertising campaigns built around meaningful reach, messaging "
+      "conversations and qualified business enquiries in your own ad account."),
      S.paid_ads_body()),
 
     ("content-production.html", P.header("services"),
-     "Content Production Agency: Video, Reels & Photography | Social Paradox",
-     ("Make your brand worth watching. Social Paradox plans, scripts, shoots and edits reels, "
-      "brand films, promotional videos and photography for businesses across India."),
+     "Content Production & Social Media | Social Paradox Nagpur",
+     ("Short-form 9:16 videos, brand films and campaign creatives built through strategic "
+      "planning and purposeful storytelling."),
      S.content_production_body()),
 
     ("website-development.html", P.header("services"),
-     "Website Development Services for Businesses | Social Paradox",
-     ("Your business deserves a better website. Social Paradox designs and develops responsive "
-      "business websites, landing pages and e-commerce stores that turn visitors into customers."),
+     "Website & Ecommerce Development | Social Paradox Nagpur",
+     ("Websites, landing pages and ecommerce experiences built to communicate value clearly "
+      "and make it easier for customers to explore, trust and enquire."),
      S.website_dev_body()),
 
     ("work.html", P.header("work"),
-     "Our Work: Case Studies & Projects | Social Paradox",
-     ("Selected work from Social Paradox: real content production and campaign projects for "
-      "businesses across Nagpur, Chandrapur and Vidarbha, with verified outcomes."),
+     "Work & Case Studies: Verified Campaigns & Builds | Social Paradox",
+     ("Selected paid media campaigns and website portfolio projects from Social Paradox "
+      "founders, with verified Ads Manager data and clear attribution."),
      G.work_body()),
 
     ("about.html", P.header("about"),
-     "About Social Paradox | Creative & Digital Marketing Team in Nagpur",
-     ("Social Paradox is a digital marketing and creative agency in Nagpur helping businesses "
-      "grow through paid advertising, content production and website development."),
+     "About Social Paradox | Creative & Digital Growth Agency in Nagpur",
+     ("Founded in Nagpur by Aditya Rajbhar, Umakant Mishra and Ameen Pathan. Connecting "
+      "content production, paid media and websites from attention to action."),
      G.about_body()),
 
     ("contact.html", P.header("contact"),
-     "Contact Social Paradox | Start a Project",
-     ("Tell us what you're building and what you want to achieve. Email Social Paradox to start "
-      "a conversation about paid advertising, content production or website development."),
+     "Contact Social Paradox | Start a Conversation",
+     ("Tell us about your business, your goals and where you need support. Contact Social "
+      "Paradox via WhatsApp, email or our project enquiry form."),
      G.contact_body()),
 ]
 
