@@ -1561,10 +1561,11 @@ body.menu-open .sp-mobile-menu { display: flex; }
   padding-block: 68px 40px;
 }
 .sp-footer-top {
+  width: 100%;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: flex-start;
-  gap: clamp(48px, 8.5vw, 128px);
+  gap: 40px;
 }
 .sp-footer-info {
   display: flex;
