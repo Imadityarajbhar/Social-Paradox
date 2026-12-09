@@ -1598,10 +1598,7 @@ body.menu-open .sp-mobile-menu { display: flex; }
 }
 .sp-footer-meta-blk a:hover { color: var(--sp-yellow); opacity: 1; }
 .sp-footer-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(150px, auto));
-  gap: 32px 56px;
-  align-items: start;
+  display: contents;
 }
 .sp-footer-col {
   display: flex;
