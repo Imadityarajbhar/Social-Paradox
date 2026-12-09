@@ -96,41 +96,103 @@ def render(partials):
       </a>
     </div>
 
-    <div class="sp-ba-grid">
-      <article class="sp-ba-card sp-ba-before">
-        <div class="sp-ba-media">
-          <div class="sp-ba-frame">
-            <div class="sp-reel-screen">
-              <img src="assets/media/showreel.jpg" alt="Disconnected creative and generic social content example" style="filter:grayscale(100%); opacity:0.75">
-              <span class="sp-pill sp-pill-white">DISCONNECTED</span>
-            </div>
+    <div class="sp-ba-reels-grid">
+      <article class="sp-reel-card sp-ba-reel-card">
+        <div class="sp-reel-screen">
+          <img src="assets/media/localrojgar-reel.png" alt="Local Rojgar portal and Instagram growth visual" width="820" height="1460">
+          <span class="sp-pill sp-pill-green">0 \u2192 1,790</span>
+        </div>
+        <div class="sp-ba-channel-bar">
+          <img class="sp-ba-avatar" src="assets/media/logos/logo-localrojgar.png" alt="Local Rojgar" width="40" height="40">
+          <a class="sp-ba-channel-link" href="https://www.instagram.com/localrojgar/" target="_blank" rel="noopener noreferrer">
+            <strong>Local Rojgar</strong>
+            <span>@localrojgar</span>
+          </a>
+          <div class="sp-ba-channel-actions">
+            <a class="sp-ba-ext-btn" href="https://www.instagram.com/localrojgar/" target="_blank" rel="noopener noreferrer" aria-label="Open Local Rojgar on Instagram">
+              {ARROW_SVG}
+            </a>
           </div>
         </div>
-        <div class="sp-ba-copy">
-          <span class="t-mono-sm" style="color:var(--sp-muted-light)">01 / WITHOUT DIRECTION</span>
-          <h3 class="t-headline-md" style="color:var(--sp-charcoal)">Scattered reels, dropped enquiries.</h3>
-          <div class="sp-ba-list">
-            <span class="t-mono-sm" style="color:var(--sp-muted-light)">\u00d7 Content bought separately from ads</span>
-            <span class="t-mono-sm" style="color:var(--sp-muted-light)">\u00d7 Clicks landing without a clear action</span>
+        <div class="sp-ba-nums">
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">0 \u2192 1,790</span>
+            <span class="sp-ba-stat-lbl">IG Followers</span>
+          </div>
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">27</span>
+            <span class="sp-ba-stat-lbl">IG Posts</span>
+          </div>
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">33,028</span>
+            <span class="sp-ba-stat-lbl">Ad Reach</span>
           </div>
         </div>
       </article>
 
-      <article class="sp-ba-card sp-ba-after">
-        <div class="sp-ba-media">
-          <div class="sp-ba-frame">
-            <div class="sp-reel-screen">
-              <img src="assets/media/mango-tree.jpg" alt="Connected content and conversion funnel example">
-              <span class="sp-pill sp-pill-green">CONNECTED</span>
-            </div>
+      <article class="sp-reel-card sp-ba-reel-card">
+        <div class="sp-reel-screen">
+          <img src="assets/media/chandrapurthings-reel.jpg" alt="Chandrapur Things hyperlocal reel visual" width="1080" height="1920" style="object-position: center 42%">
+          <span class="sp-pill sp-pill-yellow">@chandrapurthings</span>
+        </div>
+        <div class="sp-ba-channel-bar">
+          <img class="sp-ba-avatar" src="assets/media/logos/logo-chandrapurthings.png" alt="Chandrapur Things" width="40" height="40">
+          <a class="sp-ba-channel-link" href="https://www.instagram.com/chandrapurthings/" target="_blank" rel="noopener noreferrer">
+            <strong>Chandrapur Things</strong>
+            <span>@chandrapurthings</span>
+          </a>
+          <div class="sp-ba-channel-actions">
+            <a class="sp-ba-ext-btn" href="https://www.instagram.com/chandrapurthings/" target="_blank" rel="noopener noreferrer" aria-label="Open Chandrapur Things on Instagram">
+              {ARROW_SVG}
+            </a>
           </div>
         </div>
-        <div class="sp-ba-copy">
-          <span class="t-mono-sm" style="color:var(--sp-yellow)">02 / ONE SYSTEM</span>
-          <h3 class="t-headline-md" style="color:var(--sp-white)">From first view to tracked enquiry.</h3>
-          <div class="sp-ba-list">
-            <span class="t-mono-sm" style="color:var(--sp-green)">\u2713 Strategy-led 9:16 production</span>
-            <span class="t-mono-sm" style="color:var(--sp-green)">\u2713 Ads &amp; pages built around action</span>
+        <div class="sp-ba-nums">
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">8,387</span>
+            <span class="sp-ba-stat-lbl">IG Followers</span>
+          </div>
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">978</span>
+            <span class="sp-ba-stat-lbl">IG Posts</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="sp-reel-card sp-ba-reel-card" data-reel>
+        <div class="sp-reel-screen">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/media/konkan-creator.jpg" aria-label="Deepak Newswala on-ground reel and podcast production">
+            <source src="assets/media/konkan-creator.mp4" type="video/mp4">
+          </video>
+          <span class="sp-pill sp-pill-soft-blue">PODCAST · SHOOTS</span>
+        </div>
+        <div class="sp-ba-channel-bar">
+          <img class="sp-ba-avatar" src="assets/media/logos/logo-05.png" alt="Deepak Newswala" width="40" height="40">
+          <a class="sp-ba-channel-link" href="https://www.instagram.com/deepaknewswala/?hl=en" target="_blank" rel="noopener noreferrer">
+            <strong>Deepak Newswala</strong>
+            <span>@deepaknewswala</span>
+          </a>
+          <div class="sp-ba-channel-actions">
+            <button type="button" class="sp-play-btn" data-reel-toggle aria-label="Unmute Deepak Newswala reel" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+            </button>
+            <a class="sp-ba-ext-btn" href="https://www.instagram.com/deepaknewswala/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Open Deepak Newswala on Instagram">
+              {ARROW_SVG}
+            </a>
+          </div>
+        </div>
+        <div class="sp-ba-nums">
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">67.2K</span>
+            <span class="sp-ba-stat-lbl">IG Followers</span>
+          </div>
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">9.31K</span>
+            <span class="sp-ba-stat-lbl">YT Subs</span>
+          </div>
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">55,085</span>
+            <span class="sp-ba-stat-lbl">Ad Reach</span>
           </div>
         </div>
       </article>
