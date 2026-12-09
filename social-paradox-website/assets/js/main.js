@@ -542,4 +542,47 @@
       window.location.href = mailto;
     });
   }
+
+  /* ---------- Hero Metric Count-Up ---------- */
+  const counterEls = Array.from(document.querySelectorAll("[data-count-to]"));
+  if (counterEls.length && !reducedMotion) {
+    const animateCounter = (el) => {
+      if (el.dataset.counted === "1") return;
+      el.dataset.counted = "1";
+      const target = Number(el.getAttribute("data-count-to"));
+      const suffix = el.getAttribute("data-count-suffix") || "";
+      if (!Number.isFinite(target)) return;
+      const duration = 1200;
+      const startTime = performance.now();
+      el.textContent = `0${suffix}`;
+      const tick = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = `${target}${suffix}`;
+        }
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const counterIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            animateCounter(entry.target);
+            counterIo.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.25 }
+      );
+      counterEls.forEach((el) => counterIo.observe(el));
+    } else {
+      counterEls.forEach(animateCounter);
+    }
+  }
 })();

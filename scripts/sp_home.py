@@ -36,16 +36,16 @@ def render(partials):
 
       <div class="sp-metrics-row">
         <div class="sp-metric">
-          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">3</span>
-          <span class="t-body-sm" style="color:var(--sp-muted-light)">Nagpur Founders</span>
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)" data-count-to="30" data-count-suffix="+">30+</span>
+          <span class="t-body-sm" style="color:var(--sp-muted-light)">Clients worked with</span>
         </div>
         <div class="sp-metric">
-          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">100%</span>
-          <span class="t-body-sm" style="color:var(--sp-muted-light)">Client Ad Control</span>
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)" data-count-to="600" data-count-suffix="+">600+</span>
+          <span class="t-body-sm" style="color:var(--sp-muted-light)">Videos created</span>
         </div>
         <div class="sp-metric">
-          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)">1</span>
-          <span class="t-body-sm" style="color:var(--sp-muted-light)">Connected System</span>
+          <span class="t-headline-lg tabular-nums" style="color:var(--sp-charcoal)" data-count-to="99" data-count-suffix="%">99%</span>
+          <span class="t-body-sm" style="color:var(--sp-muted-light)">Happy customers</span>
         </div>
       </div>
     </div>
