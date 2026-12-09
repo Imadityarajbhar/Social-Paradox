@@ -98,8 +98,8 @@ def render(partials):
 
     <div class="sp-ba-reels-grid">
       <article class="sp-reel-card sp-ba-reel-card">
-        <div class="sp-reel-screen">
-          <img src="assets/media/localrojgar-reel.png" alt="Local Rojgar portal and Instagram growth visual" width="820" height="1460">
+        <div class="sp-reel-screen is-logo-stage">
+          <img src="assets/media/logos/logo-localrojgar.png" alt="Local Rojgar official brand logo" width="1024" height="1024">
           <span class="sp-pill sp-pill-green">0 \u2192 1,790</span>
         </div>
         <div class="sp-ba-channel-bar">
@@ -130,36 +130,7 @@ def render(partials):
         </div>
       </article>
 
-      <article class="sp-reel-card sp-ba-reel-card">
-        <div class="sp-reel-screen">
-          <img src="assets/media/chandrapurthings-reel.jpg" alt="Chandrapur Things hyperlocal reel visual" width="1080" height="1920" style="object-position: center 42%">
-          <span class="sp-pill sp-pill-yellow">@chandrapurthings</span>
-        </div>
-        <div class="sp-ba-channel-bar">
-          <img class="sp-ba-avatar" src="assets/media/logos/logo-chandrapurthings.png" alt="Chandrapur Things" width="40" height="40">
-          <a class="sp-ba-channel-link" href="https://www.instagram.com/chandrapurthings/" target="_blank" rel="noopener noreferrer">
-            <strong>Chandrapur Things</strong>
-            <span>@chandrapurthings</span>
-          </a>
-          <div class="sp-ba-channel-actions">
-            <a class="sp-ba-ext-btn" href="https://www.instagram.com/chandrapurthings/" target="_blank" rel="noopener noreferrer" aria-label="Open Chandrapur Things on Instagram">
-              {ARROW_SVG}
-            </a>
-          </div>
-        </div>
-        <div class="sp-ba-nums">
-          <div class="sp-ba-stat">
-            <span class="sp-ba-stat-val">8,387</span>
-            <span class="sp-ba-stat-lbl">IG Followers</span>
-          </div>
-          <div class="sp-ba-stat">
-            <span class="sp-ba-stat-val">978</span>
-            <span class="sp-ba-stat-lbl">IG Posts</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="sp-reel-card sp-ba-reel-card" data-reel>
+      <article class="sp-reel-card sp-ba-reel-card is-center" data-reel>
         <div class="sp-reel-screen">
           <video autoplay muted loop playsinline preload="metadata" poster="assets/media/konkan-creator.jpg" aria-label="Deepak Newswala on-ground reel and podcast production">
             <source src="assets/media/konkan-creator.mp4" type="video/mp4">
@@ -193,6 +164,35 @@ def render(partials):
           <div class="sp-ba-stat">
             <span class="sp-ba-stat-val">55,085</span>
             <span class="sp-ba-stat-lbl">Ad Reach</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="sp-reel-card sp-ba-reel-card">
+        <div class="sp-reel-screen is-logo-stage">
+          <img src="assets/media/logos/logo-chandrapurthings.png" alt="Chandrapur Things official channel logo" width="2000" height="2000">
+          <span class="sp-pill sp-pill-yellow">@chandrapurthings</span>
+        </div>
+        <div class="sp-ba-channel-bar">
+          <img class="sp-ba-avatar" src="assets/media/logos/logo-chandrapurthings.png" alt="Chandrapur Things" width="40" height="40">
+          <a class="sp-ba-channel-link" href="https://www.instagram.com/chandrapurthings/" target="_blank" rel="noopener noreferrer">
+            <strong>Chandrapur Things</strong>
+            <span>@chandrapurthings</span>
+          </a>
+          <div class="sp-ba-channel-actions">
+            <a class="sp-ba-ext-btn" href="https://www.instagram.com/chandrapurthings/" target="_blank" rel="noopener noreferrer" aria-label="Open Chandrapur Things on Instagram">
+              {ARROW_SVG}
+            </a>
+          </div>
+        </div>
+        <div class="sp-ba-nums">
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">8,387</span>
+            <span class="sp-ba-stat-lbl">IG Followers</span>
+          </div>
+          <div class="sp-ba-stat">
+            <span class="sp-ba-stat-val">978</span>
+            <span class="sp-ba-stat-lbl">IG Posts</span>
           </div>
         </div>
       </article>

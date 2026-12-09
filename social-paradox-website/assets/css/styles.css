@@ -698,8 +698,25 @@ body.menu-open .sp-mobile-menu { display: flex; }
   align-items: stretch;
 }
 .sp-ba-reel-card { gap: 10px; padding: 10px; }
+.sp-ba-reel-card.is-center {
+  border-color: var(--sp-yellow);
+  box-shadow: 0 18px 40px rgba(26, 22, 19, 0.22);
+}
 .sp-ba-reel-card .sp-reel-screen { aspect-ratio: 9 / 11; }
-.sp-ba-reel-card .sp-reel-screen img { object-position: top center; }
+.sp-ba-reel-card .sp-reel-screen.is-logo-stage {
+  background: var(--sp-white);
+  display: grid;
+  place-items: center;
+  padding: 40px 24px 28px;
+}
+.sp-ba-reel-card .sp-reel-screen.is-logo-stage img {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 76%;
+  object-fit: contain;
+  object-position: center;
+}
 .sp-ba-channel-bar {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) auto;
